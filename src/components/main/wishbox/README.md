@@ -15,6 +15,17 @@ VITE_WEB3FORMS_ACCESS_KEY=你的 Web3Forms Access Key
 新環境可複製根目錄 `.env.example` 為 `.env.local` 再填值。VITE_ 變數會編入前端，並非私密伺服器金鑰。
 變更環境變數後重新啟動 `npm run dev`。部署時在建置環境設定同名變數，再執行 `npm run build`。
 
+## GitHub Pages 正式部署
+
+正式站：https://thewizardsgenesis.com/ 。本機 `.env.local` 不會上傳到 GitHub，也不會自動轉成新儲存庫的 Secrets。
+
+1. 開啟 `Lar-REMO/Lar-s-website` → Settings → Secrets and variables → Actions → Repository secrets。
+2. 新增 `VITE_WEB3FORMS_ACCESS_KEY`，值使用同一 Web3Forms 表單的既有 Access Key（可對照本機 `.env.local`）；不要另建表單或替代 Key。
+3. Actions → Deploy to GitHub Pages → Run workflow，Branch 選 `main`。環境變數只在 build 時編入，新增 Secret 後必須重新建置部署。
+4. 部署後完成真人驗證，僅提交明確標示「【網站維護測試／非正式願望】」的訊息，確認 API success 與通知信。
+
+部署流程會拒絕在缺少 Key 時發布，避免網站看似正常卻無法寄出願望。
+
 主頁預覽：http://127.0.0.1:5186/?edition=main ，許願箱在角色介紹區塊下方。
 
 ## 垃圾訊息防護

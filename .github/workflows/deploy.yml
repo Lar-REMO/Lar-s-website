@@ -43,7 +43,12 @@ jobs:
       - name: Build
         env:
           VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
-        run: npm run build
+        run: |
+          if [ -z "$VITE_WEB3FORMS_ACCESS_KEY" ]; then
+            echo "::error::Missing VITE_WEB3FORMS_ACCESS_KEY repository secret; refusing to publish a broken wish form."
+            exit 1
+          fi
+          npm run build
 
       - name: Verify custom-domain build
         run: node scripts/check-deployment.mjs
