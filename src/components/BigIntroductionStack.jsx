@@ -94,6 +94,12 @@ function EnterActions({ item, actions, onEnter, onReplayStory }) {
       ref={position.ref}
       {...position.props}
       className="big-introduction-stack__actions"
+      style={{
+        // Published positioning must not depend on the DEV-only editor hook.
+        left: `${DEFAULT_ENTER_POSITIONS[item.interactionId].x}%`,
+        top: `${DEFAULT_ENTER_POSITIONS[item.interactionId].y}%`,
+        ...position.props.style,
+      }}
     >
       <button
         type="button"
