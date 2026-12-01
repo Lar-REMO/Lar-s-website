@@ -22,7 +22,7 @@ export default function CharactersPage({ onBack }) {
   }, [])
   useEffect(() => {
     const title = document.title
-    document.title = "The Wizard's GENESIS"
+    document.title = "The Wizard’s GENESIS"
     return () => { document.title = title }
   }, [])
   const character = characters?.find(item => item.id === selected)

@@ -42,7 +42,7 @@ export default function EditionChrome({screen,onNavigate,onTool,visited=[],onClo
         <p className="edition-index-description">{homeTextConfig.registered['codex-home-dom-p-h4vdc0'].text}</p>
         {TOOLS.map((tool,index)=><motion.button initial={reduced?false:{opacity:0,x:18,rotate:2}} animate={{opacity:1,x:0,rotate:0}} transition={{duration:.3,delay:reduced?0:.08+index*.045,ease:[.22,.75,.25,1]}} className="edition-index-tool" key={tool.id} data-preload-tool={tool.id} style={{'--tool-color':tool.color}} onClick={()=>choose(tool)}><img src={tool.icon} alt=""/><span><small>{tool.number} / {tool.english}</small><strong>{tool.name}</strong><p>{tool.question}</p></span><b>↗︎</b></motion.button>)}
         <footer><button data-preload-screen="home" onClick={()=>{setOpen(false);onNavigate('home')}}>世界封面</button><button data-preload-screen="scene" onClick={()=>{setOpen(false);onNavigate('scene')}}>研究室</button><button data-preload-screen="comic" onClick={()=>{setOpen(false);onNavigate('comic')}}>重讀創世故事</button></footer>
-        <small className="edition-imprint">CODEX EDITION · AN INDEPENDENT DESIGN EXPERIMENT</small>
+        <small className="edition-imprint">The Wizard’s GENESIS · AN INDEPENDENT DESIGN EXPERIMENT</small>
       </motion.aside>
     </motion.div>}</AnimatePresence></div>
   </>

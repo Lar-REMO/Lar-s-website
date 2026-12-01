@@ -27,7 +27,7 @@ function IntroScreen({ onEnter, onExplore }) {
   return (
     <div className={`intro-screen${isLeaving ? ' is-transitioning' : ''}`}>
       <div className="edition-intro-orbit"><IntroEarth /><span className="edition-orbit-label">EARTH / AN IMPOSSIBLE LITTLE EXPERIMENT</span></div>
-      <IntroSquares leaving={isLeaving} /><div className="edition-intro-top"><span>THE WIZARD’S GENESIS</span><span>CODEX EDITION / 2026</span></div>
+      <IntroSquares leaving={isLeaving} /><div className="edition-intro-top"><span>THE WIZARD’S GENESIS</span><span>The Wizard’s GENESIS / 2026</span></div>
       <div className="intro-content">
         <p className="intro-kicker">A FIELD GUIDE TO THE IMPOSSIBLE</p>
         <h1 className="intro-title">
