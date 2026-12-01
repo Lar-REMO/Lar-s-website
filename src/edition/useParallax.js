@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { getViewportSnapshot } from '../lib/viewport.js'
 const sessions = new WeakMap()
 export function acquireParallax(root, setup) {
   let session = sessions.get(root)
@@ -26,7 +27,8 @@ export default function useParallax() {
     }
     const update = event => {
       if (preference.matches || document.hidden) return
-      tx = Math.max(-1,Math.min(1,event.clientX/window.innerWidth*2-1)); ty = Math.max(-1,Math.min(1,event.clientY/window.innerHeight*2-1))
+      const viewport = getViewportSnapshot()
+      tx = Math.max(-1,Math.min(1,event.clientX/viewport.width*2-1)); ty = Math.max(-1,Math.min(1,event.clientY/viewport.height*2-1))
       if (!frame) frame=requestAnimationFrame(paint)
     }
     const reset = () => { tx=ty=0; if (!frame) frame=requestAnimationFrame(paint) }

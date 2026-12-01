@@ -18,8 +18,8 @@ test('The existing academy note remains a published special card sourced from Ma
   assert.equal(note.icon, 'orbis.PNG')
   assert.equal(note.theme, 'butterMint')
   assert.equal(note.status, 'published')
-  assert.equal(note.body.split('\n\n').length, 11)
-  assert.equal(note.body.split('\n').at(-1), '或許下一條道路，就藏在某個尚未問出口的問題裡。')
+  const authoredBody = noteSource.split('\n---\n')[1].replace(/^\n/, '').trimEnd()
+  assert.equal(note.body, authoredBody, 'the entire authored body, including paragraph boundaries and the ending, must survive parsing')
 })
 
 test('The existing diary introduction is kept as Markdown content', () => {

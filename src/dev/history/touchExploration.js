@@ -12,7 +12,7 @@ export function nextEra(stops, camera, forward) {
   return stops[Math.max(0,Math.min(stops.length-1,closest+(forward?1:-1)))]?.camera ?? camera
 }
 
-export function createHistoryTouch({ tap, swipe, now=()=>performance.now() }) {
+export function createHistoryTouch({ tap, swipe, prepareSwipe = () => {}, now=()=>performance.now() }) {
   let active=null, suppressUntil=0
   function releaseCapture(event,id) {
     if(event.currentTarget.hasPointerCapture?.(id)) event.currentTarget.releasePointerCapture(id)
@@ -23,6 +23,7 @@ export function createHistoryTouch({ tap, swipe, now=()=>performance.now() }) {
   }
   return {
     start(event) {
+      if(event.target?.closest?.('button, a, input, select, textarea, [role=button]')) { cancel(event); suppressUntil=0; return }
       if(event.pointerType==='mouse')return
       if(!event.isPrimary){cancel(event);return}
       if(event.button!==0)return
@@ -33,6 +34,10 @@ export function createHistoryTouch({ tap, swipe, now=()=>performance.now() }) {
     move(event) {
       if(!active||active.id!==event.pointerId)return false
       if(Math.hypot(event.clientX-active.x,event.clientY-active.y)>8) active.moved=true
+      const dx=event.clientX-active.x,dy=event.clientY-active.y
+      if(Math.abs(dx)>=48 && Math.abs(dx)>Math.abs(dy)*1.15 && active.prepared!==(dx>0)) {
+        active.prepared=dx>0;prepareSwipe(dx>0)
+      }
       return active.moved
     },
     end(event) {

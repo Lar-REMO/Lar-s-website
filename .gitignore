@@ -28,3 +28,9 @@ Font/En-1/**
 Font/En-2/**
 !Font/En-2/JuliusSansOne-Regular.ttf
 !Font/En-2/OFL.txt
+
+# Reproducible, test-only 3D variants; never part of the official build.
+generated/performance/
+
+# Local browser bridge diagnostics are not release sources.
+docs/BrowserBridgeDiagnostics-*.json

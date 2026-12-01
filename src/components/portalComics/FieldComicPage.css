@@ -2,6 +2,25 @@
   isolation: isolate;
 }
 
+.field-comic-page .edition-comic-controls {
+  top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin: 0;
+}
+
+.field-comic-heading-space {
+  flex: 0 0 clamp(47px, 4vw, 56px);
+}
+
+.field-comic-page .edition-comic-controls > button:first-child {
+  justify-self: start;
+}
+
+.field-comic-page .edition-comic-controls-spacer {
+  justify-self: end;
+}
+
 .field-comic-page .field-comic-frame {
   position: relative;
   display: block;

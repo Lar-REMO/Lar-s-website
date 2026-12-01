@@ -1,0 +1,82 @@
+[
+  {
+    "model": "Big",
+    "originalHash": "765b361b52698ac4fe5c48029503de218021b002723015fe9b07323ff31fada5",
+    "originalBytes": 48872580,
+    "optimizedBytes": 37380548,
+    "structureExact": true,
+    "nonImageBytesExact": true,
+    "edits": [
+      {
+        "index": 1,
+        "label": "glass-normal",
+        "width": 2048,
+        "height": 2048,
+        "target": [
+          1,
+          1
+        ],
+        "originalView": 9,
+        "originalBytes": 605,
+        "optimizedBytes": 91,
+        "estimatedMipBytesBefore": 22369621.333333332,
+        "estimatedMipBytesAfter": 5.333333333333333
+      },
+      {
+        "index": 14,
+        "label": "earth",
+        "width": 8192,
+        "height": 4096,
+        "target": [
+          4096,
+          2048
+        ],
+        "originalView": 233,
+        "originalBytes": 18842484,
+        "optimizedBytes": 7760727,
+        "estimatedMipBytesBefore": 178956970.66666666,
+        "estimatedMipBytesAfter": 44739242.666666664
+      },
+      {
+        "index": 26,
+        "label": "pen",
+        "width": 4096,
+        "height": 4096,
+        "target": [
+          2048,
+          2048
+        ],
+        "originalView": 366,
+        "originalBytes": 779650,
+        "optimizedBytes": 370953,
+        "estimatedMipBytesBefore": 89478485.33333333,
+        "estimatedMipBytesAfter": 22369621.333333332
+      }
+    ]
+  },
+  {
+    "model": "globe",
+    "originalHash": "8df75cafe7aaca21335ed8099cd66d46b2e3970a9a8c2f2df0c38b395608d213",
+    "originalBytes": 24738928,
+    "optimizedBytes": 13656892,
+    "structureExact": true,
+    "nonImageBytesExact": true,
+    "edits": [
+      {
+        "index": 1,
+        "label": "earth",
+        "width": 8192,
+        "height": 4096,
+        "target": [
+          4096,
+          2048
+        ],
+        "originalView": 35,
+        "originalBytes": 18842484,
+        "optimizedBytes": 7760727,
+        "estimatedMipBytesBefore": 178956970.66666666,
+        "estimatedMipBytesAfter": 44739242.666666664
+      }
+    ]
+  }
+]

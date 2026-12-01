@@ -32,4 +32,4 @@
 /* Share the closing paragraphs' space instead of creating a tall footer row. */
 .ha-invitation-illustration { display: block; float: right; width: clamp(140px,20vw,200px); max-width: 38%; height: auto; margin: 0 0 0 24px; pointer-events: none; }
 @media (max-width:760px) { .ha-invitation-illustration { width: 160px; margin-left: 18px; } }
-@media (max-width:540px) { .ha-invitation { padding-top: 24px; }.ha-invitation p { font-size: 12px; } }
+@media (max-width:540px) { .ha-invitation { padding-top: 24px; }.ha-invitation p { font-size: 12px; }.ha-invitation-illustration { float:none; width:min(180px,42%); max-width:none; margin:0 auto 18px; } }

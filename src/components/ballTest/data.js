@@ -2,7 +2,7 @@ import { PIGMENTS } from '../../edition/palette'
 import { MOTION } from '../bigTest/config'
 import posterSources from './posterSources.json'
 import characterManifest from '../../../Art/ball/web/characters.json'
-import { buildDialogueCatalog } from './dialogueMarkdown'
+import { buildDialogueCatalog, parseChatMarkdown } from './dialogueMarkdown'
 const workMarkdownFiles = import.meta.glob('/content/ball/*.md', { eager: true, query: '?raw', import: 'default' })
 export const WORK_MARKDOWN = Object.fromEntries(Object.entries(workMarkdownFiles).map(([path, markdown]) => {
   const id = path.match(/\/([^/]+)\.md$/)?.[1]
@@ -21,7 +21,7 @@ export const CHARACTERS = [
 export const CATEGORIES = [
   { id: 'movies', name: '電影', works: ['the-big-short', 'the-parent-trap', 'deadpool'] },
   { id: 'games', name: '遊戲', works: ['persona-3-reload', 'raging-loop', 'fate-grand-order'] },
-  { id: 'anime', name: '動漫', works: ['hunter-x-hunter', 'witch-watch', 'monthly-girls-nozaki-kun'] },
+  { id: 'manga', name: '漫畫', works: ['hunter-x-hunter', 'witch-watch', 'monthly-girls-nozaki-kun'] },
   { id: 'novels', name: '文學', works: ['old-poverty-chronicles', 'okay-for-now', 'all-tomorrows'] },
   { id: 'performing-arts', name: '表演藝術', works: ['hamilton', 'come-from-away', 'next-to-normal'] },
   // Matching WORKS entries use the existing poster/cover fields plus artist, releaseYear, markdown, and optional spotifyEmbedUrl.
@@ -51,6 +51,7 @@ const MUSIC_WORKS = [
   illustration: null,
 }])
 const ORIGINAL_TITLES = {
+  'hunter-x-hunter': 'HUNTER×HUNTER',
   'witch-watch': 'ウィッチウォッチ',
   'raging-loop': 'レイジングループ',
 }
@@ -58,6 +59,8 @@ const newWorks = Object.values(posterSources)
   .filter(source => !['deadpool', 'persona-3-reload'].includes(source.id))
   .map((source, index) => [source.id, {
     id: source.id, name: source.workTitle, originalTitle: ORIGINAL_TITLES[source.id] || source.workTitle, category: source.category,
+    markdown: WORK_MARKDOWN[source.id] ? source.id : undefined,
+    releaseYear: source.releaseYear,
     cover: null, posterPreview: null, posterDetail: null,
     color: [THEME.pink, THEME.blue, THEME.yellow][index % 3], pattern: ['circle', 'stripes', 'grid'][index % 3],
     summary: '', description: [], recommendation: '', illustration: null,
@@ -70,6 +73,7 @@ const workRecords = Object.fromEntries([
     name: 'PERSONA 3 RELOAD',
     originalTitle: 'ペルソナ３ リロード',
     category: 'games',
+    releaseYear: '2024',
     cover: null,
     posterPreview: null,
     posterDetail: null,
@@ -87,6 +91,7 @@ const workRecords = Object.fromEntries([
     name: 'DEADPOOL',
     originalTitle: 'Deadpool',
     category: 'movies',
+    releaseYear: '2016',
     cover: null,
     posterPreview: null,
     posterDetail: null,
@@ -120,5 +125,6 @@ const dialogueFiles = import.meta.glob('/content/ball/dialogue/*.md', { eager: t
 export const DIALOGUE_MARKDOWN = Object.fromEntries(Object.entries(dialogueFiles).map(([path,source]) => [path.split('/').at(-1),source]))
 export const DIALOGUE_CATALOG = buildDialogueCatalog(DIALOGUE_MARKDOWN,CATEGORIES,WORKS,characterManifest.characters)
 export const OPENING_DIALOGUE = DIALOGUE_CATALOG.opening
+export const CHAT_DIALOGUE = parseChatMarkdown(DIALOGUE_MARKDOWN['chats.md'],characterManifest.characters)
 for (const [id,work] of Object.entries(WORKS)) work.dialogue = DIALOGUE_CATALOG.byWorkId[id]
 if (DIALOGUE_CATALOG.diagnostics.length) console.warn('[Ball dialogue] Markdown authoring issues',DIALOGUE_CATALOG.diagnostics)

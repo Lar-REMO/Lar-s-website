@@ -1,7 +1,7 @@
 /* The same normal/italic font files as styles.css and edition/edition.css.
    Only scoped typography/letter rules are ported; global entry layout is not imported. */
-@font-face { font-family: 'Playfair Display'; src: url('../../../Font/En-1/PlayfairDisplay-VariableFont_wght.ttf') format('truetype'); font-style: normal; font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Playfair Display'; src: url('../../../Font/En-1/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype'); font-style: italic; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../../../generated/fonts/PlayfairDisplay-VariableFont_wght.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../../../generated/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2') format('woff2'); font-style: italic; font-weight: 400 900; font-display: swap; }
 .history-title-playback { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; text-align: left; }
 .history-title .history-title-playback h1 { height: var(--history-heading-em); font-family: inherit; font-size: inherit; font-weight: 400; line-height: 1; }
 .history-title-pre { display: block; font-size: var(--history-pre-ratio); line-height: 1; font-weight: 400; font-style: italic; letter-spacing: normal; }
@@ -22,4 +22,8 @@
 .history-title-replay:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .history-title-replay:disabled { cursor: default; opacity: .3; }
 .history-title-replay svg { display: block; width: calc(13px / var(--history-title-scale)); height: calc(13px / var(--history-title-scale)); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.35; }
+.history-title-replay { position:relative; touch-action:manipulation; }
+@media (pointer:coarse) {
+  .history-title-replay::after { content:''; position:absolute; inset:-12px; }
+}
 @media (prefers-reduced-motion: reduce) { .history-title .genesis-visual, .history-title .genesis-char, .history-title-replay { transition: none; } .history-title .genesis-sticker { display: none; } .history-title .genesis-letter.is-active .genesis-char { opacity: 1; } }

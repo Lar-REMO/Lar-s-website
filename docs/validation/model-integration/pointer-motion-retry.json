@@ -1,0 +1,381 @@
+{
+  "lab": {
+    "result": [
+      {
+        "id": "globe",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.99999999999983,
+          "mesh": "Sphere_Material002_0",
+          "meshCount": 39
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=globe",
+        "introduction": 0
+      },
+      {
+        "id": "book-close1",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.9999999999998,
+          "mesh": "Belt_low001_Book001_0",
+          "meshCount": 11
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=human-comic",
+        "introduction": 0
+      },
+      {
+        "id": "catcup",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 450,
+          "mesh": "ceramic_cat_0",
+          "meshCount": 3
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "chair1",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.99999999999983,
+          "mesh": "chair1-backk",
+          "meshCount": 11
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "chair2",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 450,
+          "mesh": "chair2-backk001",
+          "meshCount": 11
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "clock",
+        "pick": {
+          "x": 750.16837498544,
+          "y": 449.9999999999996,
+          "mesh": "Unterseite_Uhr_0",
+          "meshCount": 6
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "hourglass",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.9999999999999,
+          "mesh": "Object_2002",
+          "meshCount": 4
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "magglass",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.9999999999999,
+          "mesh": "defaultMaterial",
+          "meshCount": 6
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "mug",
+        "pick": {
+          "x": 750.1683749854399,
+          "y": 449.9999999999996,
+          "mesh": "Cylinder_0",
+          "meshCount": 1
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=lab",
+        "introduction": 1
+      },
+      {
+        "id": "potion",
+        "pick": {
+          "x": 819.1276322688324,
+          "y": 569.6909083068558,
+          "mesh": "Object_6001",
+          "meshCount": 20
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=bottled-weather",
+        "introduction": 0
+      },
+      {
+        "id": "book-open1",
+        "pick": {
+          "x": 750.1683749854396,
+          "y": 450.0000000000001,
+          "mesh": "Object_6",
+          "meshCount": 3
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=natural-comic",
+        "introduction": 0
+      },
+      {
+        "id": "telescope",
+        "pick": {
+          "x": 750.16837498544,
+          "y": 449.99999999999983,
+          "mesh": "Cylinder_Material_0",
+          "meshCount": 1
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=t-comic",
+        "introduction": 0
+      },
+      {
+        "id": "ball",
+        "pick": {
+          "x": 750.16837498544,
+          "y": 449.9999999999994,
+          "mesh": "crystalball_ex_m_glass_0",
+          "meshCount": 3
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=ball-comic",
+        "introduction": 0
+      },
+      {
+        "id": "bookink",
+        "pick": {
+          "x": 916.2752423677722,
+          "y": 598.7343835834478,
+          "mesh": "ink-1",
+          "meshCount": 3
+        },
+        "cursor": "pointer",
+        "clicked": true,
+        "url": "http://127.0.0.1:5186/Lar-s-website/?edition=bookink",
+        "introduction": 0
+      }
+    ],
+    "diagnostic": "Official dev modules, browser-only reference exposure; cameras repositioned to find pointer targets. Initial welcome note dismissed normally for ball/bookink. No repository interaction code changed."
+  },
+  "globe": {
+    "result": [
+      {
+        "id": "earth",
+        "pick": {
+          "x": 367.0039789870761,
+          "y": 315.8223181068463,
+          "mesh": "Sphere_Material002_0"
+        },
+        "cursor": "pointer",
+        "selected": "earth"
+      },
+      {
+        "id": "moon",
+        "pick": {
+          "x": 386.32343996244845,
+          "y": 321.82145377769484,
+          "mesh": "Moon_Moon_0"
+        },
+        "cursor": "pointer",
+        "selected": "moon"
+      },
+      {
+        "id": "jupiter",
+        "pick": {
+          "x": 383.44091528997245,
+          "y": 495.59991207700637,
+          "mesh": "jupiter"
+        },
+        "cursor": "pointer",
+        "selected": "jupiter"
+      },
+      {
+        "id": "mars",
+        "pick": {
+          "x": 380.0682963593127,
+          "y": 643.1990356191736,
+          "mesh": "mars"
+        },
+        "cursor": "pointer",
+        "selected": "mars"
+      },
+      {
+        "id": "mercury",
+        "pick": {
+          "x": 383.8783796561369,
+          "y": 473.2122372070536,
+          "mesh": "rope-mercury"
+        },
+        "cursor": "pointer",
+        "selected": "mercury"
+      },
+      {
+        "id": "neptune",
+        "pick": {
+          "x": 384.7433421108762,
+          "y": 425.7121643501293,
+          "mesh": "neptune"
+        },
+        "cursor": "pointer",
+        "selected": "neptune"
+      },
+      {
+        "id": "pluto",
+        "pick": {
+          "x": 383.01962832145244,
+          "y": 516.2933047290674,
+          "mesh": "rope-pluto"
+        },
+        "cursor": "pointer",
+        "selected": "pluto"
+      },
+      {
+        "id": "saturn",
+        "pick": {
+          "x": 354.2636274314292,
+          "y": 506.4308294790942,
+          "mesh": "Saturn_Saturn_0"
+        },
+        "cursor": "pointer",
+        "selected": "saturn"
+      },
+      {
+        "id": "uranus",
+        "pick": {
+          "x": 381.4027126797573,
+          "y": 589.2415723079203,
+          "mesh": "uranus"
+        },
+        "cursor": "pointer",
+        "selected": "uranus"
+      },
+      {
+        "id": "venus",
+        "pick": {
+          "x": 381.4400451676486,
+          "y": 587.6579883068247,
+          "mesh": "venus"
+        },
+        "cursor": "pointer",
+        "selected": "venus"
+      },
+      {
+        "id": "sun",
+        "pick": {
+          "x": 365.06117807096894,
+          "y": 737.58629621145,
+          "mesh": "sun"
+        },
+        "cursor": "pointer",
+        "selected": "sun"
+      }
+    ],
+    "errors": []
+  },
+  "motion": {
+    "result": [
+      {
+        "edition": "lab",
+        "before": {
+          "position": [
+            261.0679030101409,
+            264.87576156489183,
+            347.0973558325364
+          ],
+          "distance": 468.3440433106268
+        },
+        "rotated": {
+          "position": [
+            116.06878475198813,
+            337.3749584020457,
+            378.8710334981654
+          ],
+          "distance": 468.3440433106269
+        },
+        "zoomed": {
+          "position": [
+            85.70149550283169,
+            271.7755323215826,
+            278.0364101140182
+          ],
+          "distance": 344.27590826016564
+        },
+        "rotationChanged": true,
+        "zoomChanged": true
+      },
+      {
+        "edition": "globe",
+        "before": {
+          "position": [
+            275.0096075478452,
+            88.04634179188749,
+            -2.1211707660436914
+          ],
+          "distance": 272.2625549291296
+        },
+        "rotated": {
+          "position": [
+            236.50126092282076,
+            153.47876753995024,
+            121.18522232605267
+          ],
+          "distance": 272.2625549291296
+        },
+        "zoomed": {
+          "position": [
+            174.3974156491371,
+            136.30158778613398,
+            88.7787832945758
+          ],
+          "distance": 200.13799624924667
+        },
+        "rotationChanged": true,
+        "zoomChanged": true
+      }
+    ]
+  },
+  "retry": {
+    "result": [
+      {
+        "edition": "lab",
+        "errorShown": true,
+        "retryReady": true
+      },
+      {
+        "edition": "globe",
+        "errorShown": true,
+        "retryReady": true
+      }
+    ],
+    "errors": []
+  }
+}

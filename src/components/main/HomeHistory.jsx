@@ -9,11 +9,13 @@ import './HomeHistory.css'
 import useArchiveMotion from './historyArchive/useArchiveMotion'
 import { localPoint } from '../../dev/history/interactionMath'
 import { HISTORY } from '../../dev/history/config'
+import { desktopRatio } from '../../edition/desktopLayout'
+import { readViewport } from '../../lib/viewport'
 
 const placements = HISTORY_RECORDS.map(record=>({...record.placement,origin:record.interaction.foot}))
 const masks = HISTORY_RECORDS.map(record=>Uint8Array.from(atob(record.interaction.bits), char=>char.charCodeAt(0)))
 const withEpilogue = (layout, viewportWidth) => {
-  const endWidth = Math.min(320, viewportWidth)
+  const endWidth = Math.min(320*desktopRatio(), viewportWidth)
   return {
     ...layout,
     items: layout.items.map(item => ({ ...item, x: item.x + endWidth })),
@@ -43,8 +45,9 @@ export default function HomeHistory() {
     const resize = ()=>{
       const node=viewport.current
       // Keep the full stage and its controls usable on shorter desktop windows.
-      const scale=node.clientWidth<700?.22:Math.min(.38,Math.max(.22,(window.innerHeight-277)/1060))
-      const next=withEpilogue(makeStripLayout(placements,scale),node.clientWidth)
+      const ratio=desktopRatio()
+      const scale=ratio===1 && node.clientWidth<700?.22:Math.min(.38,Math.max(.22,(readViewport().height/ratio-277)/1060))*ratio
+      const next=withEpilogue(makeStripLayout(placements,scale,ratio),node.clientWidth)
       setLayout(next); setSize({width:node.clientWidth,height:next.height})
     }
     const observer = new ResizeObserver(resize)
@@ -63,11 +66,11 @@ export default function HomeHistory() {
       clearTimeout(timer)
       if(reflectionShown.current || node.scrollLeft>2 || state.current.selection)return
       const rect=ending.current.getBoundingClientRect()
-      if(rect.top<0 || rect.bottom>window.innerHeight)return
+      if(rect.top<0 || rect.bottom>readViewport().bottom)return
       timer=setTimeout(()=>{
         if(drag.current){check();return}
         const visible=ending.current.getBoundingClientRect()
-        if(node.scrollLeft>2 || state.current.selection || visible.top<0 || visible.bottom>window.innerHeight)return
+        if(node.scrollLeft>2 || state.current.selection || visible.top<0 || visible.bottom>readViewport().bottom)return
         reflectionShown.current=true
         reflection.current.showModal()
       },1400)

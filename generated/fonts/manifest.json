@@ -1,0 +1,166 @@
+{
+  "subset": false,
+  "fonts": [
+    {
+      "source": "Font/Ch-1/ChironSungHK-VariableFont_wght.ttf",
+      "output": "generated/fonts/ChironSungHK-VariableFont_wght.woff2",
+      "sourceBytes": 49667452,
+      "bytes": 16612024,
+      "sourceSha256": "f0bfb0faa8fea0a2421cd440cae1712e14e9e52e9cd42a717f3277a665233ae4",
+      "sha256": "ac328f405aa3525152bac55a79d5d075a5804e87f0b32cee1310a8fee04eb076",
+      "verification": {
+        "glyphs": 49458,
+        "codepoints": 46907,
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 200.0,
+            "default": 200.0,
+            "max": 900.0
+          }
+        ],
+        "allTablesEqual": true,
+        "tables": {
+          "head": true,
+          "hhea": true,
+          "maxp": true,
+          "OS/2": true,
+          "hmtx": true,
+          "cmap": true,
+          "prep": true,
+          "loca": true,
+          "glyf": true,
+          "name": true,
+          "post": true,
+          "gasp": true,
+          "BASE": true,
+          "GDEF": true,
+          "GPOS": true,
+          "GSUB": true,
+          "HVAR": true,
+          "STAT": true,
+          "avar": true,
+          "fvar": true,
+          "gvar": true
+        }
+      }
+    },
+    {
+      "source": "Font/En-1/PlayfairDisplay-VariableFont_wght.ttf",
+      "output": "generated/fonts/PlayfairDisplay-VariableFont_wght.woff2",
+      "sourceBytes": 301576,
+      "bytes": 106224,
+      "sourceSha256": "7b756032127781da7f7cc4410ec3cac50fa34b50c4e8408c5f6bf47dfd5eed83",
+      "sha256": "42adb1af2b3268635aa35cc7a1bbaa030ffa96a0e100cbc83230869294bedb43",
+      "verification": {
+        "glyphs": 1101,
+        "codepoints": 659,
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 400.0,
+            "default": 400.0,
+            "max": 900.0
+          }
+        ],
+        "allTablesEqual": true,
+        "tables": {
+          "head": true,
+          "hhea": true,
+          "maxp": true,
+          "OS/2": true,
+          "hmtx": true,
+          "cmap": true,
+          "prep": true,
+          "loca": true,
+          "glyf": true,
+          "name": true,
+          "post": true,
+          "gasp": true,
+          "GDEF": true,
+          "GPOS": true,
+          "GSUB": true,
+          "HVAR": true,
+          "STAT": true,
+          "fvar": true,
+          "gvar": true
+        }
+      }
+    },
+    {
+      "source": "Font/En-1/PlayfairDisplay-Italic-VariableFont_wght.ttf",
+      "output": "generated/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2",
+      "sourceBytes": 280660,
+      "bytes": 104104,
+      "sourceSha256": "e32edc03421ea13490f7956d6386c10d38074ced33ba61922144bc22a7c70a9e",
+      "sha256": "f49054a4f59943e00b8a94db32a61698d9519360fd8bc68318f81bf278def603",
+      "verification": {
+        "glyphs": 1099,
+        "codepoints": 659,
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 400.0,
+            "default": 400.0,
+            "max": 900.0
+          }
+        ],
+        "allTablesEqual": true,
+        "tables": {
+          "head": true,
+          "hhea": true,
+          "maxp": true,
+          "OS/2": true,
+          "hmtx": true,
+          "cmap": true,
+          "prep": true,
+          "loca": true,
+          "glyf": true,
+          "name": true,
+          "post": true,
+          "gasp": true,
+          "GDEF": true,
+          "GPOS": true,
+          "GSUB": true,
+          "HVAR": true,
+          "STAT": true,
+          "fvar": true,
+          "gvar": true
+        }
+      }
+    },
+    {
+      "source": "Font/En-2/JuliusSansOne-Regular.ttf",
+      "output": "generated/fonts/JuliusSansOne-Regular.woff2",
+      "sourceBytes": 41676,
+      "bytes": 17020,
+      "sourceSha256": "bc40713f722a7585a7df2541eb12ee1cdaf10c3fb60e74e89718b6d31c3bc818",
+      "sha256": "69a0a8583908014150be3d99f5425ac9a3c600ba591afc687311a9e05a6df3ee",
+      "verification": {
+        "glyphs": 229,
+        "codepoints": 226,
+        "axes": [],
+        "allTablesEqual": true,
+        "tables": {
+          "head": true,
+          "hhea": true,
+          "maxp": true,
+          "OS/2": true,
+          "hmtx": true,
+          "cmap": true,
+          "fpgm": true,
+          "prep": true,
+          "cvt ": true,
+          "loca": true,
+          "glyf": true,
+          "name": true,
+          "post": true,
+          "gasp": true,
+          "GDEF": true,
+          "GPOS": true,
+          "GSUB": true
+        }
+      }
+    }
+  ]
+}

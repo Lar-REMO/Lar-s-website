@@ -77,7 +77,7 @@ function parseBlocks(markdown) {
   return grouped
 }
 
-export default function WorkMarkdown({ markdown }) {
+export default function WorkMarkdown({ markdown, releaseYear }) {
   if (typeof markdown !== 'string' || !markdown.trim()) {
     throw new Error('Ball work Markdown is missing or empty.')
   }
@@ -89,7 +89,11 @@ export default function WorkMarkdown({ markdown }) {
       if (block.type === 'legal-note') return <div className="ball-work-legal-note" key={index}>{block.paragraphs.map((paragraph, paragraphIndex) => <p className={paragraphIndex === 0 ? 'ball-work-kicker' : undefined} key={paragraphIndex}>{paragraph.lines.map((line, lineIndex) => <span key={lineIndex}>{lineIndex > 0 && <br/>}{parseInline(line, `${index}-${paragraphIndex}-${lineIndex}`)}</span>)}</p>)}</div>
       if (block.type === 'heading') {
         const Tag = `h${block.level}`
-        return <Tag id={block.level === 1 ? 'ball-work-title' : undefined} className={block.level === 1 ? 'ball-work-markdown-title' : undefined} key={index}>{parseInline(block.text, `${index}`)}</Tag>
+        if (block.level === 1) return <div className="ball-work-title-group" key={index}>
+          <Tag id="ball-work-title" className={`ball-work-markdown-title${releaseYear ? ' ball-work-markdown-title--with-year' : ''}`}>{parseInline(block.text, `${index}`)}</Tag>
+          {releaseYear && <p className="ball-work-release-year">{releaseYear}</p>}
+        </div>
+        return <Tag key={index}>{parseInline(block.text, `${index}`)}</Tag>
       }
       const { lines } = block
       const kicker = lines.length === 1 && /^\*\*[^*]+\*\*$/.test(lines[0])

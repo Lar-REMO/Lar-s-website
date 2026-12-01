@@ -1,3 +1,5 @@
+import { desktopRatio } from '../../edition/desktopLayout'
+import { readViewport, subscribeViewport } from '../../lib/viewport'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import original from '../../../Art/Edition/main-original.jpg'
@@ -60,25 +62,31 @@ export default function MainArtworkReveal({ enabled, onComplete }) {
     const image = artwork?.querySelector('img.layout-editor-item-image')
     const header = document.querySelector('.site-header')
     if (!image || !header) return undefined
+    let measureFrame = 0
     const measure = () => {
-      const width = document.documentElement.clientWidth
-      const top = clamp(header.getBoundingClientRect().bottom, 0, window.innerHeight)
-      const height = Math.max(1, window.innerHeight - top)
+      measureFrame = 0
+      const viewport = readViewport()
+      const width = viewport.width
+      const top = clamp(header.getBoundingClientRect().bottom, 0, viewport.height)
+      const height = Math.max(1, viewport.height - top)
       const face = measureArtworkFace(image, top)
-      const next = { width, height, top, face, ...layoutTiles(width, height, face, seed.current, colors.current) }
+      const ratio = desktopRatio()
+      const next = { width, height, top, face, ratio, ...layoutTiles(width, height, face, seed.current, colors.current, ratio) }
       geometryRef.current = next; setGeometry(next)
     }
+    const scheduleMeasure = () => { if (!measureFrame) measureFrame = requestAnimationFrame(measure) }
     measure()
-    const observer = new ResizeObserver(measure)
+    const observer = new ResizeObserver(scheduleMeasure)
     for (const element of [image, artwork, artwork.parentElement, artwork.closest('.hero'), header]) if (element) observer.observe(element)
-    const mutation = new MutationObserver(measure)
+    const mutation = new MutationObserver(scheduleMeasure)
     mutation.observe(artwork, { attributes: true, attributeFilter: ['style'] })
-    window.addEventListener('resize', measure); window.addEventListener('scroll', measure, true)
-    image.addEventListener('load', measure)
+    const unsubscribeViewport = subscribeViewport(scheduleMeasure)
+    window.addEventListener('scroll', scheduleMeasure, true)
+    image.addEventListener('load', scheduleMeasure)
     return () => {
-      observer.disconnect(); mutation.disconnect()
-      window.removeEventListener('resize', measure); window.removeEventListener('scroll', measure, true)
-      image.removeEventListener('load', measure)
+      observer.disconnect(); mutation.disconnect(); cancelAnimationFrame(measureFrame)
+      unsubscribeViewport(); window.removeEventListener('scroll', scheduleMeasure, true)
+      image.removeEventListener('load', scheduleMeasure)
     }
   }, [enabled, phase === 'complete'])
 
@@ -95,6 +103,27 @@ export default function MainArtworkReveal({ enabled, onComplete }) {
     element.addEventListener('wheel', stopScroll, { passive: false })
     return () => { element.removeEventListener('wheel', stopScroll) }
   }, [enabled, Boolean(geometry), phase === 'complete'])
+
+  useLayoutEffect(() => {
+    if (!enabled || phase === 'complete') return
+    // The first target is anchored to the cover artwork. Keep keyboard focus
+    // and native scrolling on that cover until the existing reveal finishes.
+    const keepCover = () => { if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' }) }
+    const keyboard = event => {
+      if (event.key === 'Tab') {
+        event.preventDefault()
+        mask.current?.querySelector('.main-reveal-target')?.focus({ preventScroll: true })
+      } else if (['Home','End','PageUp','PageDown','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(event.key)
+        && !(event.key === ' ' && event.target.closest?.('.main-reveal-target'))) event.preventDefault()
+    }
+    keepCover()
+    window.addEventListener('scroll', keepCover, { capture: true })
+    document.addEventListener('keydown', keyboard, true)
+    return () => {
+      window.removeEventListener('scroll', keepCover, true)
+      document.removeEventListener('keydown', keyboard, true)
+    }
+  }, [enabled, phase === 'complete'])
 
   const fillTo = (ripple, target, duration) => new Promise(resolve => {
     cancelAnimationFrame(fillFrame.current); finishFill.current?.(false)
@@ -233,7 +262,7 @@ export default function MainArtworkReveal({ enabled, onComplete }) {
         <div ref={scene} className="main-reveal-scene">
           {renderTiles.filter(tile => !removed.includes(tile.id)).map(tile => {
             const active = tile.id === activeId && step < config.manualRevealCount
-            const style = { left: tile.x, top: tile.y, width: tile.size + config.seamOverlap, height: tile.size + config.seamOverlap, '--tile-color': active ? config.activeColor : tile.color, '--gap-color': config.gapColor, '--tile-gap': `${config.tileGap / 2}px`, '--tile-radius': `${config.cornerRadiusRatio * 100}%`, '--ripple-diameter': `${2 * Math.SQRT2 * tile.size}px` }
+            const style = { left: tile.x, top: tile.y, width: tile.size + config.seamOverlap * geometry.ratio * geometry.ratio, height: tile.size + config.seamOverlap * geometry.ratio * geometry.ratio, '--tile-color': active ? config.activeColor : tile.color, '--gap-color': config.gapColor, '--tile-gap': `${config.tileGap * geometry.ratio / 2}px`, '--tile-radius': `${config.cornerRadiusRatio * 100}%`, '--ripple-diameter': `${2 * Math.SQRT2 * tile.size}px` }
             return <div key={tile.id} data-reveal-tile={tile.id} className="main-reveal-tile" style={style}>
               {active ? <button type="button" className="main-reveal-surface main-reveal-target" disabled={busy || !ready} onPointerEnter={event => hover(event, true)} onPointerLeave={event => hover(event, false)} onFocus={event => hover(event, true)} onBlur={event => hover(event, false)} onClick={activate} aria-label={`揭開主視覺，第 ${step + 1} 步，共 ${config.manualRevealCount} 步`}><span className="main-reveal-ripple" style={{ background: config.hoverColor }} /><img className="main-reveal-remo" src={REMO_IMAGES[step]} alt="" aria-hidden="true" draggable="false" /></button>
                 : <span className="main-reveal-surface" aria-hidden="true" />}

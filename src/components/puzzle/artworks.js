@@ -28,7 +28,7 @@ const avatarProfiles = {
   'genesis-avatar-瑞吉娜': {description: '待會整理完資料之後，一起去吃蛋糕吧！我推薦開心果口味的呢！'},
   'genesis-avatar-帕托': {description: '噓……告訴你一個秘密。其實研究室裡有一個人是幽靈喔！……你猜是誰？'},
   'genesis-avatar-法雷奈': {description: '我的手比較怕冷，所以穿了加長版的袖子喔！很可愛吧！'},
-  'genesis-avatar-艾斯帕依艾': {description: '我考了瑪德蓮，你也來一塊吧。做料理最重要的就是照著步驟來……研究室那群傢伙要是也懂這個道理就好了。'},
+  'genesis-avatar-艾斯帕依艾': {description: '我烤了瑪德蓮，你也來一塊吧。做料理最重要的就是照著步驟來……研究室那群傢伙要是也懂這個道理就好了。'},
   'genesis-avatar-達芙': {description: '既然你都來了，那我考你一個問題吧！放心放心，很簡單的！'},
   'genesis-avatar-多萊絲': {description: '嗯……？啊，抱歉，剛剛在和史密斯先生說話⋯⋯你說到哪裡了？', aside: '（*史密斯先生是幽靈）'},
   'genesis-avatar-衵依': {description: '啊……那個……如果有什麼問題的話，隨時可以來找我……！雖然我不一定能幫上忙就是了……'},

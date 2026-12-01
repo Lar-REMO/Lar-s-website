@@ -1,3 +1,8 @@
+import { COMPACT } from '../edition/desktopLayout'
+import useViewport from '../lib/useViewport'
+import { containFrame } from '../lib/viewport'
+import { storyViewportStyle } from './storybookViewport'
+import { publishedLayoutStyle } from '../edition/publishedLayoutStyle'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './ComicIntro.css'
 import { alignBookAnimation, BOOK_ANIMATION_ORIGIN } from './storybookBookLayout'
@@ -124,7 +129,7 @@ function PublishedStoryLabel({ sourceTextId, config }) {
   const editable = usePersistedEditableText({ id: `story-published-20261025-label-${sourceTextId}`,
     label: `Storybook / Page label / ${sourceTextId}`, defaultValues: defaults })
   const style = buildTextStyle({ type: 'registered', defaults, values: defaults, sourceDefaultKeys: Object.keys(defaults) })
-  return <span ref={editable.ref} {...editable.props} style={{ ...style, ...editable.props.style, whiteSpace: 'pre-wrap' }}>{editable.text ?? defaults.text}</span>
+  return <span ref={editable.ref} {...editable.props} style={{ ...publishedLayoutStyle(style), ...publishedLayoutStyle(editable.props.style), whiteSpace: 'pre-wrap' }}>{editable.text ?? defaults.text}</span>
 }
 
 function ComicIntro({ onContinue, onReady }) {
@@ -166,15 +171,19 @@ function ComicIntro({ onContinue, onReady }) {
     if (import.meta.env.DEV && active?.kind === 'text') selectText(storyTextId)
   }, [storyTextId, active?.kind])
   const [bookPlaybackUrl, setBookPlaybackUrl] = useState(null)
-  const [textScale, setTextScale] = useState(() => Math.min(window.innerWidth / STORYBOOK_STAGE.width, window.innerHeight / STORYBOOK_STAGE.height))
+  const [compactStory, setCompactStory] = useState(() => window.matchMedia(COMPACT).matches)
+  const viewport = useViewport()
+  const textScale = containFrame(viewport, STORYBOOK_STAGE).scale
   const [initialItems] = useState(createStorybookItems)
   const [items, setItems] = useState(initialItems)
   const updateItems = useCallback(nextItems => setItems(nextItems), [])
 
   useEffect(() => {
-    const updateTextScale = () => setTextScale(Math.min(window.innerWidth / STORYBOOK_STAGE.width, window.innerHeight / STORYBOOK_STAGE.height))
-    window.addEventListener('resize', updateTextScale)
-    return () => window.removeEventListener('resize', updateTextScale)
+    const media = window.matchMedia(COMPACT)
+    const update = () => setCompactStory(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
   }, [])
 
   useEffect(() => {
@@ -374,7 +383,7 @@ function ComicIntro({ onContinue, onReady }) {
   return (
     <section
       className="comic-intro"
-      style={{ '--book-animation-origin': BOOK_ANIMATION_ORIGIN }}
+      style={{ '--book-animation-origin': BOOK_ANIMATION_ORIGIN, ...(compactStory ? storyViewportStyle(viewport.width, viewport.height, STORYBOOK_STAGE) : {}) }}
       aria-label="Storybook introduction"
       aria-disabled={!canAdvance || clickLockedRef.current}
       aria-busy={!['ready', 'finished', 'error'].includes(phase)}
@@ -389,7 +398,9 @@ function ComicIntro({ onContinue, onReady }) {
       onKeyDown={handleKeyDown}
       onTransitionEnd={handleIllustrationTransitionEnd}
     >
-      <div className="story-reference-circle" aria-hidden="true" style={{ "--story-scale": textScale }} />
+      <div className="story-copy story-copy--background" style={{ '--story-scale': textScale }} aria-hidden="true">
+        <div className="story-reference-circle" aria-hidden="true" />
+      </div>
       <LayoutEditor
         items={visibleItems}
         initialItems={initialItems}
@@ -405,15 +416,19 @@ function ComicIntro({ onContinue, onReady }) {
           return null
         }}
       />
-      <div className="edition-story-page-label" aria-label={`故事第 ${visibleStoryPage} 頁，共 4 頁`}><PublishedStoryLabel key={sourceTextId} sourceTextId={sourceTextId} config={labelConfig} /><div>{[1,2,3,4].map(page=><i key={page} className={page===visibleStoryPage?'is-current':''}/>)}</div></div>
-      <div id="story-text" ref={storyText.ref} {...storyText.props} style={{ "--story-scale": textScale, ...sentenceStyle, ...storyText.props.style, fontSize: `calc(${storyText.props.style?.fontSize ?? sentenceStyle.fontSize} * ${textScale})` }} className="story-narration" aria-live="polite" aria-atomic="true">
-        <p
-          className="story-narration-line"
-          data-visible={isNarrationVisible}
-          aria-hidden={!isNarrationVisible}
-          onTransitionEnd={handleNarrationTransitionEnd}
-          style={{ whiteSpace: 'pre-wrap' }}
-        >{storyText.text ?? sentenceDefaults.text}</p>
+      <div className="story-copy story-copy--foreground" style={{ '--story-scale': textScale }}>
+        <div className="story-copy-content">
+          <div className="edition-story-page-label" aria-label={`故事第 ${visibleStoryPage} 頁，共 4 頁`}><PublishedStoryLabel key={sourceTextId} sourceTextId={sourceTextId} config={labelConfig} /><div>{[1,2,3,4].map(page=><i key={page} className={page===visibleStoryPage?'is-current':''}/>)}</div></div>
+          <div id="story-text" ref={storyText.ref} {...storyText.props} style={{ "--story-scale": textScale, ...sentenceStyle, ...storyText.props.style, fontSize: `calc(${storyText.props.style?.fontSize ?? sentenceStyle.fontSize} * ${textScale})` }} className="story-narration" aria-live="polite" aria-atomic="true">
+            <p
+              className="story-narration-line"
+              data-visible={isNarrationVisible}
+              aria-hidden={!isNarrationVisible}
+              onTransitionEnd={handleNarrationTransitionEnd}
+              style={{ whiteSpace: 'pre-wrap' }}
+            >{storyText.text ?? sentenceDefaults.text}</p>
+          </div>
+        </div>
       </div>
       {import.meta.env.DEV && active?.kind === 'img' && <div className="storybook-page-selector" role="group" aria-label="Storybook page visibility" onClick={event => event.stopPropagation()}>
         {[1, 2, 3, 4].map(page => <button key={page} type="button" aria-pressed={visibleStoryPage === page} disabled={!['ready', 'finished'].includes(phase)} onClick={() => previewPage(page)}>Page {page}</button>)}

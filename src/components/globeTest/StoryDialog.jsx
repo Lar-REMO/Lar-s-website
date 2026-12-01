@@ -47,7 +47,7 @@ export default function StoryDialog({ chapterId, line, onNext, onClose, onOpenCh
       <header><Text id="story-label">The students' little theatre</Text><button ref={closeRef} onClick={onClose}><Text id="story-close">CLOSE</Text></button></header>
       {ALL_CHAPTERS.map(ch => <div key={ch.id} hidden={chapterId !== ch.id}>
         <h2 id={`gt-title-${ch.id}`}>{ch.title}</h2>
-        <div className="gt-story-illustration" aria-hidden="true">{ch.background && <img src={ch.background} alt="" />}</div>
+        <div className="gt-story-illustration" aria-hidden="true">{ch.background && <img src={active && chapterId === ch.id ? ch.background : undefined} alt="" />}</div>
       </div>)}
       <div ref={logRef} className="gt-chat-log" role="log" aria-label="Student conversation" aria-live="polite" aria-relevant="additions" tabIndex={0}
         onWheel={event => { if (event.deltaY < 0) followLatest.current = false }}
@@ -60,7 +60,7 @@ export default function StoryDialog({ chapterId, line, onNext, onClose, onOpenCh
       {ALL_CHAPTERS.map(ch => <div key={ch.id} hidden={chapterId !== ch.id}>
         {!isStoryPlayable(ch) && <p className="gt-bubble">內容準備中</p>}
         {isStoryPlayable(ch) && ch.dialogue.map((entry,index) => { const character = CHARACTERS[entry.character]; const profile = findCharacterProfile(entry.character); const Avatar = profile ? 'button' : 'div'; return <div className="gt-dialogue" key={entry.id} hidden={line < index} style={{ '--gt-character-color': character.color }}>
-          <Avatar data-layout-owned="component" className={`gt-avatar${profile ? ' gt-avatar-button' : ''}`} aria-hidden={profile ? undefined : true} aria-label={profile ? `開啟${character.name}的角色檔案` : undefined} type={profile ? 'button' : undefined} onClick={profile ? () => onOpenCharacter(profile.id) : undefined} style={{ background: character.avatar || character.initials ? character.color : 'transparent' }}>{character.avatar ? <img src={character.avatar} alt="" /> : character.initials}</Avatar>
+          <Avatar data-layout-owned="component" className={`gt-avatar${profile ? ' gt-avatar-button' : ''}`} aria-hidden={profile ? undefined : true} aria-label={profile ? `開啟${character.name}的角色檔案` : undefined} type={profile ? 'button' : undefined} onClick={profile ? () => onOpenCharacter(profile.id) : undefined} style={{ background: character.avatar || character.initials ? character.color : 'transparent' }}>{character.avatar ? <img src={active && chapterId === ch.id && line >= index ? character.avatar : undefined} decoding="async" alt="" /> : character.initials}</Avatar>
           <div className="gt-dialogue-copy"><h3>{character.name}</h3><p className="gt-bubble">{entry.text}</p></div>
         </div> })}
       </div>)}

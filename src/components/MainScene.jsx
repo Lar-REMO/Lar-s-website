@@ -1,4 +1,7 @@
+import { ownModelResources } from '../lib/modelResources'
+import { createHoverPicking } from '../lib/hoverPicking'
 import { createVisibleFrameLoop } from '../lib/visibleFrameLoop'
+import { readElementFrame, readViewport } from '../lib/viewport'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -25,7 +28,7 @@ import bigGogoImage from '../../Art/Big/Big-decoration/Big-gogo.PNG'
 import bigRoundImage from '../../Art/Big/Big-decoration/Big-round1.PNG'
 import bigLineImage from '../../Art/Big/Big-decoration/Big-line.png'
 
-const BIG_MODEL_URL = new URL('../../Mode/Big.glb', import.meta.url).href
+const BIG_MODEL_URL = new URL('../../Mode/optimized/Big.glb', import.meta.url).href
 const MAX_PIXEL_RATIO = 2
 const ENABLE_MINI_COSMOS = false
 const FUNCTIONAL_PORTAL_IDS = new Set(['globe', 'telescope', 'book-open1', 'book-close1', 'ball', 'potion'])
@@ -204,26 +207,7 @@ function disposeMiniCosmos(root) {
   })
 }
 
-function disposeScene(root) {
-  const geometries = new Set()
-  const materials = new Set()
-  const textures = new Set()
-
-  root.traverse(object => {
-    if (!object.isMesh) return
-    geometries.add(object.geometry)
-    for (const material of [].concat(object.material)) {
-      materials.add(material)
-      for (const value of Object.values(material)) {
-        if (value?.isTexture) textures.add(value)
-      }
-    }
-  })
-
-  geometries.forEach(geometry => geometry.dispose())
-  textures.forEach(texture => texture.dispose())
-  materials.forEach(material => material.dispose())
-}
+function disposeScene(root) { ownModelResources(root).dispose() }
 
 function logModelHierarchy(root) {
   const hierarchy = []
@@ -365,6 +349,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
 
     const raycaster = new THREE.Raycaster()
     const pointer = new THREE.Vector2()
+    const hoverPicking = createHoverPicking()
     let pointerDown = null
     let hoveredInteractionId = null
     let hoveredIconTargetId = null
@@ -372,6 +357,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     let pointerIsDown = false
 
     let modelRoot
+    let modelResources
     let transformDraft = null
     let interactionRegistry
     let magglassObjects = new WeakSet()
@@ -396,7 +382,9 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       if (readiness.pending) readiness.fail(new Error('WebGL context lost'))
       else reportFailure(new Error('WebGL context lost'))
     }
+    const contextRestored = () => { if (!disposed && failed) setRetry(value => value + 1) }
     canvas.addEventListener('webglcontextlost', contextLost)
+    canvas.addEventListener('webglcontextrestored', contextRestored)
     let presentationFocus = 0
     onFocusProgress?.(host, 0)
     let focusAnimation = null
@@ -412,7 +400,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     const toolReactions=[]
     const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)')
     let reducedMotion=motionPreference.matches
-    const updateMotionPreference=()=>{reducedMotion=motionPreference.matches}
+    const updateMotionPreference=()=>{reducedMotion=motionPreference.matches;rendering.request()}
     motionPreference.addEventListener('change',updateMotionPreference)
 
     let hostHasSize = false
@@ -420,8 +408,9 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     let horizontalFraming = 0
 
     const resize = () => {
-      const width = viewportAspect && !fitViewport ? Math.min(host.clientWidth, host.clientHeight * viewportAspect) : host.clientWidth
-      const height = viewportAspect && !fitViewport ? width / viewportAspect : host.clientHeight
+      const area = readElementFrame(host)
+      const width = viewportAspect && !fitViewport ? Math.min(area.width, area.height * viewportAspect) : area.width
+      const height = viewportAspect && !fitViewport ? width / viewportAspect : area.height
       hostHasSize = Boolean(width && height)
       if (!hostHasSize) return
       const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
@@ -446,6 +435,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       renderWidth = width
       renderHeight = height
       applyHorizontalFraming(camera, width, height, horizontalFraming)
+      rendering.request()
     }
 
     const updatePointer = event => {
@@ -476,11 +466,12 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       if (!Number.isFinite(center.x) || !Number.isFinite(center.y)) return null
 
       const rect = canvas.getBoundingClientRect()
+      const viewport = readViewport()
       return {
         x: rect.left + ((center.x + 1) / 2) * rect.width,
         y: rect.top + ((1 - center.y) / 2) * rect.height,
-        viewportWidth: window.innerWidth,
-        viewportHeight: window.innerHeight,
+        viewportWidth: viewport.width,
+        viewportHeight: viewport.height,
       }
     }
 
@@ -512,6 +503,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     }
 
     const animateCameraTo = (targetPosition, targetControlsTarget, viewSettings) => {
+      rendering.request()
       if (transitionHandoff) {
         controls.enableDamping = originalDamping
         controls.enabled = true
@@ -616,8 +608,9 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       }
 
       const startTransform = backdropGroup.style.transform || 'none'
+      const viewport = readViewport()
       const endTransform = focused
-        ? `translate3d(${window.innerWidth * FOCUS_BACKDROP_CONFIG.xRatio}px, ${window.innerHeight * FOCUS_BACKDROP_CONFIG.yRatio}px, 0px) scale(${FOCUS_BACKDROP_CONFIG.scale})`
+        ? `translate3d(${viewport.width * FOCUS_BACKDROP_CONFIG.xRatio}px, ${viewport.height * FOCUS_BACKDROP_CONFIG.yRatio}px, 0px) scale(${FOCUS_BACKDROP_CONFIG.scale})`
         : ''
       if (focused) backdropGroup.style.zIndex = String(FOCUS_BACKDROP_CONFIG.zIndex)
       if (reducedMotion) {
@@ -692,7 +685,18 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     }
 
     const handlePointerMove = event => {
-      if (event.pointerType === 'touch' && pointerDown && Math.hypot(event.clientX-pointerDown.x,event.clientY-pointerDown.y)>6) pointerDown.moved = true
+      rendering.request()
+      hoverPicking.move(event)
+      if (hoverPicking.dragging) {
+        if (pointerDown) pointerDown.moved = true
+        hoveredInteractionId = null
+        hoveredIconTargetId = null
+        canvas.style.cursor = ''
+        hideHoverIcon()
+      }
+    }
+
+    const refreshPointerHover = event => {
       const intersections = getRaycastIntersections(event)
       const entry = resolveInteractionHit(intersections)
       const interactionId = entry?.id || null
@@ -722,6 +726,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     }
 
     const handleEditorTransform = event => {
+      rendering.request()
       const object = event.detail?.object
       for (const reaction of toolReactions) if (reaction.root === object) {
         reaction.y = object.position.y
@@ -731,25 +736,29 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     }
     if (import.meta.env.DEV) window.addEventListener('model-editor-transform-change', handleEditorTransform)
     const handlePointerDown = event => {
+      rendering.request()
+      hoverPicking.down(event)
       if (event.pointerType === 'touch' && !event.isPrimary) { pointerDown = null; return }
       if (import.meta.env.DEV && document.body.dataset.devEditing === '3d') return
       pointerIsDown = true
-      hoveredIconTargetId = resolveHoverIconTarget(getRaycastIntersections(event))?.id || null
+      hoveredIconTargetId = hoverPicking.dragging ? null : resolveHoverIconTarget(getRaycastIntersections(event))?.id || null
       suppressedHoverTargetId = hoveredIconTargetId
       hideHoverIcon()
       pointerDown = { x: event.clientX, y: event.clientY, time: performance.now() }
     }
 
     const handlePointerUp = event => {
+      rendering.request()
+      const dragged = hoverPicking.up(event)
       if (import.meta.env.DEV && document.body.dataset.devEditing === '3d') { pointerDown = null; return }
-      const intersections = getRaycastIntersections(event)
+      const intersections = dragged ? [] : getRaycastIntersections(event)
       const releaseHoverTarget = resolveHoverIconTarget(intersections)
       pointerIsDown = false
       hoveredIconTargetId = releaseHoverTarget?.id || null
       suppressedHoverTargetId = hoveredIconTargetId
       hideHoverIcon()
       if (!pointerDown) return
-      const moved = pointerDown.moved
+      const moved = pointerDown.moved || dragged
       const distance = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y)
       const duration = performance.now() - pointerDown.time
       pointerDown = null
@@ -774,7 +783,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       }
     }
 
-    const handlePointerCancel = () => {pointerDown=null;pointerIsDown=false;hideHoverIcon()}
+    const handlePointerCancel = () => {rendering.request();hoverPicking.cancel();hoveredInteractionId=null;canvas.style.cursor='';pointerDown=null;pointerIsDown=false;hideHoverIcon()}
     const handleEditionReset = () => {resetBigView();onCloseIntroduction?.()}
     window.addEventListener('edition-reset-view',handleEditionReset)
     const handleEditionInspect = event => {
@@ -788,6 +797,8 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     }
     window.addEventListener('edition-inspect-object',handleEditionInspect)
     const handlePointerLeave = () => {
+      rendering.request()
+      hoverPicking.clear()
       hoveredInteractionId = null
       hoveredIconTargetId = null
       canvas.style.cursor = ''
@@ -801,19 +812,19 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       // again before drawing: layout or DPR may have changed while GLB/GPU work
       // was pending, without its ResizeObserver callback having run yet.
       if (readiness.pending) resize()
-      if (!readyToPresent || !hostHasSize) {
-        rendering.request()
-        return
-      }
+      if (!readyToPresent || !hostHasSize) return
       const delta=previousTime?Math.min((now-previousTime)/1000,.1):0
       elapsed += delta
       previousTime = now
       // Only complete tool roots react. The table and multipart globe stay anchored.
+      let toolMotion = false
       const reactionFollow = 1-Math.exp(-TOOL_REACTION.damping*delta)
       for(const reaction of toolReactions){
         if (import.meta.env.DEV && document.body.dataset.devEditing === '3d') continue
         const target=!reducedMotion&&!pointerIsDown&&!focusedInteractionId&&hoveredInteractionId===reaction.id?1:0
         reaction.amount += (target-reaction.amount)*reactionFollow
+        if (Math.abs(target-reaction.amount)<1e-5) reaction.amount=target
+        if (target || reaction.amount) toolMotion=true
         if(reducedMotion||pointerIsDown||focusedInteractionId)reaction.amount=0
         reaction.root.position.y=reaction.y+reaction.lift*reaction.amount
         reaction.root.rotation.z=reaction.z+Math.sin(elapsed*2)*TOOL_REACTION.tiltRadians*reaction.amount
@@ -847,6 +858,8 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         controls.update()
       }
       updateCosmosBillboard?.(camera)
+      const hoverEvent = hoverPicking.take()
+      if (hoverEvent) refreshPointerHover(hoverEvent)
       try {
         if (readiness.pending) {
           // The reset view must match the first presented viewport, including
@@ -881,10 +894,15 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         if (readiness.pending) readiness.fail(error); else reportFailure(error)
         return
       }
-      rendering.request()
+      if (focusAnimation || transitionHandoff || toolMotion || miniCosmos) rendering.request()
+      else previousTime=0
     }
 
     const rendering = createVisibleFrameLoop(render, { onResume: () => { previousTime = 0 } })
+    const invalidate = () => rendering.request()
+    controls.addEventListener('change', invalidate)
+    const restoreFrame = () => { if (!document.hidden) rendering.request() }
+    document.addEventListener('visibilitychange', restoreFrame)
     const observer = new ResizeObserver(resize)
     observer.observe(host)
     window.addEventListener('resize', resize)
@@ -910,6 +928,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
 
       try {
         modelRoot = gltf.scene
+        modelResources = ownModelResources(modelRoot)
         logModelHierarchy(modelRoot)
         interactionRegistry = createBigInteractionRegistry(modelRoot)
         const magglassRoot = modelRoot.getObjectByName('magglass')
@@ -967,7 +986,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         })
         scene.updateMatrixWorld(true)
         await renderer.compileAsync(scene, camera)
-        if (!disposed && readiness.pending) readyToPresent = true
+        if (!disposed && readiness.pending) { readyToPresent = true; rendering.request() }
       } catch (error) { if (!disposed) readiness.fail(error) }
     }).catch(error => { if (!disposed) readiness.fail(error) })
 
@@ -975,8 +994,10 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
 
     return () => {
       disposed = true
+      hoverPicking.cancel()
       readiness.dispose()
       canvas.removeEventListener('webglcontextlost', contextLost)
+      canvas.removeEventListener('webglcontextrestored', contextRestored)
       rendering.dispose()
       observer.disconnect()
       window.removeEventListener('resize', resize)
@@ -1001,13 +1022,16 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         backdropGroup.style.zIndex = ''
       }
       motionPreference.removeEventListener('change',updateMotionPreference)
+      document.removeEventListener('visibilitychange', restoreFrame)
+      controls.removeEventListener('change', invalidate)
       controls.dispose()
       if (modelRoot) {
         scene.remove(modelRoot)
-        disposeScene(modelRoot)
+        modelResources?.dispose(modelRoot)
       }
       if (miniCosmos) disposeMiniCosmos(miniCosmos)
       renderer.dispose()
+      renderer.forceContextLoss()
       canvas.remove()
       hoverIcon.remove()
     }

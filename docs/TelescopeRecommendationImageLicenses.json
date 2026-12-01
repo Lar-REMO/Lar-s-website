@@ -619,6 +619,34 @@
       "requestedSourceUrl": "https://www.pexels.com/zh-tw/photo/26381580/"
     },
     {
+      "characterId": "vils",
+      "characterName": "維爾斯",
+      "image": "/images/telescope/recommendations/vils-fremantle.jpg",
+      "imageAlt": "班伯里碼頭和城市建築的風景",
+      "photoCredit": {
+        "title": "班伯里碼頭和城市建築的風景",
+        "author": "Anh Thu Le",
+        "sourceUrl": "https://www.pexels.com/zh-tw/photo/40827255/",
+        "sourceLabel": "Pexels 原始照片頁 ↗",
+        "license": "Pexels License",
+        "licenseVersion": null,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "modifications": "使用 Pexels 官方 1200px 等比例壓縮 JPEG（auto=compress、cs=tinysrgb、fit=max）；未指定裁切，本站未拉伸、調色或再次轉檔。網頁以 object-fit: cover 置中等比例填滿圖框，超出部分僅於顯示時裁切；本地圖檔未變更。",
+        "verifiedAt": "2026-11-26",
+        "width": 1200,
+        "height": 800
+      },
+      "note": "依指定來源使用班伯里碼頭照片，作為西澳港口風光參考；並非弗里曼特爾實景。",
+      "provider": "Pexels",
+      "photographerUrl": "https://www.pexels.com/zh-tw/@anh-thu-le-2161532235/",
+      "originalUrl": "https://images.pexels.com/photos/40827255/pexels-photo-40827255.jpeg",
+      "originalWidth": 5992,
+      "originalHeight": 3995,
+      "downloadUrl": "https://images.pexels.com/photos/40827255/pexels-photo-40827255.jpeg?auto=compress&cs=tinysrgb&fit=max&w=1200",
+      "bytes": 118581,
+      "assetSha256": "0e30094bd4a470ca3b1ce2f4b04c779e1dd28adfc0acb9fc5cf1e7a36a3e9fee"
+    },
+    {
       "characterId": "pato",
       "characterName": "帕托",
       "image": "/images/telescope/recommendations/pato-nazca-lines.jpg",
@@ -856,6 +884,33 @@
       "bytes": 253953,
       "assetSha256": "7dcfa40950bb3441bfaaf06616001524dfe6bf6f2945b7514ee98ca2245884fd",
       "requestedSourceUrl": "https://commons.wikimedia.org/wiki/File:Pefnos_egg.jpg"
+    },
+    {
+      "characterId": "shiyi",
+      "characterName": "夜溯時一",
+      "image": "/images/telescope/recommendations/shiyi-tibet.jpg",
+      "imageAlt": "山脈中的城市風景",
+      "photoCredit": {
+        "title": "山脈中的城市風景",
+        "author": "conghui hou",
+        "sourceUrl": "https://www.pexels.com/zh-tw/photo/6144757/",
+        "sourceLabel": "Pexels 原始照片頁 ↗",
+        "license": "Pexels License",
+        "licenseVersion": null,
+        "licenseUrl": "https://www.pexels.com/license/",
+        "modifications": "使用 Pexels 官方 1200px 等比例壓縮 JPEG（auto=compress、cs=tinysrgb、fit=max）；未指定裁切，本站未拉伸、調色或再次轉檔。網頁以 object-fit: cover 置中等比例填滿圖框，超出部分僅於顯示時裁切；本地圖檔未變更。",
+        "verifiedAt": "2026-11-26",
+        "width": 1200,
+        "height": 801
+      },
+      "provider": "Pexels",
+      "photographerUrl": "https://www.pexels.com/zh-tw/@conghui-hou-10236862/",
+      "originalUrl": "https://images.pexels.com/photos/6144757/pexels-photo-6144757.jpeg",
+      "originalWidth": 7360,
+      "originalHeight": 4912,
+      "downloadUrl": "https://images.pexels.com/photos/6144757/pexels-photo-6144757.jpeg?auto=compress&cs=tinysrgb&fit=max&w=1200",
+      "bytes": 221393,
+      "assetSha256": "5d748592b313bb35efc6231788056d57923cac7fb98c401cfbbd1129588288ec"
     },
     {
       "characterId": "farenai",

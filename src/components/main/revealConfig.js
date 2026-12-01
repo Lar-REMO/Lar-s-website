@@ -1,3 +1,4 @@
+import { desktopRatio } from '../../edition/desktopLayout.js'
 // All durations are milliseconds. Face coordinates refer to the original JPEG.
 export const MAIN_REVEAL = {
   baseColor: '#A2D8DE', activeColor: '#55c0d7', hoverColor: '#F691A6', gapColor: '#FDF9EE',
@@ -40,10 +41,10 @@ export function tileColor(column, row, seed, cache, assignedGroup) {
   cache.set(id, color)
   return color
 }
-export function layoutTiles(width, height, face, seed, cache) {
+export function layoutTiles(width, height, face, seed, cache, ratio = desktopRatio()) {
   // A slightly larger face cell is allowed when the rendered difference exceeds
   // the reference tile size; the entire lattice still consists of equal squares.
-  const size = Math.max(clamp(width * MAIN_REVEAL.tileSize.viewportRatio, MAIN_REVEAL.tileSize.min, MAIN_REVEAL.tileSize.max), Math.max(face.width, face.height) * MAIN_REVEAL.tileSize.facePadding)
+  const size = Math.max(clamp(width * MAIN_REVEAL.tileSize.viewportRatio, MAIN_REVEAL.tileSize.min * ratio, MAIN_REVEAL.tileSize.max * ratio), Math.max(face.width, face.height) * MAIN_REVEAL.tileSize.facePadding)
   const originX = face.x - size / 2, originY = face.y - size / 2
   const left = Math.floor(-originX / size), right = Math.ceil((width - originX) / size)
   const top = Math.floor(-originY / size), bottom = Math.ceil((height - originY) / size)

@@ -166,6 +166,24 @@
       "height": 800
     }
   },
+  "vils": {
+    "image": "/images/telescope/recommendations/vils-fremantle.jpg",
+    "imageAlt": "班伯里碼頭和城市建築的風景",
+    "photoCredit": {
+      "title": "班伯里碼頭和城市建築的風景",
+      "author": "Anh Thu Le",
+      "sourceUrl": "https://www.pexels.com/zh-tw/photo/40827255/",
+      "sourceLabel": "Pexels 原始照片頁 ↗",
+      "license": "Pexels License",
+      "licenseVersion": null,
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modifications": "使用 Pexels 官方 1200px 等比例壓縮 JPEG（auto=compress、cs=tinysrgb、fit=max）；未指定裁切，本站未拉伸、調色或再次轉檔。網頁以 object-fit: cover 置中等比例填滿圖框，超出部分僅於顯示時裁切；本地圖檔未變更。",
+      "verifiedAt": "2026-11-26",
+      "width": 1200,
+      "height": 800
+    },
+    "note": "依指定來源使用班伯里碼頭照片，作為西澳港口風光參考；並非弗里曼特爾實景。"
+  },
   "pato": {
     "image": "/images/telescope/recommendations/pato-nazca-lines.jpg",
     "imageAlt": "秘魯・納斯卡線：秘魯著名的納斯卡線條鳥瞰圖",
@@ -213,6 +231,23 @@
       "verifiedAt": "2026-11-21",
       "width": 1280,
       "height": 830
+    }
+  },
+  "shiyi": {
+    "image": "/images/telescope/recommendations/shiyi-tibet.jpg",
+    "imageAlt": "山脈中的城市風景",
+    "photoCredit": {
+      "title": "山脈中的城市風景",
+      "author": "conghui hou",
+      "sourceUrl": "https://www.pexels.com/zh-tw/photo/6144757/",
+      "sourceLabel": "Pexels 原始照片頁 ↗",
+      "license": "Pexels License",
+      "licenseVersion": null,
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modifications": "使用 Pexels 官方 1200px 等比例壓縮 JPEG（auto=compress、cs=tinysrgb、fit=max）；未指定裁切，本站未拉伸、調色或再次轉檔。網頁以 object-fit: cover 置中等比例填滿圖框，超出部分僅於顯示時裁切；本地圖檔未變更。",
+      "verifiedAt": "2026-11-26",
+      "width": 1200,
+      "height": 801
     }
   },
   "farenai": {

@@ -9,7 +9,7 @@
 /* Independently editable native geometry; no screenshot-derived assets. */
 .site-shell[data-edition-page="home"] .home-content { position: relative; isolation: isolate; }
 .home-geometry { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.home-geometry-curve { display: block; width: 100%; height: 100%; overflow: visible; }
+.home-geometry-curve { position:absolute; top:0; left:0; display:block; width:100%; height:100dvh; overflow:hidden; }
 .site-shell[data-edition-page="home"] .edition-hero,
 .site-shell[data-edition-page="home"] .edition-explore { position: relative; z-index: 1; background: transparent; }
 .home-content .edition-hero { isolation: isolate; }

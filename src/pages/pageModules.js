@@ -1,0 +1,31 @@
+import { createPageLoader } from '../lib/pagePreload'
+const portalComics = createPageLoader(() => import('../components/portalComics/ComicPages'))
+const comicPage = name => createPageLoader(() => portalComics().then(module => ({ default: module[name] })))
+export const pageModules = {
+  intro: createPageLoader(() => import('../dev/history/HistoryTest')),
+  comic: createPageLoader(() => import('../components/ComicIntro')),
+  home: createPageLoader(() => import('./HomePage')),
+  scene: createPageLoader(() => import('../components/bigTest/BigTest')),
+  characters: createPageLoader(() => import('../dev/characters/CharactersPage')),
+  puzzle: createPageLoader(() => import('../components/puzzle/PuzzlePage')),
+  'ball-test': createPageLoader(() => import('../components/ballTest/BallTest')),
+  'human-test': createPageLoader(() => import('../components/humanTest/HumanTest')),
+  'natural-test': createPageLoader(() => import('../components/naturalTest/NaturalTest')),
+  telescope: createPageLoader(() => import('../components/telescopeTest/TelescopeTest')),
+  globe: createPageLoader(() => import('../components/globeTest/GlobeTest')),
+  'bottled-weather': createPageLoader(() => import('../components/weather/WeatherPage')),
+  't-comic': createPageLoader(() => import('../components/TComicPage')),
+  'globe-comic': comicPage('GlobeComicPage'),
+  'natural-comic': comicPage('NaturalComicPage'),
+  'human-comic': comicPage('HumanComicPage'),
+  'ball-comic': comicPage('BallComicPage'),
+}
+const aliases = { 'big-test': 'scene', transitioning: 'comic', 'globe-test': 'globe', 'telescope-test': 'telescope' }
+export function preloadScreen(screen) {
+  return pageModules[aliases[screen] || screen]?.() || Promise.resolve()
+}
+export function warmScreen(screen) {
+  // A rejected speculative import remains retryable; actual mounting is owned
+  // by the existing DestinationBoundary and its recovery UI.
+  preloadScreen(screen).catch(error => console.warn('[Page preload]', screen, error))
+}

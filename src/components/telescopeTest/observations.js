@@ -1,14 +1,8 @@
 import recommendationsMarkdown from '../../../content/telescope/recommendations.md?raw'
+import { characterAvatars } from '../../dev/characters/characters'
 import { parseRecommendations } from './recommendationsParser'
 
-const avatarFiles = import.meta.glob('../../../Art/avatar/*.jpg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const avatarUrls = Object.fromEntries(
-  Object.entries(avatarFiles).map(([path, url]) => [path.replace('../../../', ''), url]),
-)
+const avatarUrls = Object.fromEntries(Object.entries(characterAvatars).map(([name, url]) => [`Art/avatar/${name}.jpg`, url]))
 
 export const RECOMMENDATIONS = parseRecommendations(recommendationsMarkdown, avatarUrls)
 

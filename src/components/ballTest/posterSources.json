@@ -2,10 +2,11 @@
   "the-big-short": {
     "id": "the-big-short",
     "workTitle": "The Big Short",
+    "releaseYear": "2015",
     "category": "movies",
     "sourcePlatform": "TMDB",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/znvo8sEcGSHaZ9C59dqQLYf0YAC.jpg",
-    "sourcePageUrl": null,
+    "sourcePageUrl": "https://www.themoviedb.org/movie/318846-the-big-short/images/posters",
     "officialWorkUrl": "https://www.paramount.com/movies/the-big-short",
     "originalImagePublisher": null,
     "originTrace": "指定 TMDB 圖與官方素材版本的同一性及海報設計權歸屬尚待確認。",
@@ -48,10 +49,11 @@
   "the-parent-trap": {
     "id": "the-parent-trap",
     "workTitle": "The Parent Trap",
+    "releaseYear": "1998",
     "category": "movies",
     "sourcePlatform": "TMDB",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/p4dGmi8u9W0HHyVXcgWPoiFfKTF.jpg",
-    "sourcePageUrl": null,
+    "sourcePageUrl": "https://www.themoviedb.org/movie/9820-the-parent-trap/images/posters",
     "officialWorkUrl": "https://movies.disney.com/the-parent-trap-1998",
     "originalImagePublisher": null,
     "originTrace": "以 1998 年電影官方頁為作品參考；指定圖的版本與權利鏈尚待確認。",
@@ -146,19 +148,21 @@
   "hunter-x-hunter": {
     "id": "hunter-x-hunter",
     "workTitle": "HUNTER × HUNTER",
-    "category": "anime",
+    "releaseYear": "1998",
+    "category": "manga",
     "sourcePlatform": "TMDB",
+    "imageDescription": "2011年電視動畫版宣傳海報；不是漫畫單行本封面。",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/pAmBHolwskLDOsQlPSAevsToQpw.jpg",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://www.ntv.co.jp/hunterhunter/caststaff/index.html",
+    "sourcePageUrl": "https://www.themoviedb.org/tv/46298-hunter-x-hunter/images/posters",
+    "officialWorkUrl": "https://www.shonenjump.com/j/rensai/hunter/",
     "originalImagePublisher": null,
-    "originTrace": "作品另有 1999 年動畫版本；未確認指定圖的動畫年分／版本，不把 2011 年製作名單當成指定圖的唯一權利人。",
+    "originTrace": "TMDB 圖片頁對應 2011 年電視動畫版；圖片不是漫畫單行本封面，海報設計權利鏈尚待確認。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
       {
         "name": "冨樫義博／集英社",
         "role": "原作者／出版方",
-        "sourceUrl": "https://www.ntv.co.jp/hunterhunter/caststaff/index.html",
+        "sourceUrl": "https://www.shonenjump.com/j/rensai/hunter/",
         "officialNotice": null
       },
       {
@@ -198,15 +202,23 @@
   "witch-watch": {
     "id": "witch-watch",
     "workTitle": "WITCH WATCH",
-    "category": "anime",
+    "releaseYear": "2021",
+    "category": "manga",
     "sourcePlatform": "TMDB",
+    "imageDescription": "2025年電視動畫版宣傳海報；不是漫畫單行本封面。",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/6thVm2QGuRqCdiT4nZ6tSFLoYc4.jpg",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://witchwatch-anime.com/",
+    "sourcePageUrl": "https://www.themoviedb.org/tv/261868/images/posters",
+    "officialWorkUrl": "https://www.shonenjump.com/j/rensai/witch/",
     "originalImagePublisher": null,
-    "originTrace": "官方頁可追溯作品權利相關方；未確認指定 TMDB 版本的海報再利用許可。",
+    "originTrace": "TMDB 圖片頁對應 2025 年電視動畫版；圖片不是漫畫單行本封面，海報設計權利鏈尚待確認。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
+      {
+        "name": "篠原健太／集英社",
+        "role": "漫畫原作者／出版方",
+        "sourceUrl": "https://www.shonenjump.com/j/rensai/witch/",
+        "officialNotice": null
+      },
       {
         "name": "篠原健太／集英社・ウィッチウォッチ製作委員会・MBS",
         "role": "動畫官方版權列示",
@@ -244,15 +256,23 @@
   "monthly-girls-nozaki-kun": {
     "id": "monthly-girls-nozaki-kun",
     "workTitle": "月刊少女野崎くん",
-    "category": "anime",
+    "releaseYear": "2011",
+    "category": "manga",
     "sourcePlatform": "TMDB",
+    "imageDescription": "2014年電視動畫版宣傳海報；不是漫畫單行本封面。",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/4842Nau95xD3D2G2vgmFxiVIFP8.jpg",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://www.kadokawa.co.jp/product/video2565/",
+    "sourcePageUrl": "https://www.themoviedb.org/tv/61379-monthly-girls-nozaki-kun/images/posters",
+    "officialWorkUrl": "https://www.ganganonline.com/title/6",
     "originalImagePublisher": null,
-    "originTrace": "官方作品頁不等於指定海報的重新託管授權。",
+    "originTrace": "TMDB 圖片頁對應 2014 年電視動畫版；圖片不是漫畫單行本封面，海報設計權利鏈尚待確認。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
+      {
+        "name": "椿いづみ／SQUARE ENIX",
+        "role": "漫畫原作者／出版方",
+        "sourceUrl": "https://www.ganganonline.com/title/6",
+        "officialNotice": null
+      },
       {
         "name": "椿いづみ／スクウェアエニックス・「月刊少女野崎くん」製作委員会",
         "role": "動畫官方版權列示",
@@ -290,6 +310,7 @@
   "old-poverty-chronicles": {
     "id": "old-poverty-chronicles",
     "workTitle": "老窮奇幻紀事",
+    "releaseYear": "2024",
     "category": "novels",
     "sourcePlatform": "博客來",
     "requestedImageUrl": "https://im1.book.com.tw/image/getImage?i=https://www.books.com.tw/img/E05/021/28/E050212894.jpg&v=66135f72k&w=348&h=348",
@@ -348,13 +369,18 @@
   "okay-for-now": {
     "id": "okay-for-now",
     "workTitle": "Okay for Now",
+    "releaseYear": "2011",
     "category": "novels",
-    "sourcePlatform": "Google 圖片快取",
-    "requestedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrBCjJLEQ3BDxy6TOOxujZHc2qG2wMru3dg20_HUIe4g&s=10",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://www.nationalbook.org/books/okay-for-now/",
+    "sourcePlatform": "Internet Archive（同版館藏封面掃描）",
+    "requestedImageUrl": "https://archive.org/download/okayfornow0000schm/__ia_thumb.jpg",
+    "sourcePageUrl": "https://archive.org/details/okayfornow0000schm",
+    "sourcePageLabel": "同版館藏掃描來源頁",
+    "officialWorkUrl": "https://www.harpercollins.com/products/okay-for-now-gary-d-schmidt",
     "originalImagePublisher": null,
-    "originTrace": "有多種版本；不得將其他版次的封面插畫署名套用到此快取圖。",
+    "imageDescription": "Internet Archive 館藏掃描與目前使用的 Clarion Books 封面圖像一致；館藏掃描不代表取得封面再利用授權。",
+    "imageUrlLabel": "2011 年 Clarion Books 版同版封面掃描",
+    "localImageOriginUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrBCjJLEQ3BDxy6TOOxujZHc2qG2wMru3dg20_HUIe4g&s=10",
+    "originTrace": "此作品有多種封面版本；Internet Archive 館藏掃描可與目前使用的 2011 年 Clarion Books 封面圖像比對，但不證明封面權利或再利用許可。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
       {
@@ -371,9 +397,9 @@
       }
     ],
     "permissionStatus": "pending-permission",
-    "permissionSummary": "Google 僅提供搜尋／快取，並非封面權利人；指定快取 ID 搜尋未找到可核實的原始發布頁、版次及授權。",
+    "permissionSummary": "Internet Archive 頁面可供館藏封面比對，但不授予封面再利用權；目前本地圖片曾由 Google 圖片快取取得，尚未確認其原始發布者與封面授權。",
     "policyUrls": [
-      "https://support.google.com/websearch/answer/29508"
+      "https://archive.org/about/terms.php"
     ],
     "localPath": "/images/recommendations/literature/okay-for-now.jpg",
     "plannedLocalPath": "/images/recommendations/literature/okay-for-now.jpg",
@@ -406,12 +432,17 @@
   "all-tomorrows": {
     "id": "all-tomorrows",
     "workTitle": "All Tomorrows",
+    "releaseYear": "2006",
     "category": "novels",
     "sourcePlatform": "Google 圖片快取",
     "requestedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqfTkwjwYun7CygmFF-EB1B3n6qs1fujOjzsxtGnpl6w&s",
     "sourcePageUrl": null,
     "officialWorkUrl": "https://cmkosemen.com/books.html",
     "originalImagePublisher": null,
+    "imageDescription": "現用封面為綠色插畫圖；其原始發布頁與確切版次未能核實。作者書目及 Internet Archive 資料可核對作品於 2006 年公開，但不證明此圖片即為 2006 年電子書原始封面。",
+    "imageUrlLabel": "目前使用的 Google 快取圖片",
+    "sourcePageUrl": "https://archive.org/details/alltomorrows",
+    "sourcePageLabel": "2006 年電子書資料頁（作品年代參考，非圖片原始來源）",
     "originTrace": "作者官方書目可核對作者及出版方，但指定快取圖未能追溯原頁；不能因原作曾免費提供閱讀便推定封面可轉載。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
@@ -464,13 +495,16 @@
   "hamilton": {
     "id": "hamilton",
     "workTitle": "Hamilton",
+    "releaseYear": "2015",
     "category": "performing-arts",
     "sourcePlatform": "TMDB",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/h1B7tW0t399VDjAcWJh8m87469b.jpg",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://hamiltonmusical.com/london/cast-creative/",
+    "sourcePageUrl": "https://www.themoviedb.org/movie/556574-hamilton/images/posters",
+    "sourcePageLabel": "TMDB《Hamilton》（2020年百老匯演出錄影）海報資料頁",
+    "officialWorkUrl": "https://hamiltonmusical.com/",
+    "imageDescription": "此指定海報對應2020年原版百老匯演出錄影，不是2015年音樂劇原作的首演海報。",
     "originalImagePublisher": null,
-    "originTrace": "舞台作品、2020 年影像及特定海報美術的權利須區分；此 TMDB 圖的製作版本及美術權利人尚待確認。",
+    "originTrace": "指定圖像列於 TMDB《Hamilton》（2020）演出錄影海報頁；該影像記錄原版百老匯演出，非2015年音樂劇原作首演海報。此圖片的原始發布者及美術權利人尚待確認。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
       {
@@ -516,13 +550,16 @@
   "come-from-away": {
     "id": "come-from-away",
     "workTitle": "Come From Away",
+    "releaseYear": "2015",
     "category": "performing-arts",
     "sourcePlatform": "TMDB",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/9hAdtFyiRPyUYtWHzlPIDVsIUQ2.jpg",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://www.mtishows.com/come-from-away",
+    "sourcePageUrl": "https://www.themoviedb.org/movie/727333-come-from-away/images/posters",
+    "sourcePageLabel": "TMDB《Come From Away》（2021年百老匯演出錄影）海報資料頁",
+    "officialWorkUrl": "https://comefromaway.com/",
+    "imageDescription": "此指定海報對應2021年百老匯演出錄影；音樂劇原作於2015年首演，這不是首演海報。",
     "originalImagePublisher": null,
-    "originTrace": "Apple 官方提供 Key Art 入口，但未核實與指定 TMDB 圖相同，也未確認本站符合該宣傳素材使用條件；不另行替換或下載。",
+    "originTrace": "指定圖像列於 TMDB 2021 年《Come From Away》百老匯演出錄影海報頁；未確認原始發布者及該素材的美術權利人。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
       {
@@ -568,13 +605,16 @@
   "next-to-normal": {
     "id": "next-to-normal",
     "workTitle": "Next to Normal",
+    "releaseYear": "2008",
     "category": "performing-arts",
     "sourcePlatform": "TMDB",
     "requestedImageUrl": "https://image.tmdb.org/t/p/original/whKyzehrdUDDhhseHTvuttHZUkH.jpg",
-    "sourcePageUrl": null,
+    "sourcePageUrl": "https://www.themoviedb.org/movie/1228596-next-to-normal/images/posters",
+    "sourcePageLabel": "TMDB《Next to Normal》（2024年 Donmar Warehouse／西區製作錄影）海報資料頁",
     "officialWorkUrl": "https://www.mtishows.com/next-to-normal",
+    "imageDescription": "此指定海報對應2024年 Donmar Warehouse／倫敦西區製作演出錄影；音樂劇原作於2008年首演，這不是原版首演海報。",
     "originalImagePublisher": null,
-    "originTrace": "MTI 舞台演出／宣傳方案不代表此 TMDB 海報已有許可；指定海報的演出版本、攝影與設計者待確認。",
+    "originTrace": "指定圖像列於 TMDB《Next to Normal》演出錄影海報頁，頁面所述為2024年 Donmar Warehouse／倫敦西區製作錄影；圖片的原始發布者及美術權利人尚待確認。",
     "posterRightsHolder": "尚待確認",
     "workRightsParties": [
       {
@@ -626,10 +666,11 @@
   "persona-3-reload": {
     "id": "persona-3-reload",
     "workTitle": "Persona 3 Reload",
+    "releaseYear": "2024",
     "category": "games",
     "sourcePlatform": "MobyGames",
     "requestedImageUrl": "https://cdn.mobygames.com/covers/18191503-persona-3-reload-windows-apps-front-cover.jpg",
-    "sourcePageUrl": null,
+    "sourcePageUrl": "https://www.mobygames.com/game/216878/persona-3-reload/cover/group-382956/cover-915938/",
     "officialWorkUrl": "https://asia.sega.com/p3r/cht/",
     "originalImagePublisher": null,
     "originTrace": "來源檔名標示 Windows Apps front cover；尚未核實掃描／上傳者及封面再利用許可。實況或遊戲截圖規範不等於包裝封面授權。原有 REMOANPU 自繪素材保留於專案，現改用本次指定海報。",
@@ -672,11 +713,12 @@
   "raging-loop": {
     "id": "raging-loop",
     "workTitle": "人狼村之謎（Raging Loop／レイジングループ）",
+    "releaseYear": "2015",
     "category": "games",
     "sourcePlatform": "MobyGames",
     "requestedImageUrl": "https://cdn.mobygames.com/7bb5839a-abfc-11ed-82af-02420a000136.webp",
-    "sourcePageUrl": null,
-    "officialWorkUrl": "https://www.kemco.jp/applipage/ps/top.html",
+    "sourcePageUrl": "https://www.mobygames.com/game/136189/raging-loop/cover/group-234170/cover-600151/",
+    "officialWorkUrl": "https://www.kemco.jp/sp/games/rl/",
     "originalImagePublisher": null,
     "originTrace": "不以 2024 年官方產品標示推定此指定圖的發行地區、平台、年份或美術權利鏈；原始 MobyGames 圖片頁未確認。",
     "posterRightsHolder": "尚待確認",
@@ -718,6 +760,7 @@
   "fate-grand-order": {
     "id": "fate-grand-order",
     "workTitle": "Fate/Grand Order",
+    "releaseYear": "2015",
     "category": "games",
     "sourcePlatform": "巴哈姆特",
     "requestedImageUrl": "https://p2.bahamut.com.tw/B/2KU/36/0001206836.JPG",

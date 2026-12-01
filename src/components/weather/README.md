@@ -1,6 +1,6 @@
 # Bottled Weather 正式功能頁
 
-專案：`/Users/remoanpu/Desktop/GENESIS-Codex-Edition`。入口為 Big 桌上的 `potion-*` 模型，也可從世界封面的第六張工具卡、研究室工具清單或全站研究索引進入。
+專案：`/Users/remoanpu/Desktop/The-Wizards-GENESIS`。入口為 Big 桌上的 `potion-*` 模型，也可從世界封面的第六張工具卡、研究室工具清單或全站研究索引進入。
 
 ```sh
 npm run dev
@@ -10,7 +10,7 @@ npm run dev
 
 ## 整合位置
 
-進場信件由 `WeatherLetter.jsx`、`WeatherLetter.css` 與 `letterContent.js` 負責，`WeatherPotions.jsx` 透過 `letterSession.js` 判定本次頁面載入期間是否已顯示；狀態只存在 JavaScript 模組記憶體中，因此 SPA 頁面切換返回時不會重複自動開啟，重新整理後則會重新顯示。信件實際開啟後才標記為已顯示。左側介紹中的小型「✉ 重讀信件」入口會先停止倒入，再重新開啟，不受自動顯示紀錄限制。遮罩沿用 Big 文件彈窗的 `#fdf9ee99` 與 3px 模糊。使用既有 Framer Motion 緩動與原生 `dialog.showModal()`：背景維持 inert 到淡出卸載完成，關閉按鈕／背景點擊／Escape 皆走同一個退出流程，最後將焦點送回重讀入口。信件改為獨立紙張構圖：置中標題、四段原文與右下署名；研究室對話放在主信紙下方獨立的白色小紙條，以淡紫膠帶、輕微傾斜與小字區分，三句仍統一靠左，沒有聊天氣泡。使用現行首頁的米白、淡粉、薄荷與細線設計元素，未加入圖片。短視窗可捲動整份來信與紙外討論，關閉入口保持可用，遵循 reduced-motion。不修改 Canvas 的準備 callback、模擬迴圈或藥水規則。
+進場信件由 `WeatherLetter.jsx`、`WeatherLetter.css` 與 `letterContent.js` 負責，`WeatherPotions.jsx` 透過 `letterSession.js` 判定本次頁面載入期間是否已顯示；狀態只存在 JavaScript 模組記憶體中，因此 SPA 頁面切換返回時不會重複自動開啟，重新整理後則會重新顯示。信件實際開啟後才標記為已顯示。左側介紹中的小型「✉ 重讀信件」入口會先停止倒入，再重新開啟，不受自動顯示紀錄限制。信件對話框以 `rgba(0, 0, 0, 0.12)` 微暗化背景並保留 3px 模糊；不另疊加原生 `::backdrop` 遮罩。使用既有 Framer Motion 緩動與原生 `dialog.showModal()`：背景維持 inert 到淡出卸載完成，關閉按鈕／背景點擊／Escape 皆走同一個退出流程，最後將焦點送回重讀入口。信件改為獨立紙張構圖：置中標題、四段原文與右下署名；研究室對話放在主信紙下方獨立的白色小紙條，以淡紫膠帶、輕微傾斜與小字區分，三句仍統一靠左，沒有聊天氣泡。使用現行首頁的米白、淡粉、薄荷與細線設計元素，未加入圖片。短視窗可捲動整份來信與紙外討論，關閉入口保持可用，遵循 reduced-motion。不修改 Canvas 的準備 callback、模擬迴圈或藥水規則。
 
 - `src/App.jsx`：正式頁 lazy import、直達網址、portal destination、返回；預載 weather 模組／CSS，再啟動既有 CircularReveal。
 - `src/components/weather/WeatherPage.jsx`：正式頁薄包裝，既有沙盒元件接收 App 的返回／世界封面 callback。
@@ -46,7 +46,7 @@ npm run preview
 
 本次 33 項測試通過：6 筆刷、12 真實格子模擬（包含七瓶停止、重要連鎖反應、五種結局與重設）、15 舊版保存實作回歸。正式 build 通過；原有主 bundle 超過 500KB 的提示仍存在。
 
-Chrome 實際確認開發版與正式建置從 Big 真正藥水 mesh 進入、共用圓形轉場、返回曲線轉場完成／已探索／icon 顯示。正式版實際快速拖曳、長按雨水、寒冷→冰封、陽光→融冰／蒸發／凝結、多雲、風、岩漿→蒸氣／新岩石、彩虹及回溯，放手讀数為「已停止」，無文字選取。Globe 的操作／返回與正式 Telescope 的紀錄抽屜／返回另做回歸。
+Chrome 實際確認開發版與正式建置從 Big 真正藥水 mesh 進入、共用圓形轉場、返回曲線轉場完成／已探索／icon 顯示。正式版實際快速拖曳、長按雨水、寒冷→冰封、陽光→融冰／蒸發／凝結、雲朵、風、岩漿→蒸氣／新岩石、彩虹及回溯，放手讀数為「已停止」，無文字選取。Globe 的操作／返回與正式 Telescope 的紀錄抽屜／返回另做回歸。
 
 正式版停手後於 97.6 模擬秒觸發亞特蘭提斯，投入雨滴保持 10207；結局背景為 `blur(2.4px) contrast(0.72) saturate(0.72)`，卡片完全在 world-stage 內，全頁 Modal 數為零，按「啟用回溯魔法」恢復初始世界。五結局另外全部由完整網格模擬測試觸發。
 

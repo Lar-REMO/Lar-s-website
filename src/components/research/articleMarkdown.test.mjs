@@ -265,7 +265,7 @@ test('every natural and human image appears inside the scrolling article after i
   ]) {
     const data = await server.ssrLoadModule(`/src/components/${dataPath}`)
     const {default:Panel} = await server.ssrLoadModule(`/src/components/${panelPath}`)
-    const { photoUrl } = await server.ssrLoadModule('/src/components/research/photoUrl.js')
+    const { photoUrl } = await server.ssrLoadModule('/src/components/research/optimizedPhotoUrl.js')
     for (const entry of data.ENTRIES) {
       const content = data[collection][entry.article ?? entry.content]
       const html = renderToStaticMarkup(createElement(Panel,{entry,open:true,onClose(){}}))

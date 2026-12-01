@@ -112,6 +112,16 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
     const pitches = { globe: map.getPitch(), satellite: 70 }
     let activeMode = 'globe'
     let loadingStyle = true
+    let styleFailed = false
+    let styleTimer
+    const failStyle = () => {
+      clearTimeout(styleTimer)
+      loadingStyle = false
+      styleFailed = true
+      callbacks.current.onStatus?.('error')
+    }
+    const watchStyle = () => { clearTimeout(styleTimer); styleTimer = setTimeout(failStyle, 20000) }
+    watchStyle()
     let pendingLocation = null
     let focusRequestId = 0
     let stagedMoveEnd = null
@@ -142,7 +152,7 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
       locationMarker.setLngLat([location.longitude, location.latitude])
     }
     const flyToPendingLocation = () => {
-      if (!pendingLocation || loadingStyle || activeMode !== requestedModeRef.current) return
+      if (!pendingLocation || loadingStyle || styleFailed || activeMode !== requestedModeRef.current) return
       const location = pendingLocation
       pendingLocation = null
       const requestId = ++focusRequestId
@@ -197,10 +207,10 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
     mapInput.addEventListener('pointerdown', cancelFocusFromPointer)
     map.getCanvas().addEventListener('keydown', cancelFocusFromKeyboard)
 
-    const switchMode = () => {
+    const switchMode = (retry = false) => {
       const nextMode = requestedModeRef.current
       // Serialize style changes; rapid clicks keep only the latest request.
-      if (loadingStyle || nextMode === activeMode) return
+      if (!retry && (loadingStyle || (nextMode === activeMode && !styleFailed))) return
       pitches[activeMode] = map.getPitch()
       if (stagedMoveEnd) {
         map.off('moveend', stagedMoveEnd)
@@ -211,6 +221,8 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
       if (map.getTerrain()) map.setTerrain(null)
       activeMode = nextMode
       loadingStyle = true
+      styleFailed = false
+      watchStyle()
       callbacks.current.onStatus?.("loading")
       map.setMaxPitch(nextMode === 'satellite' ? 95 : globeMaxPitch)
       map.setPitch(pitches[nextMode])
@@ -219,6 +231,8 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
     }
     switchModeRef.current = switchMode
     map.on('style.load', () => {
+      clearTimeout(styleTimer)
+      styleFailed = false
       if (activeMode === 'globe') {
         map.setProjection({ type: 'globe' })
         applyMapPalette(map)
@@ -238,10 +252,14 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
       }
     })
     map.on('rotate', report)
-    map.on('idle', () => { flyToPendingLocation(); if (!loadingStyle && requestedModeRef.current === activeMode) callbacks.current.onStatus?.('ready'); report() })
-    map.on('error', () => callbacks.current.onStatus?.('error'))
+    map.on('idle', () => { flyToPendingLocation(); if (!loadingStyle && !styleFailed && requestedModeRef.current === activeMode) callbacks.current.onStatus?.('ready'); report() })
+    map.on('error', () => {
+      if (loadingStyle && !map.isStyleLoaded()) failStyle()
+      else callbacks.current.onStatus?.('error')
+    })
     callbacks.current.onStatus?.('loading')
     callbacks.current.onReady?.({
+      retry: () => switchMode(true),
       goTo: location => {
         clearGlobalCameraAfterMove = false
         stopCameraFlight()
@@ -282,7 +300,7 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
         clearGlobalCameraAfterMove = true
         flyToPendingLocation()
       },
-      getLocation: () => loadingStyle || map.isMoving() || activeMode !== requestedModeRef.current ? null : capture(),
+      getLocation: () => loadingStyle || styleFailed || map.isMoving() || activeMode !== requestedModeRef.current ? null : capture(),
     })
     const stageElement = containerRef.current.closest('.layout-editor-stage-box')
     let resolutionFrame = null
@@ -308,6 +326,7 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
     syncRenderingResolution()
 
     return () => {
+      clearTimeout(styleTimer)
       callbacks.current.onReady?.(null)
       switchModeRef.current = null
       observer.disconnect()

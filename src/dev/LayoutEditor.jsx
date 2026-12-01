@@ -3,6 +3,8 @@ import './LayoutEditor.css'
 import { createPortal } from 'react-dom'
 import { localDragDelta, isEditorTargetVisible } from './editorCoordinates'
 import { useIsDevEditorActive, useRegisterDevEditor } from './devEditorStore'
+import useViewport from '../lib/useViewport'
+import { containFrame, frameRect, insetFrame, readElementFrame, subscribeViewport } from '../lib/viewport'
 
 const HANDLE_CORNERS = ['nw', 'ne', 'sw', 'se']
 const ALWAYS_SELECTABLE = () => true
@@ -15,34 +17,37 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
   const editorId = useId()
   const draftDirty = useRef(false)
   const [, refreshBounds] = useState(0)
-  const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth)
-  const [viewportHeight, setViewportHeight] = useState(() => window.innerHeight)
+  const viewport = useViewport()
+  const { width: viewportWidth, height: viewportHeight } = viewport
   // With `stage`, x/width are % of stage.width and y is % of stage.height; the whole stage is uniformly scaled to fit and centered.
   const stageBoxRef = useRef(null)
   const [contentBounds, setContentBounds] = useState(null)
   const [stageBounds, setStageBounds] = useState(null)
+  // The containing frame's ref belongs to the parent: read it after commit.
   useEffect(() => {
     if (!stageBoundsRef?.current) return
     const update = () => {
       if (!stageBoundsRef.current) return
-      const rect = stageBoundsRef.current.getBoundingClientRect()
-      const padding = 24
-      setStageBounds({ left: rect.left + padding, top: rect.top + padding, width: Math.max(1, rect.width - padding * 2), height: Math.max(1, rect.height - padding * 2) })
+      // Keep the authored 24px stage margin and viewport-space origin.
+      const area = insetFrame(readElementFrame(stageBoundsRef.current, 'viewport'), 24)
+      const next = frameRect({ ...area, width: Math.max(1, area.width), height: Math.max(1, area.height) })
+      setStageBounds(previous => previous && ['left', 'top', 'width', 'height'].every(key => previous[key] === next[key]) ? previous : next)
     }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(stageBoundsRef.current)
-    window.addEventListener('resize', update)
-    return () => { observer.disconnect(); window.removeEventListener('resize', update) }
+    const unsubscribe = subscribeViewport(update)
+    return () => { observer.disconnect(); unsubscribe() }
   }, [stageBoundsRef])
   const fitBounds = stageBoundsRef && fitContent && contentBounds ? contentBounds : { x: 0, y: 0, width: stage?.width || 1, height: stage?.height || 1 }
-  const stageScale = stage && stageBounds ? Math.min(stageBounds.width / fitBounds.width, stageBounds.height / fitBounds.height) : stage ? Math.min(viewportWidth / stage.width, viewportHeight / stage.height) : 1
+  const stageFit = stage ? containFrame(stageBounds || viewport, fitBounds) : null
+  const stageScale = stageFit?.scale ?? 1
   const unitW = stage ? stage.width : 0
   const unitH = stage ? stage.height : 0
   const containerRect = () => containerRef?.current?.getBoundingClientRect()
   const px = (value, size, viewportUnit) => stage ? `${value / 100 * size}px` : `${value}${viewportUnit}`
-  const stageOffsetX = stage ? (stageBounds?.left || 0) + ((stageBounds?.width ?? viewportWidth) - fitBounds.width * stageScale) / 2 - fitBounds.x * stageScale : 0
-  const stageOffsetY = stage ? (stageBounds?.top || 0) + ((stageBounds?.height ?? viewportHeight) - fitBounds.height * stageScale) / 2 - fitBounds.y * stageScale : 0
+  const stageOffsetX = stageFit?.offsetX ?? 0
+  const stageOffsetY = stageFit?.offsetY ?? 0
 
   // Fit the complete rendered content, including saved text offsets and rotated art,
   // rather than assuming every element remains inside the nominal design rectangle.
@@ -180,12 +185,6 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
   useEffect(() => () => notifyEditing(false), [])
 
   useEffect(() => {
-    const updateViewportWidth = () => { setViewportWidth(window.innerWidth); setViewportHeight(window.innerHeight) }
-    window.addEventListener('resize', updateViewportWidth)
-    return () => window.removeEventListener('resize', updateViewportWidth)
-  }, [])
-
-  useEffect(() => {
     window.dispatchEvent(new CustomEvent('layout-editor-scope', { detail: { id: layoutId, open: isOpen } }))
   }, [isOpen, layoutId])
 
@@ -243,8 +242,8 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
       const viewportPositioned = stage && interaction.item.coordinateSpace === 'viewport'
       const bounds = containerRect()
       updateItem(interaction.item.id, {
-        x: interaction.item.x + dx / (containerRef ? bounds?.width || 1 : viewportPositioned ? viewportWidth : stage ? stage.width * stageScale : innerWidth) * 100,
-        y: interaction.item.y + dy / (containerRef ? bounds?.height || 1 : viewportPositioned ? viewportHeight : stage ? stage.height * stageScale : innerHeight) * 100,
+        x: interaction.item.x + dx / (containerRef ? bounds?.width || 1 : viewportPositioned ? viewportWidth : stage ? stage.width * stageScale : viewportWidth) * 100,
+        y: interaction.item.y + dy / (containerRef ? bounds?.height || 1 : viewportPositioned ? viewportHeight : stage ? stage.height * stageScale : viewportHeight) * 100,
       })
     }
     else if (interaction.type === 'rotate') {

@@ -9,8 +9,11 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: calc(100vh + 600px);
+  width: 100%;
+  /* CSS owns the live fixed viewport box; Motion owns top/path only.
+     Static numeric Motion styles can otherwise retain the pre-resize size. */
+  /* Overscan follows SVG path pixels, not the compact UI's projected pixels. */
+  height: calc(100% + var(--curve-overscan));
   overflow: visible;
   pointer-events: none;
 }

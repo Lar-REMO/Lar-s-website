@@ -74,7 +74,7 @@ export default function ResearchNotes({ selected, continent, onContinent, onChap
       <section hidden={selected !== 'earth'}>
         <Text id="continents-heading" as="h3">大洲觀測</Text>
         <div className="gt-continent-list">{CONTINENTS.map(c => <button key={c.id} aria-pressed={continent === c.id} onClick={() => onContinent(c.id)}>{CONTINENT_NAMES[c.id] ?? c.name}</button>)}</div>
-        {!continent && <Text id="continent-prompt" as="p">選擇一個大洲，閱讀相關故事。</Text>}
+        {!continent && <Text id="continent-prompt" as="p">地球各洲的研究紀錄！</Text>}
       </section>
       {ENTRIES.map(entry => <ScienceIntroduction key={entry.id} entry={entry} active={entry.id === activeId} onOpenScale={onOpenScale} />)}
       {visibleChapters.length > 0 && <section className="gt-stories-section">

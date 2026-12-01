@@ -10,7 +10,7 @@ import { measureHorizontalFraming, applyHorizontalFraming } from './modelFraming
 
 // Load real GLB geometry without browser-only texture decoding. No source asset
 // is changed; these tests measure projected geometry, not rendered alpha pixels.
-const binary = readFileSync(new URL('../../../Mode/Big.glb', import.meta.url))
+const binary = readFileSync(new URL('../../../Mode/optimized/Big.glb', import.meta.url))
 const jsonSize = binary.readUInt32LE(12)
 const json = JSON.parse(binary.subarray(20, 20 + jsonSize))
 json.materials = json.materials.map(() => ({}))

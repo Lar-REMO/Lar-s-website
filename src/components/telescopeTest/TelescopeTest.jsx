@@ -15,7 +15,7 @@ import { HOME_SWATCH_COLORS } from './homeSwatchColors'
 import useYutaDialogue from './dialogue/useYutaDialogue'
 import './TelescopeTest.css'
 
-export function RecommendationCard({ place, selected, canVisit, onVisit, onOpenCharacter }) {
+export function RecommendationCard({ place, selected, canVisit, onVisit, onOpenCharacter, imagesActive = true }) {
   const [avatarAvailable, setAvatarAvailable] = useState(Boolean(place.avatarSrc))
   const profile = findCharacterProfile(place.characterName)
   const Avatar = profile ? 'button' : 'div'
@@ -33,7 +33,7 @@ export function RecommendationCard({ place, selected, canVisit, onVisit, onOpenC
         onClick={profile ? () => onOpenCharacter(profile.id) : undefined}
       >
         {avatarAvailable
-          ? <img src={place.avatarSrc} alt="" onError={() => setAvatarAvailable(false)} />
+          ? <img src={imagesActive ? place.avatarSrc : undefined} decoding="async" loading="lazy" alt="" onError={() => setAvatarAvailable(false)} />
           : <span aria-hidden="true">{place.characterName.slice(0, 1)}</span>}
       </Avatar>
       <div className="tt-recommendation-heading-copy">
@@ -48,7 +48,7 @@ export function RecommendationCard({ place, selected, canVisit, onVisit, onOpenC
       <div><dt>參觀資訊</dt><dd>{place.visitInfo}</dd></div>
       <div><dt>座標</dt><dd>{place.latitude.toFixed(4)}°, {place.longitude.toFixed(4)}°{place.coordinateNote ? ` · ${place.coordinateNote}` : ' · WGS84'}</dd></div>
     </dl>
-    <RecommendationPhoto place={place}/>
+    <RecommendationPhoto place={place} active={imagesActive}/>
     <div className="tt-recommendation-actions">
       <button type="button" className="tt-recommendation-visit-button" disabled={!canVisit} onClick={() => onVisit(place)}>
         {selected ? '正在觀測' : '前往觀測'}
@@ -213,7 +213,7 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
     <div className="tt-background-geometry" aria-hidden="true"><span className="tt-background-grid"/><span className="tt-background-dots"/><span className="tt-background-square-dots"/></div>
     <TelescopeGeometry/>
     <header className="tt-header"><button onClick={onBack}><span aria-hidden="true">← </span><Text id="back">BACK</Text></button><Text as="h1" id="title">TELESCOPE</Text><button ref={logButton} aria-expanded={open} onClick={() => { functionTrigger.current = null; setOpen(!open) }}><Text id="log">LOG</Text><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="18" rx="2"/><path d="M10 3v18M3 7h5M3 12h5M3 17h5M14 8h4M14 12h4"/></svg></button></header>
-    <div className="tt-layout"><section className="tt-observation"><div className="tt-window-anchor"><div className={`tt-window ${busy ? 'is-focusing' : ''}`}><TelescopeMap mode={mode} attributionHostRef={attribution} onReady={value => { api.current = value }} onStatus={setStatus} onObservation={setObservation}/><button type="button" className="tt-return-global" hidden={!selectedRecommendationId || open} disabled={!api.current} onClick={returnToGlobalView}>返回全球視角</button><span key={`${mode}-${introActive ? 'intro' : 'ready'}`} className="edition-lens-calibration" aria-hidden="true"/><div className="tt-focus" aria-live="polite"><div className="tt-reticle"/>{busy && <Text id="loading">Focusing the observation window…</Text>}</div></div></div><div className="tt-modes"><button aria-label="MAP" aria-pressed={mode === 'globe'} onClick={() => switchMode('globe')}><Text id="mode-map">MAP</Text></button><button aria-label="VIEW" aria-pressed={mode === 'satellite'} onClick={() => switchMode('satellite')}><Text id="mode-view">VIEW</Text></button></div><div className="tt-map-status" aria-live="polite">{status === 'error' && <Text id="map-error">Some map resources could not load. Check your connection.</Text>}{mode === 'satellite' && <Text id="view-limit">VIEW terrain preview · Street-level imagery is not connected.</Text>}</div><p data-dev-text-dynamic className="tt-observation-notice" role="status">{notice}</p><div ref={attribution} className="tt-attribution"/></section>
+    <div className="tt-layout"><section className="tt-observation"><div className="tt-window-anchor"><div className={`tt-window ${busy ? 'is-focusing' : ''}`}><TelescopeMap mode={mode} attributionHostRef={attribution} onReady={value => { api.current = value }} onStatus={setStatus} onObservation={setObservation}/><button type="button" className="tt-return-global" hidden={!selectedRecommendationId || open} disabled={!api.current} onClick={returnToGlobalView}>返回全球視角</button><span key={`${mode}-${introActive ? 'intro' : 'ready'}`} className="edition-lens-calibration" aria-hidden="true"/><div className="tt-focus" aria-live="polite"><div className="tt-reticle"/>{busy && <Text id="loading">Focusing the observation window…</Text>}</div></div></div><div className="tt-modes"><button aria-label="MAP" aria-pressed={mode === 'globe'} onClick={() => switchMode('globe')}><Text id="mode-map">MAP</Text></button><button aria-label="VIEW" aria-pressed={mode === 'satellite'} onClick={() => switchMode('satellite')}><Text id="mode-view">VIEW</Text></button></div><div className="tt-map-status" aria-live="polite">{status === 'error' && <><Text id="map-error">Some map resources could not load. Check your connection.</Text><button type="button" onClick={() => api.current?.retry()}>重新載入地圖</button></>}{mode === 'satellite' && <Text id="view-limit">VIEW terrain preview · Street-level imagery is not connected.</Text>}</div><p data-dev-text-dynamic className="tt-observation-notice" role="status">{notice}</p><div ref={attribution} className="tt-attribution"/></section>
     <aside className="tt-mentor">
       <div className="tt-mentor-stage" ref={mentorStage}>
         <nav data-dev-text-dynamic className="tt-observation-tools" aria-label="觀測輔助功能">
@@ -275,10 +275,11 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
         </nav>
         <section className="tt-recommendations-panel" hidden={tab !== 'recommendations'} aria-label="角色推薦地點">
           <h3>大家推薦</h3>
-          <p className="tt-recommendations-intro">15 位角色分享各自感興趣的地方。選擇「前往觀測」可先定位，再放大查看地點標記。</p>
+          <p className="tt-recommendations-intro">{RECOMMENDATIONS.length} 位角色分享各自感興趣的地方。選擇「前往觀測」可先定位，再放大查看地點標記。</p>
           <div className="tt-recommendation-list">
             {RECOMMENDATIONS.map(place => <RecommendationCard
               key={place.id}
+              imagesActive={open && tab === 'recommendations'}
               place={place}
               selected={selectedRecommendationId === place.id}
               canVisit={!busy && Boolean(api.current)}

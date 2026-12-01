@@ -1,20 +1,20 @@
 @font-face {
   font-family: 'Chiron Sung';
-  src: url('../Font/Ch-1/ChironSungHK-VariableFont_wght.ttf') format('truetype');
+  src: url('../generated/fonts/ChironSungHK-VariableFont_wght.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Playfair Display';
-  src: url('../Font/En-1/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  src: url('../generated/fonts/PlayfairDisplay-VariableFont_wght.woff2') format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Julius Sans';
-  src: url('../Font/En-2/JuliusSansOne-Regular.ttf') format('truetype');
+  src: url('../generated/fonts/JuliusSansOne-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -58,8 +58,13 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid var(--gold); outline-offset: 5px; }
 .site-shell { overflow: hidden; }
 
+/* Fullscreen pages keep their existing fixed-position coordinate system.
+   Only Home contributes a long document; do not transform or fix its shell. */
+.site-shell[data-page-layout="fullscreen"] { height: 100vh; height: 100dvh; }
+html[data-genesis-scroll="fullscreen"],
+html[data-genesis-scroll="fullscreen"] body { overflow: hidden; }
+
 .home-content { animation: home-arrive 900ms both cubic-bezier(0.22, 1, 0.36, 1); }
-.home-content.is-waiting { visibility: hidden; }
 .home-content.is-home-entering { animation: home-page-arrive 700ms ease both; }
 
 @keyframes home-arrive {

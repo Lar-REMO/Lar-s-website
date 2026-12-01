@@ -1,0 +1,664 @@
+{
+  "method": "Production preview, fresh browser context, 1440x900, five seconds. Original edition=home sample excluded because it is not a canonical Home URL; Home baseline is derived from the original eager App import graph.",
+  "rows": [
+    {
+      "edition": "default",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-BIvam-pq.js",
+          "startMs": 5,
+          "endMs": 20,
+          "encoded": 68639,
+          "decoded": 221304,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 5,
+          "endMs": 13,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 31,
+          "endMs": 35,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-B6EVk8_c.js",
+          "startMs": 31,
+          "endMs": 39,
+          "encoded": 39855,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BManPlB4.js",
+          "startMs": 31,
+          "endMs": 50,
+          "encoded": 180941,
+          "decoded": 621496,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 31,
+          "endMs": 37,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 31,
+          "endMs": 37,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 356,
+          "endMs": 358,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "WeatherPage-ChhWhN9n.js",
+          "startMs": 356,
+          "endMs": 363,
+          "encoded": 22649,
+          "decoded": 62665,
+          "initiator": "script"
+        }
+      ],
+      "preloads": [
+        "rolldown-runtime-hePW80VL.js",
+        "App-BManPlB4.js",
+        "viewport-sFh9nv_T.js",
+        "use-reduced-motion-B6EVk8_c.js",
+        "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+        "palette-C-IZgPHR.js",
+        "WeatherPage-ChhWhN9n.js",
+        "index-BIvam-pq.js",
+        "visibleFrameLoop-CUI25vI0.js"
+      ]
+    },
+    {
+      "edition": "lab",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-BIvam-pq.js",
+          "startMs": 4,
+          "endMs": 17,
+          "encoded": 68639,
+          "decoded": 221304,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "App-BManPlB4.js",
+          "startMs": 32,
+          "endMs": 57,
+          "encoded": 180941,
+          "decoded": 621496,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 32,
+          "endMs": 36,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 32,
+          "endMs": 37,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-B6EVk8_c.js",
+          "startMs": 32,
+          "endMs": 40,
+          "encoded": 39855,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 32,
+          "endMs": 37,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 72,
+          "endMs": 78,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "BigTest-T4l1ZAwX.js",
+          "startMs": 72,
+          "endMs": 82,
+          "encoded": 31372,
+          "decoded": 84083,
+          "initiator": "script"
+        },
+        {
+          "file": "AssetCrop-C5NhspYD.js",
+          "startMs": 72,
+          "endMs": 92,
+          "encoded": 161816,
+          "decoded": 650584,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 72,
+          "endMs": 77,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 72,
+          "endMs": 78,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "ArticleContent-vFcsdK_3.js",
+          "startMs": 72,
+          "endMs": 82,
+          "encoded": 1439,
+          "decoded": 2984,
+          "initiator": "script"
+        },
+        {
+          "file": "WeatherPage-ChhWhN9n.js",
+          "startMs": 368,
+          "endMs": 370,
+          "encoded": 22649,
+          "decoded": 62665,
+          "initiator": "script"
+        }
+      ],
+      "preloads": [
+        "rolldown-runtime-hePW80VL.js",
+        "App-BManPlB4.js",
+        "viewport-sFh9nv_T.js",
+        "use-reduced-motion-B6EVk8_c.js",
+        "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+        "palette-C-IZgPHR.js",
+        "BigTest-T4l1ZAwX.js",
+        "index-BIvam-pq.js",
+        "config-C4Oayumg.js",
+        "AssetCrop-C5NhspYD.js",
+        "visibleFrameLoop-CUI25vI0.js",
+        "asyncReadiness-5dVBYxZU.js",
+        "ArticleContent-vFcsdK_3.js",
+        "WeatherPage-ChhWhN9n.js"
+      ]
+    },
+    {
+      "edition": "globe",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-BIvam-pq.js",
+          "startMs": 4,
+          "endMs": 15,
+          "encoded": 68639,
+          "decoded": 221304,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "App-BManPlB4.js",
+          "startMs": 29,
+          "endMs": 49,
+          "encoded": 180941,
+          "decoded": 621496,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 29,
+          "endMs": 33,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 29,
+          "endMs": 36,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-B6EVk8_c.js",
+          "startMs": 29,
+          "endMs": 38,
+          "encoded": 39855,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 29,
+          "endMs": 36,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 63,
+          "endMs": 70,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "useFloatingGeometry-BG0KMMSC.js",
+          "startMs": 63,
+          "endMs": 70,
+          "encoded": 671,
+          "decoded": 1390,
+          "initiator": "script"
+        },
+        {
+          "file": "GlobeTest-lnQXX9t7.js",
+          "startMs": 63,
+          "endMs": 77,
+          "encoded": 51468,
+          "decoded": 134046,
+          "initiator": "script"
+        },
+        {
+          "file": "AssetCrop-C5NhspYD.js",
+          "startMs": 63,
+          "endMs": 84,
+          "encoded": 161816,
+          "decoded": 650584,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 63,
+          "endMs": 70,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 63,
+          "endMs": 77,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "presentationFlags-DpgyfPYT.js",
+          "startMs": 63,
+          "endMs": 76,
+          "encoded": 935,
+          "decoded": 935,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-t-hBC3IB.js",
+          "startMs": 63,
+          "endMs": 78,
+          "encoded": 1419,
+          "decoded": 3201,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-DUTpt9x-.js",
+          "startMs": 63,
+          "endMs": 78,
+          "encoded": 1541,
+          "decoded": 4059,
+          "initiator": "script"
+        },
+        {
+          "file": "WeatherPage-ChhWhN9n.js",
+          "startMs": 364,
+          "endMs": 367,
+          "encoded": 22649,
+          "decoded": 62665,
+          "initiator": "script"
+        }
+      ],
+      "preloads": [
+        "rolldown-runtime-hePW80VL.js",
+        "App-BManPlB4.js",
+        "viewport-sFh9nv_T.js",
+        "use-reduced-motion-B6EVk8_c.js",
+        "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+        "palette-C-IZgPHR.js",
+        "GlobeTest-lnQXX9t7.js",
+        "index-BIvam-pq.js",
+        "useFloatingGeometry-BG0KMMSC.js",
+        "config-C4Oayumg.js",
+        "AssetCrop-C5NhspYD.js",
+        "visibleFrameLoop-CUI25vI0.js",
+        "asyncReadiness-5dVBYxZU.js",
+        "presentationFlags-DpgyfPYT.js",
+        "PhotoCredit-t-hBC3IB.js",
+        "characters-DUTpt9x-.js",
+        "WeatherPage-ChhWhN9n.js"
+      ]
+    },
+    {
+      "edition": "telescope",
+      "errors": [],
+      "js": [
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 14,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "index-BIvam-pq.js",
+          "startMs": 6,
+          "endMs": 20,
+          "encoded": 68639,
+          "decoded": 221304,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 32,
+          "endMs": 35,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-B6EVk8_c.js",
+          "startMs": 32,
+          "endMs": 39,
+          "encoded": 39855,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BManPlB4.js",
+          "startMs": 32,
+          "endMs": 50,
+          "encoded": 180941,
+          "decoded": 621496,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 32,
+          "endMs": 38,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 32,
+          "endMs": 38,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "TelescopeTest-Cty-6xDq.js",
+          "startMs": 65,
+          "endMs": 91,
+          "encoded": 318645,
+          "decoded": 1180482,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-t-hBC3IB.js",
+          "startMs": 65,
+          "endMs": 70,
+          "encoded": 1419,
+          "decoded": 3201,
+          "initiator": "script"
+        },
+        {
+          "file": "useFloatingGeometry-BG0KMMSC.js",
+          "startMs": 65,
+          "endMs": 70,
+          "encoded": 671,
+          "decoded": 1390,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 65,
+          "endMs": 71,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 65,
+          "endMs": 70,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-DUTpt9x-.js",
+          "startMs": 65,
+          "endMs": 74,
+          "encoded": 1541,
+          "decoded": 4059,
+          "initiator": "script"
+        },
+        {
+          "file": "live2dcubismcore.min.js",
+          "startMs": 389,
+          "endMs": 396,
+          "encoded": 66067,
+          "decoded": 228042,
+          "initiator": "script"
+        },
+        {
+          "file": "WeatherPage-ChhWhN9n.js",
+          "startMs": 389,
+          "endMs": 395,
+          "encoded": 22649,
+          "decoded": 62665,
+          "initiator": "script"
+        },
+        {
+          "file": "live2dcubismframework-BRQyR_fh.js",
+          "startMs": 473,
+          "endMs": 479,
+          "encoded": 6498,
+          "decoded": 20173,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismmotionqueuemanager-z4sDGiAr.js",
+          "startMs": 473,
+          "endMs": 479,
+          "encoded": 1711,
+          "decoded": 5915,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismshader_webgl-CRSfgu3-.js",
+          "startMs": 473,
+          "endMs": 479,
+          "encoded": 10333,
+          "decoded": 62904,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismusermodel-Bi3h42qu.js",
+          "startMs": 473,
+          "endMs": 480,
+          "encoded": 20684,
+          "decoded": 99551,
+          "initiator": "script"
+        },
+        {
+          "file": "maplibre-gl-worker-MfjJLauD.js",
+          "startMs": 474,
+          "endMs": 399,
+          "encoded": 145665,
+          "decoded": 510701,
+          "initiator": "other"
+        }
+      ],
+      "preloads": [
+        "rolldown-runtime-hePW80VL.js",
+        "App-BManPlB4.js",
+        "viewport-sFh9nv_T.js",
+        "use-reduced-motion-B6EVk8_c.js",
+        "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+        "palette-C-IZgPHR.js",
+        "TelescopeTest-Cty-6xDq.js",
+        "index-BIvam-pq.js",
+        "useFloatingGeometry-BG0KMMSC.js",
+        "config-C4Oayumg.js",
+        "PhotoCredit-t-hBC3IB.js",
+        "visibleFrameLoop-CUI25vI0.js",
+        "characters-DUTpt9x-.js",
+        "WeatherPage-ChhWhN9n.js",
+        "live2dcubismframework-BRQyR_fh.js",
+        "cubismusermodel-Bi3h42qu.js",
+        "cubismmotionqueuemanager-z4sDGiAr.js",
+        "cubismshader_webgl-CRSfgu3-.js"
+      ]
+    },
+    {
+      "edition": "bottled-weather",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-BIvam-pq.js",
+          "startMs": 3,
+          "endMs": 13,
+          "encoded": 68639,
+          "decoded": 221304,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 3,
+          "endMs": 9,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "App-BManPlB4.js",
+          "startMs": 26,
+          "endMs": 46,
+          "encoded": 180941,
+          "decoded": 621496,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 26,
+          "endMs": 30,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 26,
+          "endMs": 30,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-B6EVk8_c.js",
+          "startMs": 26,
+          "endMs": 34,
+          "encoded": 39855,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 26,
+          "endMs": 31,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "WeatherPage-ChhWhN9n.js",
+          "startMs": 60,
+          "endMs": 65,
+          "encoded": 22649,
+          "decoded": 62665,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 60,
+          "endMs": 63,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        }
+      ],
+      "preloads": [
+        "rolldown-runtime-hePW80VL.js",
+        "App-BManPlB4.js",
+        "viewport-sFh9nv_T.js",
+        "use-reduced-motion-B6EVk8_c.js",
+        "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+        "palette-C-IZgPHR.js",
+        "WeatherPage-ChhWhN9n.js",
+        "index-BIvam-pq.js",
+        "visibleFrameLoop-CUI25vI0.js"
+      ]
+    }
+  ]
+}

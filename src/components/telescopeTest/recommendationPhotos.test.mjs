@@ -19,10 +19,10 @@ const expected = {
   anpu:'木雕阿努比斯像.jpg', harriet:'American_Airlines_Center_(6246886325)_cropped.jpg',
   kane:'4228971', seth:'37687962', laike:'26381580', pato:'40692070',
   arena:'Glastonbury_tor_(the_final_climb)_arp_(cropped).jpg', dioscuri:'Pefnos_egg.jpg',
-  farenai:'13228960', isis:'36623370',
+  farenai:'13228960', isis:'36623370', vils:'40827255', shiyi:'6144757',
 }
 
-test('all fifteen characters keep the exact selected source and a unique intact local photo', () => {
+test('all seventeen characters keep the exact selected source and a unique intact local photo', () => {
   assert.deepEqual(Object.keys(photos), places.map(place => place.id))
   const hashes = new Set()
   for (const place of places) {
@@ -50,8 +50,8 @@ test('all fifteen characters keep the exact selected source and a unique intact 
       assert.ok(record.photographerUrl.startsWith('https://www.pexels.com/'))
     } else assert.ok(record.sourcePageRevision && record.sourceWikitext)
   }
-  assert.equal(hashes.size, 15)
-  assert.equal(readdirSync(new URL('public/images/telescope/recommendations/', root)).length, 15)
+  assert.equal(hashes.size, places.length)
+  assert.equal(readdirSync(new URL('public/images/telescope/recommendations/', root)).length, places.length)
 })
 
 const server = await createServer({ server:{ middlewareMode:true, watch:null, hmr:false, ws:false }, appType:'custom' })
@@ -64,7 +64,7 @@ test('each recommendation renders a base-aware photo, lazy loading, shared credi
     assert.ok(html.includes(`src="/Lar-s-website${place.photoPath}"`), place.id)
     assert.ok(html.includes('loading="lazy"') && html.includes('decoding="async"'), place.id)
     assert.ok(html.includes('class="research-photo-info"') && html.includes('aria-haspopup="dialog"'), place.id)
-    assert.equal(html.includes('tt-recommendation-photo-note'), place.id === 'anpu')
+    assert.equal(html.includes('tt-recommendation-photo-note'), Boolean(photos[place.id].note))
   }
   assert.ok(photos.anpu.note.includes('並非埃爾凱斯遺址實景'))
   assert.ok(photos.anpu.imageAlt.includes('阿努比斯'))

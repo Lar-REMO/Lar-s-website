@@ -1,0 +1,392 @@
+{
+  "steps": [
+    {
+      "step": "panorama-ready",
+      "data": {
+        "leaving": "false",
+        "entryState": "idle",
+        "ready": "true",
+        "opening": "complete",
+        "initialHintPeople": "people-1,people-2,people-3",
+        "initialHintPeakOverlap": "0",
+        "initialHintState": "cancelled",
+        "initialHintAsset": "",
+        "camera": "0",
+        "hoverAsset": ""
+      }
+    },
+    {
+      "step": "story",
+      "storyPage": "1",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1"
+    },
+    {
+      "step": "story",
+      "storyPage": "1",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2"
+    },
+    {
+      "step": "story",
+      "storyPage": "1",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "3"
+    },
+    {
+      "step": "story",
+      "storyPage": "1",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "4"
+    },
+    {
+      "step": "story",
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1"
+    },
+    {
+      "step": "story",
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2"
+    },
+    {
+      "step": "story",
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "3"
+    },
+    {
+      "step": "story",
+      "storyPage": "3",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1"
+    },
+    {
+      "step": "story",
+      "storyPage": "3",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2"
+    },
+    {
+      "step": "story",
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1"
+    },
+    {
+      "step": "story",
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2"
+    },
+    {
+      "step": "story",
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "3"
+    },
+    {
+      "step": "story",
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "4"
+    },
+    {
+      "step": "home-revealed",
+      "url": "http://127.0.0.1:4186/Lar-s-website/?edition=main",
+      "hero": "hero edition-hero is-revealed"
+    }
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "at": 5,
+      "phases": [],
+      "home": false,
+      "comic": false
+    },
+    {
+      "at": 346,
+      "screen": "intro",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "home": false,
+      "comic": false
+    },
+    {
+      "at": 2471,
+      "screen": "transitioning",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "home": false,
+      "comic": false
+    },
+    {
+      "at": 3856,
+      "screen": "comic",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "home": false,
+      "comic": true
+    },
+    {
+      "at": 21681,
+      "screen": "comic",
+      "phases": [
+        "covering",
+        "idle"
+      ],
+      "home": false,
+      "comic": true
+    },
+    {
+      "at": 22372,
+      "screen": "home",
+      "phases": [
+        "covered",
+        "idle"
+      ],
+      "home": false,
+      "comic": false
+    },
+    {
+      "at": 22999,
+      "screen": "home",
+      "phases": [
+        "revealing",
+        "idle"
+      ],
+      "home": true,
+      "comic": false
+    },
+    {
+      "at": 23852,
+      "screen": "home",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "home": true,
+      "comic": false
+    },
+    {
+      "at": 27845,
+      "screen": "home",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "reveal": "waiting",
+      "home": true,
+      "comic": false
+    },
+    {
+      "at": 28883,
+      "screen": "home",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "reveal": "lift",
+      "home": true,
+      "comic": false
+    },
+    {
+      "at": 28958,
+      "screen": "home",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "reveal": "flip",
+      "home": true,
+      "comic": false
+    },
+    {
+      "at": 29525,
+      "screen": "home",
+      "phases": [
+        "idle",
+        "idle"
+      ],
+      "home": true,
+      "comic": false
+    }
+  ],
+  "js": [
+    {
+      "file": "rolldown-runtime-hePW80VL.js",
+      "startMs": 4,
+      "decoded": 716
+    },
+    {
+      "file": "index-TpznQHeJ.js",
+      "startMs": 4,
+      "decoded": 228738
+    },
+    {
+      "file": "HistoryTest-DPQzU3WC.js",
+      "startMs": 21,
+      "decoded": 36652
+    },
+    {
+      "file": "viewport-sFh9nv_T.js",
+      "startMs": 21,
+      "decoded": 2139
+    },
+    {
+      "file": "HistorySquares-CeYiSKzS.js",
+      "startMs": 21,
+      "decoded": 158720
+    },
+    {
+      "file": "App-BRo19O3g.js",
+      "startMs": 27,
+      "decoded": 34128
+    },
+    {
+      "file": "palette-C-IZgPHR.js",
+      "startMs": 28,
+      "decoded": 305
+    },
+    {
+      "file": "icon-potion-BT7Apnsb.js",
+      "startMs": 28,
+      "decoded": 359
+    },
+    {
+      "file": "config-B9JDiAdQ.js",
+      "startMs": 28,
+      "decoded": 24588
+    },
+    {
+      "file": "TextDraftLayer-Bia-c7y7.js",
+      "startMs": 28,
+      "decoded": 1689
+    },
+    {
+      "file": "useEditableText-DGFNzfAo.js",
+      "startMs": 28,
+      "decoded": 3857
+    },
+    {
+      "file": "AnimatePresence-CjY8wAib.js",
+      "startMs": 28,
+      "decoded": 4271
+    },
+    {
+      "file": "use-reduced-motion-BxUMhbDb.js",
+      "startMs": 28,
+      "decoded": 123887
+    },
+    {
+      "file": "PortalBackButton-MtWTbhiC.js",
+      "startMs": 28,
+      "decoded": 248
+    },
+    {
+      "file": "useViewport-Dosb4BzE.js",
+      "startMs": 28,
+      "decoded": 219
+    },
+    {
+      "file": "ResourceStatus-BriNh0tn.js",
+      "startMs": 28,
+      "decoded": 639
+    },
+    {
+      "file": "useParallax-DSm1oP_N.js",
+      "startMs": 28,
+      "decoded": 1385
+    },
+    {
+      "file": "PortalPageArrival-CiP6uocH.js",
+      "startMs": 28,
+      "decoded": 2877
+    },
+    {
+      "file": "desktopLayout-CG36_sQD.js",
+      "startMs": 2469,
+      "decoded": 283
+    },
+    {
+      "file": "publishedLayoutStyle-DcwDb5Qn.js",
+      "startMs": 2469,
+      "decoded": 329
+    },
+    {
+      "file": "LayoutEditor-B2YroO24.js",
+      "startMs": 2469,
+      "decoded": 7323
+    },
+    {
+      "file": "ComicIntro-By67WIj8.js",
+      "startMs": 2469,
+      "decoded": 26802
+    },
+    {
+      "file": "HomePage-08rch9k-.js",
+      "startMs": 21677,
+      "decoded": 203611
+    },
+    {
+      "file": "characters-CNxZDEdo.js",
+      "startMs": 21678,
+      "decoded": 55203
+    },
+    {
+      "file": "Text-B2fecBtN.js",
+      "startMs": 21678,
+      "decoded": 548
+    },
+    {
+      "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+      "startMs": 21678,
+      "decoded": 2007
+    },
+    {
+      "file": "PuzzleGallery-CoYDqE0B.js",
+      "startMs": 21678,
+      "decoded": 21906
+    },
+    {
+      "file": "HomeSectionGeometry-C4NtMGrO.js",
+      "startMs": 21678,
+      "decoded": 362
+    }
+  ]
+}

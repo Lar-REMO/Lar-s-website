@@ -4,7 +4,7 @@
 
 ## 現在的開發入口
 
-`/Users/remoanpu/Desktop/GENESIS-Codex-Edition`，分支 `genesis-next`。
+`/Users/remoanpu/Desktop/The-Wizards-GENESIS`，分支 `genesis-next`。
 兩輪 Codex Edition 的程式、素材、動畫與樣式保留；僅更新交接文件。
 新版提交以遠端 main `c876f5c5a35990b2b81b9aa5a495dfe43acc7aa7` 為直接 parent，保留遠端原有歷史。
 實際最新 commit 使用 `git log -1 --oneline` 查閱；提交後驗證保存在 `.git/handover/final-verification.json`。
@@ -41,7 +41,7 @@ git worktree add --detach /private/tmp/GENESIS-Original-Restore archive/original
 ## 日常 commit
 
 ```bash
-cd /Users/remoanpu/Desktop/GENESIS-Codex-Edition
+cd /Users/remoanpu/Desktop/The-Wizards-GENESIS
 git status
 git diff
 # 明確選擇此次修改的路徑

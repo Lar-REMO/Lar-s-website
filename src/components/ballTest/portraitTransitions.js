@@ -36,7 +36,11 @@ export function createPortraitTransitions({ load, paint, animate, onStatus = () 
       if (current) paint(current, null)
       onStatus('loading')
       try {
-        await Promise.all([load(next.bodyUrl), load(next.faceUrl)])
+        // The currently mounted pair has already decoded. Reusing its body or
+        // face must not create another Image/decode just because the bounded
+        // prefetch cache evicted that URL. Animation mode remains mandatory.
+        const retained = new Set(current ? [current.bodyUrl, current.faceUrl] : [])
+        await Promise.all([next.bodyUrl, next.faceUrl].filter(url => !retained.has(url)).map(load))
         if (token !== version) return
         const previous = current
         if (!current) { current = next; paint(next, null) }

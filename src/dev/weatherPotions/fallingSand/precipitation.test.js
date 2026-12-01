@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { MATERIAL as M, RULES as R } from './config.js'
-import { createWorld, setInput, stepWorld } from './simulation.js'
+import { createWorld, setInput, stepWorld, stopInput } from './simulation.js'
 import { spawnAt, precipitationTemperature, precipitationMaterial, snowProbability, applyLocalTemperature, cloudCapacity } from './weather.js'
 import { change, updateMaterials } from './materials.js'
 import { paintStroke } from './brush.js'
@@ -72,9 +72,29 @@ test('cloud injection has a world-scaled cap and does not add water beyond that 
   }
   const massBefore=mass(w)
   assert.equal(w.counts[M.CLOUD],limit)
-  assert.equal(spawnAt(w,'cloud',30,10,true),false)
+  assert.equal(spawnAt(w,'cloud',30,10,false),false)
   assert.equal(w.counts[M.CLOUD],limit)
   assert.equal(mass(w),massBefore)
+})
+test('cloud brush continues for ten seconds without capacity throttling and retains natural rain',()=>{
+  const w=createWorld(),capacity=cloudCapacity(w)
+  setInput(w,'cloud',{x:105,y:45,mode:'brush',brushSize:'large'},.45)
+  let previousAdded=w.cloudAdded
+  for(let second=1;second<=10;second++) {
+    for(let frame=0;frame<R.fps;frame++)stepWorld(w)
+    assert.ok(w.cloudAdded>previousAdded,`cloud input stopped during second ${second}`)
+    assert.ok(w.counts[M.CLOUD]<=capacity,`cloud capacity exceeded at second ${second}`)
+    previousAdded=w.cloudAdded
+  }
+  for(let frame=0;frame<12*R.fps;frame++)stepWorld(w)
+  assert.ok(w.naturalRain>0)
+  assert.ok(w.cloudAdded>previousAdded,'cloud input should refill capacity released by natural rain')
+  assert.ok(w.counts[M.CLOUD]<=capacity)
+  assert.equal(w.input?.type,'cloud')
+  const injected=w.cloudAdded
+  stopInput(w)
+  for(let frame=0;frame<R.fps;frame++)stepWorld(w)
+  assert.equal(w.cloudAdded,injected,'release stops further cloud injection')
 })
 test('steam waits as vapor while the cloud layer is full',()=>{
   const w=empty(),limit=cloudCapacity(w)

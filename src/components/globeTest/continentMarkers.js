@@ -151,6 +151,13 @@ export function createContinentMarkers(root) {
       }
       group.updateWorldMatrix(false,true)
     },
+    isAnimating() {
+      const now=performance.now()
+      return spheres.some(sphere => {
+        const tween=sphere.userData.hoverTween
+        return tween.from!==tween.to && now<tween.startedAt+sphere.userData.continentMarker.hover.durationMs
+      })
+    },
     pick(raycaster) {
       // Analytic hit spheres add no renderable objects and use the same local
       // coordinates as the visible spheres, including imported reflections.

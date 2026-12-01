@@ -25,11 +25,18 @@ export function paintStroke(world,type,from,to,strength=R.defaultStrength,tap=fa
     const key=iy*world.columns+ix
     if(world.brushVisited.has(key))return false
     world.brushVisited.add(key)
-    return spawnAt(world,type,ix,iy,true)
+    return spawnAt(world,type,ix,iy,true,radius)
   }
   let created=0
   for(const point of strokePoints(from,to,spacing)) {
     if(point.x<0 || point.y<0 || point.x>=world.columns || point.y>=world.rows)continue
+    if(type==='cloud') {
+      // Repeated/coalesced samples at the same centre in one physics step
+      // are one stamp. Holding still is driven separately by the timed source.
+      const centre=`cloud:${Math.round(point.y)*world.columns+Math.round(point.x)}`
+      if(world.brushVisited.has(centre))continue
+      world.brushVisited.add(centre)
+    }
     if(type==='sun' || type==='cold') {
       for(let dy=-Math.ceil(radius);dy<=radius;dy++)for(let dx=-Math.ceil(radius);dx<=radius;dx++) {
         if(dx*dx+dy*dy>radius*radius)continue

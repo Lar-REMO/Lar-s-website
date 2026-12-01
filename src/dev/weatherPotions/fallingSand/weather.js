@@ -44,6 +44,34 @@ export function windAt(world,x,y) {
 export function cloudCapacity(world) {
   return Math.min(R.cloudMaxParticles,Math.max(1,Math.floor(world.material.length*R.cloudMaxFraction)))
 }
+
+// At capacity, reuse existing water instead of slowing the brush, deleting
+// clouds or forcing immature clouds to rain. Oldest candidates are collected
+// at most once per physics tick, not by scanning the world for every dab.
+const cloudPools = new WeakMap()
+function relocateCloud(world, destination, radius = R.brushRadius.cloud) {
+  let pool=cloudPools.get(world)
+  if(!pool || pool.tick!==world.tick) {
+    const cells=[]
+    for(let i=0;i<world.material.length;i++)if(world.material[i]===M.CLOUD)cells.push(i)
+    cells.sort((a,b)=>world.age[b]-world.age[a])
+    pool={tick:world.tick,cells,cursor:0};cloudPools.set(world,pool)
+  }
+  const x=destination%world.columns,y=Math.floor(destination/world.columns)
+  while(pool.cursor<pool.cells.length) {
+    const source=pool.cells[pool.cursor++]
+    if(world.material[source]!==M.CLOUD)continue
+    // Retain the local cloud bank while drawing; take older cloud elsewhere.
+    if(Math.hypot(source%world.columns-x,Math.floor(source/world.columns)-y)<=radius*2)continue
+    for(const field of ['material','temperatureGrid','moisture','origin','tint','age','exposure','snowRestTicks','sandHeat','plantRoot','plantParent','plantDepth','plantStress']) {
+      const array=world[field],value=array[source];array[source]=array[destination];array[destination]=value
+    }
+    world.updated[source]=world.updated[destination]=world.tick
+    world.moves++
+    return true
+  }
+  return false // A fully occupied local bank cannot hold additional cells.
+}
 export function climate(world, dt) {
   const type = world.input?.type, strength = world.input?.strength || 0
   const dose=strength*(world.input?.brushSize?brushSettings(type,strength,world.input.brushSize).power:1)
@@ -69,14 +97,19 @@ export function climate(world, dt) {
 function freeAt(world, x, y) {
   return x >= 0 && y >= 0 && x < world.columns && y < world.rows && world.material[y * world.columns + x] === M.AIR
 }
-export function spawnAt(world,type,x,y,brush=false) {
+export function spawnAt(world,type,x,y,brush=false,radius) {
   if(world.ending || !['rain','cold','cloud','lava','sand','growth'].includes(type) || !world.counts[M.AIR])return false
   x=clamp(Math.round(x),1,world.columns-2);y=clamp(Math.round(y),1,world.rows-2)
   if(type==='growth' && world.counts[M.GROWTH]>=Math.min(R.growthMaxParticles,world.material.length*.02))return false
-  if(type==='cloud' && world.counts[M.CLOUD]>=cloudCapacity(world))return false
   if(type==='cloud')y=Math.min(y,Math.round(world.rows*.42))
-  if(brush || type==='lava' || type==='sand' || type==='growth')while(y>1 && !freeAt(world,x,y))y--
+  if(brush || type==='lava' || type==='sand' || type==='growth') {
+    // Overlapping cloud dabs fill a local bank, not a column all the way to
+    // the ceiling. Other materials retain their original upward search.
+    const floor=type==='cloud' && brush ? Math.max(1,y-Math.ceil(radius ?? R.brushRadius.cloud)) : 1
+    while(y>floor && !freeAt(world,x,y))y--
+  }
   if(!freeAt(world,x,y))return false
+  if(type==='cloud' && world.counts[M.CLOUD]>=cloudCapacity(world))return brush ? relocateCloud(world,y*world.columns+x,radius) : false
   const formationTemperature=precipitationTemperature(world,x,y)
   const material=type==='growth'?M.GROWTH:type==='sand'?M.SAND:type==='lava'?M.LAVA:type==='cloud'?M.CLOUD:type==='cold'?M.SNOW:precipitationMaterial(world,formationTemperature)
   const i=y*world.columns+x
@@ -96,8 +129,9 @@ export function inject(world, dt) {
   const input=world.input
   if(!input || !['rain','cold','cloud','lava','sand','growth'].includes(input.type))return
   const brush=input.brushSize?brushSettings(input.type,input.strength,input.brushSize):null
+  const worldScale=world.columns/210
   const rate=brush?brush.flow:(input.type==='rain'?R.rainRate:input.type==='cold'?R.snowRate:input.type==='cloud'?R.cloudRate:input.type==='sand'?R.sandRate:input.type==='growth'?R.growthRate:R.lavaRate)*input.strength
-  world.emission+=rate*world.columns/210*dt
+  world.emission+=rate*worldScale*dt
   while(world.emission>=1) {
     world.emission--
     let x,y
@@ -117,6 +151,6 @@ export function inject(world, dt) {
       x=input.x+(random(world)+random(world)-1)*world.columns*radius*2
       y=2+random(world)*world.rows*.06
     }
-    spawnAt(world,input.type,x,y,input.mode==='brush')
+    spawnAt(world,input.type,x,y,input.mode==='brush',brush?.radius)
   }
 }

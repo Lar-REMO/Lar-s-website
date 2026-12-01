@@ -346,6 +346,7 @@ export default function BallComicPage({ onContinue, onBack }) {
       </div>
     </section>
     <button
+      data-preload-screen="ball-test"
       className={`portal-comic__continue edition-comic-frame-footer${canContinue ? ' is-visible' : ''}`}
       onClick={onContinue}
       onPointerDown={event => event.stopPropagation()}

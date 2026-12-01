@@ -1,4 +1,8 @@
+import { ownModelResources } from '../lib/modelResources'
+import { createResourceGate } from '../lib/asyncReadiness'
+import { createHoverPicking } from '../lib/hoverPicking'
 import { createVisibleFrameLoop } from '../lib/visibleFrameLoop'
+import { readElementFrame } from '../lib/viewport'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -11,7 +15,7 @@ import { setModelEditorViewport } from '../dev/ModelTransformEditor'
 import { attachFinalColorControls } from '../dev/modelMaterialEditorShader'
 import { applyModelMaterialPreset, MODEL_MATERIAL_PRESETS } from './modelMaterialPresets'
 
-const GLOBE_MODEL_URL = new URL('../../Mode/globe.glb', import.meta.url).href
+const GLOBE_MODEL_URL = new URL('../../Mode/optimized/globe.glb', import.meta.url).href
 const GLOBE_VIEW_OFFSET_X = 0.24
 const SELECTABLE_CELESTIAL_NAMES = new Set([
   'sun', 'earth', 'moon', 'jupiter', 'mars', 'mercury',
@@ -19,24 +23,7 @@ const SELECTABLE_CELESTIAL_NAMES = new Set([
 ])
 const CELESTIAL_FOCUS_DURATION = 1000
 
-function disposeObject(root) {
-  const geometries = new Set()
-  const materials = new Set()
-  const textures = new Set()
-  root.traverse(object => {
-    if (!object.isMesh) return
-    geometries.add(object.geometry)
-    for (const material of [].concat(object.material)) {
-      materials.add(material)
-      for (const value of Object.values(material)) {
-        if (value?.isTexture) textures.add(value)
-      }
-    }
-  })
-  geometries.forEach(geometry => geometry.dispose())
-  textures.forEach(texture => texture.dispose())
-  materials.forEach(material => material.dispose())
-}
+function disposeObject(root) { ownModelResources(root).dispose() }
 
 function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, interactionDisabled = false, transparent = false }) {
   const callbacks = useRef({ onSelectionChange, onContinentSelect, onReady, onError })
@@ -87,10 +74,13 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
     controls.minPolarAngle = 0.16
     controls.maxPolarAngle = Math.PI - 0.16
     let root
+    let modelResources
+    let celestialTargets = []
+    const manager = new THREE.LoadingManager()
+    const loadController = new AbortController()
     let finalColorAttachments = []
     let markers
     let pointerInside = false
-    let lastHoverCheck = 0
     let updateCosmosBillboard
     let disposed = false
     let failed = false
@@ -101,27 +91,46 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
     let focusedCelestial = null
     let initialView = null
     const originalDamping = controls.enableDamping
+    const hoverPicking = createHoverPicking()
     let pointerDown = null
     let hoveredCelestial = null
     const reportFailure = error => {
       if (disposed || failed) return
       failed = true
+      loadController.abort(); manager.abort()
       controls.enabled = false
+      controlsRef.current = null
+      callbacks.current.onReady?.(null)
+      host.dataset.status = 'error'
+      rendering.dispose()
       setResourceStatus('error')
       console.error('[GlobeViewer] Required globe preparation failed', error)
       callbacks.current.onError?.(error)
     }
+    const readiness = createResourceGate({
+      abort: () => { loadController.abort(); manager.abort() }, onError: reportFailure,
+      pauseOnHidden: true,
+      onReady: () => {
+        setResourceStatus('ready'); host.dataset.status = 'ready'
+        callbacks.current.onReady?.({
+          select: name => { const object = root.getObjectByName(name); if (object && SELECTABLE_CELESTIAL_NAMES.has(name)) focusObject(object) },
+          reset: resetView,
+        })
+      },
+    })
+    manager.onError = url => readiness.fail(new Error(`Required globe dependency failed: ${url}`))
     const resize = () => {
-      const width = host.clientWidth
-      const height = host.clientHeight
+      const { width, height } = readElementFrame(host)
       if (!width || !height) return
       camera.aspect = width / height
       camera.setViewOffset(width, height, width * GLOBE_VIEW_OFFSET_X, 0, width, height)
       camera.updateProjectionMatrix()
       renderer.setSize(width, height, false)
+      rendering.request()
     }
     const render = () => {
-      if (disposed || failed) return
+      if (disposed || failed || !root || !renderPrepared) return
+      let cameraChanged = false
       if (focusAnimation) {
         const elapsed = performance.now() - focusAnimation.startedAt
         const progress = Math.min(elapsed / CELESTIAL_FOCUS_DURATION, 1)
@@ -139,12 +148,12 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       }
       if (transitionHandoff) {
         controls.enableDamping = false
-        controls.update()
+        cameraChanged = controls.update()
         controls.enableDamping = transitionHandoff.dampingWasEnabled
         controls.enabled = !disabledRef.current
         transitionHandoff = null
       } else if (!focusAnimation) {
-        controls.update()
+        cameraChanged = controls.update()
       }
       camera.updateMatrixWorld()
       fillRight.setFromMatrixColumn(camera.matrixWorld, 0)
@@ -154,9 +163,10 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       fillLight.position.copy(camera.position).addScaledVector(fillRight, -fillDistance).addScaledVector(fillUp, fillDistance)
       updateCosmosBillboard?.(camera)
       markers?.update(camera)
-      if (pointerInside && performance.now() - lastHoverCheck >= 50) {
-        lastHoverCheck = performance.now()
-        refreshHover()
+      const hoverEvent = hoverPicking.take()
+      if (!hoverPicking.dragging && !disabledRef.current && pointerInside && (hoverEvent || cameraChanged || focusAnimation)) {
+        if (hoverEvent) updatePointer(hoverEvent)
+        refreshHover(Boolean(hoverEvent || cameraChanged || focusAnimation))
       }
       try {
         renderer.render(scene, camera)
@@ -166,13 +176,9 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       }
       if (root && renderPrepared && !reportedReady) {
         reportedReady = true
-        setResourceStatus('ready')
-        callbacks.current.onReady?.({
-          select: name => { const object = root.getObjectByName(name); if (object && SELECTABLE_CELESTIAL_NAMES.has(name)) focusObject(object) },
-          reset: resetView,
-        })
+        readiness.complete()
       }
-      rendering.request()
+      if (focusAnimation || transitionHandoff || markers?.isAnimating()) rendering.request()
     }
 
     const updatePointer = event => {
@@ -191,14 +197,28 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       return null
     }
     const rendering = createVisibleFrameLoop(render)
+    const invalidate = () => rendering.request()
+    controls.addEventListener('change', invalidate)
+    const restoreFrame = () => { if (!document.hidden) rendering.request() }
+    document.addEventListener('visibilitychange', restoreFrame)
+    const contextLost = event => {
+      event.preventDefault()
+      if (readiness.pending) readiness.fail(new Error('WebGL context lost'))
+      else reportFailure(new Error('WebGL context lost'))
+    }
+    const contextRestored = () => { if (!disposed && failed) setRetry(value => value + 1) }
+    canvas.addEventListener('webglcontextlost', contextLost)
+    canvas.addEventListener('webglcontextrestored', contextRestored)
+    host.dataset.status = 'loading'
     const pickCelestial = event => {
       if (!root) return null
       updatePointer(event)
       raycaster.setFromCamera(pointer, camera)
-      const hit = raycaster.intersectObject(root, true).find(intersection => !intersection.object.userData.continentMarker && findCelestial(intersection.object))
+      const hit = raycaster.intersectObjects(celestialTargets, false).find(intersection => !intersection.object.userData.continentMarker && findCelestial(intersection.object))
       return hit ? findCelestial(hit.object) : null
     }
     const animateCameraTo = (targetPosition, targetControlsTarget, viewSettings) => {
+      rendering.request()
       if (transitionHandoff) {
         controls.enableDamping = originalDamping
         controls.enabled = !disabledRef.current
@@ -254,30 +274,42 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       const marker = disabledRef.current ? null : markers?.pick(raycaster)
       markers?.hover(marker)
       if (disabledRef.current || marker) hoveredCelestial = null
-      else if (checkCelestial) hoveredCelestial = root ? raycaster.intersectObject(root,true).find(hit => !hit.object.userData.continentMarker && findCelestial(hit.object)) : null
+      else if (checkCelestial) hoveredCelestial = root ? raycaster.intersectObjects(celestialTargets,false).find(hit => !hit.object.userData.continentMarker && findCelestial(hit.object)) : null
       canvas.style.cursor = marker || hoveredCelestial ? 'pointer' : ''
     }
     const handlePointerMove = event => {
-      if (event.pointerType === 'touch' && pointerDown && Math.hypot(event.clientX-pointerDown.x,event.clientY-pointerDown.y)>6) pointerDown.moved = true
+      rendering.request()
+      hoverPicking.move(event)
       pointerInside = true
-      updatePointer(event)
-      refreshHover(true)
+      if (hoverPicking.dragging) {
+        if (pointerDown) pointerDown.moved = true
+        hoveredCelestial = null
+        markers?.hover(null)
+        canvas.style.cursor = ''
+      }
     }
     const handlePointerLeave = () => {
+      rendering.request()
+      hoverPicking.clear()
       pointerInside = false
       hoveredCelestial = null
       markers?.hover(null)
       canvas.style.cursor = ''
     }
-    const handlePointerCancel = () => { pointerDown = null; handlePointerLeave() }
+    const handlePointerCancel = () => { hoverPicking.cancel(); pointerDown = null; handlePointerLeave() }
     const handlePointerDown = event => {
+      rendering.request()
+      hoverPicking.down(event)
       if (event.pointerType === 'touch' && !event.isPrimary) { pointerDown = null; return }
       if (disabledRef.current) return
       pointerDown = { x: event.clientX, y: event.clientY, time: performance.now() }
     }
     const handlePointerUp = event => {
+      rendering.request()
+      const dragged = hoverPicking.up(event)
+      if (event.pointerType === 'touch') handlePointerLeave()
       if (disabledRef.current || !pointerDown) { pointerDown = null; return }
-      const moved = pointerDown.moved
+      const moved = pointerDown.moved || dragged
       const distance = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y)
       const duration = performance.now() - pointerDown.time
       pointerDown = null
@@ -303,13 +335,20 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
     canvas.addEventListener('pointerup', handlePointerUp)
     canvas.addEventListener('pointercancel', handlePointerCancel)
     canvas.addEventListener('pointerleave', handlePointerLeave)
-    new GLTFLoader().load(GLOBE_MODEL_URL, gltf => {
-      if (disposed) {
+    fetch(GLOBE_MODEL_URL, { signal: loadController.signal })
+      .then(response => { if (!response.ok) throw new Error(`globe.glb HTTP ${response.status}`); return response.arrayBuffer() })
+      .then(buffer => {
+        if (disposed || !readiness.pending) throw new DOMException('Globe preparation cancelled', 'AbortError')
+        return new GLTFLoader(manager).parseAsync(buffer, new URL('.', GLOBE_MODEL_URL).href)
+      }).then(gltf => {
+      if (disposed || !readiness.pending) {
         disposeObject(gltf.scene)
         return
       }
       try {
         root = gltf.scene
+        modelResources = ownModelResources(root)
+        root.traverse(object => { if (object.isMesh && findCelestial(object)) celestialTargets.push(object) })
         const globePreset = MODEL_MATERIAL_PRESETS['globe.glb']
         applyModelMaterialPreset(root, globePreset)
         const attachedMaterials = new Set()
@@ -363,17 +402,19 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
         markers = callbacks.current.onContinentSelect ? createContinentMarkers(root) : null
         updateCosmosBillboard = createCosmosBillboard(root)
         renderer.compileAsync(scene, camera).then(() => {
-          if (!disposed && !failed) renderPrepared = true
-        }).catch(reportFailure)
+          if (!disposed && !failed) { renderPrepared = true; rendering.request() }
+        }).catch(error => readiness.pending ? readiness.fail(error) : reportFailure(error))
       } catch (error) {
-        reportFailure(error)
+        readiness.fail(error)
       }
-    }, undefined, error => {
-      reportFailure(error)
-    })
+    }).catch(error => { if (!disposed) readiness.fail(error) })
     rendering.request()
     return () => {
       disposed = true
+      readiness.dispose()
+      canvas.removeEventListener('webglcontextlost', contextLost)
+      canvas.removeEventListener('webglcontextrestored', contextRestored)
+      hoverPicking.cancel()
       controlsRef.current = null
       callbacks.current.onReady?.(null)
       rendering.dispose()
@@ -383,6 +424,8 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       canvas.removeEventListener('pointerup', handlePointerUp)
       canvas.removeEventListener('pointercancel', handlePointerCancel)
       canvas.removeEventListener('pointerleave', handlePointerLeave)
+      document.removeEventListener('visibilitychange', restoreFrame)
+      controls.removeEventListener('change', invalidate)
       controls.dispose()
       scene.remove(fillLight, fillLight.target)
       markers?.dispose()
@@ -390,9 +433,10 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
         scene.remove(root)
         finalColorAttachments.forEach(attachment => attachment.release())
         finalColorAttachments = []
-        disposeObject(root)
+        modelResources?.dispose(root)
       }
       renderer.dispose()
+      renderer.forceContextLoss()
       canvas.remove()
     }
   }, [transparent,retry])

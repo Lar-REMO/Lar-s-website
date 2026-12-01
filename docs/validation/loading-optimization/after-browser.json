@@ -1,0 +1,3077 @@
+{
+  "method": "Final production preview, fresh context per canonical URL, 1440x900. First six entries sampled at five seconds; all 17 entries also reloaded and checked. JS body sizes exclude CSS/images/fonts/GLB and HTTP headers.",
+  "rows": [
+    {
+      "edition": "default",
+      "page": "intro",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 16,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 12,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "HistoryTest-DPQzU3WC.js",
+          "startMs": 25,
+          "endMs": 29,
+          "encoded": 13677,
+          "decoded": 36652,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 25,
+          "endMs": 29,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "HistorySquares-CeYiSKzS.js",
+          "startMs": 25,
+          "endMs": 35,
+          "encoded": 18683,
+          "decoded": 158720,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 31,
+          "endMs": 39,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 31,
+          "endMs": 36,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 31,
+          "endMs": 39,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 31,
+          "endMs": 39,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 31,
+          "endMs": 44,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 32,
+          "endMs": 46,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 32,
+          "endMs": 47,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 32,
+          "endMs": 48,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 32,
+          "endMs": 47,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 32,
+          "endMs": 48,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 32,
+          "endMs": 48,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 32,
+          "endMs": 49,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "main",
+      "page": "home",
+      "errors": [],
+      "js": [
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 18,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "HomePage-08rch9k-.js",
+          "startMs": 31,
+          "endMs": 43,
+          "encoded": 79991,
+          "decoded": 203611,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 31,
+          "endMs": 36,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 31,
+          "endMs": 35,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 31,
+          "endMs": 37,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 31,
+          "endMs": 40,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "desktopLayout-CG36_sQD.js",
+          "startMs": 31,
+          "endMs": 47,
+          "encoded": 283,
+          "decoded": 283,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 31,
+          "endMs": 47,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 31,
+          "endMs": 47,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "publishedLayoutStyle-DcwDb5Qn.js",
+          "startMs": 31,
+          "endMs": 48,
+          "encoded": 329,
+          "decoded": 329,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 31,
+          "endMs": 52,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "Text-B2fecBtN.js",
+          "startMs": 31,
+          "endMs": 49,
+          "encoded": 548,
+          "decoded": 548,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 31,
+          "endMs": 50,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-CNxZDEdo.js",
+          "startMs": 31,
+          "endMs": 52,
+          "encoded": 22782,
+          "decoded": 55203,
+          "initiator": "script"
+        },
+        {
+          "file": "PuzzleGallery-CoYDqE0B.js",
+          "startMs": 31,
+          "endMs": 50,
+          "encoded": 10095,
+          "decoded": 21906,
+          "initiator": "script"
+        },
+        {
+          "file": "HomeSectionGeometry-C4NtMGrO.js",
+          "startMs": 31,
+          "endMs": 51,
+          "encoded": 362,
+          "decoded": 362,
+          "initiator": "script"
+        },
+        {
+          "file": "HistorySquares-CeYiSKzS.js",
+          "startMs": 31,
+          "endMs": 57,
+          "encoded": 18683,
+          "decoded": 158720,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 33,
+          "endMs": 55,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 33,
+          "endMs": 54,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 33,
+          "endMs": 54,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 33,
+          "endMs": 55,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 33,
+          "endMs": 56,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 33,
+          "endMs": 56,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 33,
+          "endMs": 57,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "lab",
+      "page": "scene",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 16,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 10,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "BigTest-Cl_QfpSk.js",
+          "startMs": 25,
+          "endMs": 33,
+          "encoded": 31483,
+          "decoded": 84350,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 25,
+          "endMs": 28,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 25,
+          "endMs": 29,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 25,
+          "endMs": 30,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 25,
+          "endMs": 32,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 25,
+          "endMs": 33,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 25,
+          "endMs": 37,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 25,
+          "endMs": 39,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 25,
+          "endMs": 40,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 25,
+          "endMs": 40,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 25,
+          "endMs": 40,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 25,
+          "endMs": 42,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 25,
+          "endMs": 44,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 25,
+          "endMs": 43,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "AssetCrop-BDfbuAYe.js",
+          "startMs": 25,
+          "endMs": 63,
+          "encoded": 161831,
+          "decoded": 650606,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 25,
+          "endMs": 42,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 25,
+          "endMs": 44,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "ArticleContent-i5cLOMV3.js",
+          "startMs": 25,
+          "endMs": 45,
+          "encoded": 1440,
+          "decoded": 2984,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 31,
+          "endMs": 46,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 31,
+          "endMs": 47,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 31,
+          "endMs": 48,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "globe",
+      "page": "globe",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 18,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "GlobeTest-C-xHzVDA.js",
+          "startMs": 32,
+          "endMs": 43,
+          "encoded": 51532,
+          "decoded": 134226,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 33,
+          "endMs": 36,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 33,
+          "endMs": 39,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 33,
+          "endMs": 41,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 33,
+          "endMs": 44,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 33,
+          "endMs": 49,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 33,
+          "endMs": 49,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "useFloatingGeometry-xbz7vbyr.js",
+          "startMs": 33,
+          "endMs": 50,
+          "encoded": 673,
+          "decoded": 1390,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 33,
+          "endMs": 50,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "AssetCrop-BDfbuAYe.js",
+          "startMs": 33,
+          "endMs": 68,
+          "encoded": 161831,
+          "decoded": 650606,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 33,
+          "endMs": 51,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 33,
+          "endMs": 52,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "presentationFlags-C4pboJLy.js",
+          "startMs": 33,
+          "endMs": 52,
+          "encoded": 935,
+          "decoded": 935,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-j7JrWQLd.js",
+          "startMs": 33,
+          "endMs": 54,
+          "encoded": 1423,
+          "decoded": 3211,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-CNxZDEdo.js",
+          "startMs": 33,
+          "endMs": 55,
+          "encoded": 22782,
+          "decoded": 55203,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 33,
+          "endMs": 55,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-DRLFa2hA.js",
+          "startMs": 33,
+          "endMs": 55,
+          "encoded": 1540,
+          "decoded": 4059,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 35,
+          "endMs": 58,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 35,
+          "endMs": 57,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 35,
+          "endMs": 58,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 35,
+          "endMs": 58,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 35,
+          "endMs": 58,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 35,
+          "endMs": 60,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 35,
+          "endMs": 60,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 35,
+          "endMs": 60,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "telescope",
+      "page": "telescope",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 15,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 10,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "TelescopeTest-BGu7RE-W.js",
+          "startMs": 24,
+          "endMs": 64,
+          "encoded": 318725,
+          "decoded": 1180643,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 25,
+          "endMs": 30,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 25,
+          "endMs": 31,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 25,
+          "endMs": 31,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 25,
+          "endMs": 33,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 25,
+          "endMs": 38,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 25,
+          "endMs": 39,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "useFloatingGeometry-xbz7vbyr.js",
+          "startMs": 25,
+          "endMs": 41,
+          "encoded": 673,
+          "decoded": 1390,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 25,
+          "endMs": 41,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 25,
+          "endMs": 41,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-j7JrWQLd.js",
+          "startMs": 25,
+          "endMs": 41,
+          "encoded": 1423,
+          "decoded": 3211,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 25,
+          "endMs": 44,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-CNxZDEdo.js",
+          "startMs": 25,
+          "endMs": 46,
+          "encoded": 22782,
+          "decoded": 55203,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-DRLFa2hA.js",
+          "startMs": 25,
+          "endMs": 44,
+          "encoded": 1540,
+          "decoded": 4059,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 25,
+          "endMs": 50,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 27,
+          "endMs": 47,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 27,
+          "endMs": 47,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 27,
+          "endMs": 49,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 27,
+          "endMs": 52,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 27,
+          "endMs": 52,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 27,
+          "endMs": 53,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 28,
+          "endMs": 53,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 28,
+          "endMs": 53,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        },
+        {
+          "file": "live2dcubismcore.min.js",
+          "startMs": 372,
+          "endMs": 380,
+          "encoded": 66067,
+          "decoded": 228042,
+          "initiator": "script"
+        },
+        {
+          "file": "live2dcubismframework-BRQyR_fh.js",
+          "startMs": 449,
+          "endMs": 456,
+          "encoded": 6498,
+          "decoded": 20173,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismmotionqueuemanager-z4sDGiAr.js",
+          "startMs": 450,
+          "endMs": 456,
+          "encoded": 1711,
+          "decoded": 5915,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismshader_webgl-CRSfgu3-.js",
+          "startMs": 450,
+          "endMs": 456,
+          "encoded": 10333,
+          "decoded": 62904,
+          "initiator": "script"
+        },
+        {
+          "file": "cubismusermodel-Bi3h42qu.js",
+          "startMs": 450,
+          "endMs": 456,
+          "encoded": 20684,
+          "decoded": 99551,
+          "initiator": "script"
+        },
+        {
+          "file": "maplibre-gl-worker-MfjJLauD.js",
+          "startMs": 450,
+          "endMs": 383,
+          "encoded": 145665,
+          "decoded": 510701,
+          "initiator": "other"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "bottled-weather",
+      "page": "bottled-weather",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 16,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "WeatherPage-BORqsfQN.js",
+          "startMs": 26,
+          "endMs": 32,
+          "encoded": 22675,
+          "decoded": 62716,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 26,
+          "endMs": 29,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 26,
+          "endMs": 32,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 26,
+          "endMs": 35,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 26,
+          "endMs": 32,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 26,
+          "endMs": 35,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "visibleFrameLoop-CUI25vI0.js",
+          "startMs": 26,
+          "endMs": 37,
+          "encoded": 723,
+          "decoded": 723,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 27,
+          "endMs": 40,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 27,
+          "endMs": 40,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 28,
+          "endMs": 37,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 28,
+          "endMs": 40,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "story",
+      "page": "comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 3,
+          "endMs": 15,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 9,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "ComicIntro-By67WIj8.js",
+          "startMs": 24,
+          "endMs": 28,
+          "encoded": 6185,
+          "decoded": 26802,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 24,
+          "endMs": 28,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 24,
+          "endMs": 28,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 24,
+          "endMs": 28,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 24,
+          "endMs": 30,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 24,
+          "endMs": 40,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 24,
+          "endMs": 40,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "desktopLayout-CG36_sQD.js",
+          "startMs": 24,
+          "endMs": 41,
+          "encoded": 283,
+          "decoded": 283,
+          "initiator": "script"
+        },
+        {
+          "file": "publishedLayoutStyle-DcwDb5Qn.js",
+          "startMs": 24,
+          "endMs": 41,
+          "encoded": 329,
+          "decoded": 329,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 24,
+          "endMs": 43,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 26,
+          "endMs": 43,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 26,
+          "endMs": 44,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 26,
+          "endMs": 44,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 26,
+          "endMs": 47,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 26,
+          "endMs": 48,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 26,
+          "endMs": 49,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 26,
+          "endMs": 47,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 26,
+          "endMs": 48,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "globe-comic",
+      "page": "globe-comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 3,
+          "endMs": 14,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 3,
+          "endMs": 9,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "ComicPages-C1LJtnqP.js",
+          "startMs": 23,
+          "endMs": 28,
+          "encoded": 7101,
+          "decoded": 23934,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 23,
+          "endMs": 28,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 23,
+          "endMs": 29,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 24,
+          "endMs": 29,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 24,
+          "endMs": 35,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 24,
+          "endMs": 35,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 24,
+          "endMs": 36,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 24,
+          "endMs": 36,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-BvLkYIca.js",
+          "startMs": 24,
+          "endMs": 35,
+          "encoded": 456,
+          "decoded": 456,
+          "initiator": "script"
+        },
+        {
+          "file": "Text-B2fecBtN.js",
+          "startMs": 24,
+          "endMs": 37,
+          "encoded": 548,
+          "decoded": 548,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 25,
+          "endMs": 38,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 25,
+          "endMs": 39,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 25,
+          "endMs": 38,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 26,
+          "endMs": 40,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 26,
+          "endMs": 41,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 26,
+          "endMs": 41,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 26,
+          "endMs": 41,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 26,
+          "endMs": 42,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "natural-comic",
+      "page": "natural-comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 18,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 12,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 27,
+          "endMs": 32,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 27,
+          "endMs": 33,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-C1LJtnqP.js",
+          "startMs": 27,
+          "endMs": 32,
+          "encoded": 7101,
+          "decoded": 23934,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 27,
+          "endMs": 34,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 28,
+          "endMs": 39,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 28,
+          "endMs": 40,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 28,
+          "endMs": 39,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-BvLkYIca.js",
+          "startMs": 28,
+          "endMs": 40,
+          "encoded": 456,
+          "decoded": 456,
+          "initiator": "script"
+        },
+        {
+          "file": "Text-B2fecBtN.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 548,
+          "decoded": 548,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 29,
+          "endMs": 44,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 29,
+          "endMs": 43,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 29,
+          "endMs": 44,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 30,
+          "endMs": 44,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 30,
+          "endMs": 45,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 30,
+          "endMs": 47,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "human-comic",
+      "page": "human-comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 18,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 13,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "ComicPages-C1LJtnqP.js",
+          "startMs": 29,
+          "endMs": 34,
+          "encoded": 7101,
+          "decoded": 23934,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 30,
+          "endMs": 34,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 30,
+          "endMs": 34,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 30,
+          "endMs": 35,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 30,
+          "endMs": 40,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 30,
+          "endMs": 42,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 30,
+          "endMs": 41,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-BvLkYIca.js",
+          "startMs": 30,
+          "endMs": 42,
+          "encoded": 456,
+          "decoded": 456,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 30,
+          "endMs": 43,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "Text-B2fecBtN.js",
+          "startMs": 30,
+          "endMs": 44,
+          "encoded": 548,
+          "decoded": 548,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 32,
+          "endMs": 46,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 32,
+          "endMs": 49,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 32,
+          "endMs": 46,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 32,
+          "endMs": 47,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 32,
+          "endMs": 47,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 32,
+          "endMs": 47,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "ball-comic",
+      "page": "ball-comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 5,
+          "endMs": 18,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 5,
+          "endMs": 13,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 28,
+          "endMs": 33,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-C1LJtnqP.js",
+          "startMs": 28,
+          "endMs": 33,
+          "encoded": 7101,
+          "decoded": 23934,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 28,
+          "endMs": 34,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 28,
+          "endMs": 34,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-BvLkYIca.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 456,
+          "decoded": 456,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "Text-B2fecBtN.js",
+          "startMs": 28,
+          "endMs": 44,
+          "encoded": 548,
+          "decoded": 548,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 30,
+          "endMs": 45,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 30,
+          "endMs": 45,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 30,
+          "endMs": 45,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 30,
+          "endMs": 47,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 30,
+          "endMs": 47,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 30,
+          "endMs": 49,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 30,
+          "endMs": 48,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "t-comic",
+      "page": "t-comic",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 17,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 12,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "TComicPage-Dwv1NW_p.js",
+          "startMs": 29,
+          "endMs": 33,
+          "encoded": 4252,
+          "decoded": 13583,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 29,
+          "endMs": 33,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "LayoutEditor-B2YroO24.js",
+          "startMs": 29,
+          "endMs": 34,
+          "encoded": 3010,
+          "decoded": 7323,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 29,
+          "endMs": 35,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 29,
+          "endMs": 36,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "ComicPages-BvLkYIca.js",
+          "startMs": 29,
+          "endMs": 39,
+          "encoded": 456,
+          "decoded": 456,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 31,
+          "endMs": 39,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 31,
+          "endMs": 42,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 31,
+          "endMs": 41,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 31,
+          "endMs": 43,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 31,
+          "endMs": 44,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 31,
+          "endMs": 44,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 31,
+          "endMs": 44,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 31,
+          "endMs": 46,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 31,
+          "endMs": 47,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 31,
+          "endMs": 45,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 31,
+          "endMs": 46,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "characters",
+      "page": "characters",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 4,
+          "endMs": 14,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 4,
+          "endMs": 10,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "desktopLayout-CG36_sQD.js",
+          "startMs": 24,
+          "endMs": 27,
+          "encoded": 283,
+          "decoded": 283,
+          "initiator": "script"
+        },
+        {
+          "file": "CharactersPage-CMURMv49.js",
+          "startMs": 24,
+          "endMs": 27,
+          "encoded": 3061,
+          "decoded": 7180,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 24,
+          "endMs": 29,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-CNxZDEdo.js",
+          "startMs": 24,
+          "endMs": 32,
+          "encoded": 22782,
+          "decoded": 55203,
+          "initiator": "script"
+        },
+        {
+          "file": "characters-DRLFa2hA.js",
+          "startMs": 24,
+          "endMs": 33,
+          "encoded": 1540,
+          "decoded": 4059,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 24,
+          "endMs": 37,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "HomeSectionGeometry-C4NtMGrO.js",
+          "startMs": 24,
+          "endMs": 33,
+          "encoded": 362,
+          "decoded": 362,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 26,
+          "endMs": 35,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 26,
+          "endMs": 34,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 26,
+          "endMs": 35,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 26,
+          "endMs": 36,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 26,
+          "endMs": 37,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 26,
+          "endMs": 37,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 26,
+          "endMs": 38,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 26,
+          "endMs": 39,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 26,
+          "endMs": 40,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 26,
+          "endMs": 40,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 26,
+          "endMs": 41,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 26,
+          "endMs": 40,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 26,
+          "endMs": 41,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "puzzle",
+      "page": "puzzle",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 19,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 13,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "PuzzlePage-BDZQo-sr.js",
+          "startMs": 27,
+          "endMs": 33,
+          "encoded": 6947,
+          "decoded": 17583,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 27,
+          "endMs": 37,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 27,
+          "endMs": 32,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PuzzleGallery-CoYDqE0B.js",
+          "startMs": 27,
+          "endMs": 34,
+          "encoded": 10095,
+          "decoded": 21906,
+          "initiator": "script"
+        },
+        {
+          "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+          "startMs": 28,
+          "endMs": 33,
+          "encoded": 758,
+          "decoded": 2007,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 34,
+          "endMs": 40,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 34,
+          "endMs": 37,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 34,
+          "endMs": 38,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 34,
+          "endMs": 40,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 34,
+          "endMs": 44,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 34,
+          "endMs": 44,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 34,
+          "endMs": 44,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 34,
+          "endMs": 43,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 34,
+          "endMs": 43,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 34,
+          "endMs": 47,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 34,
+          "endMs": 45,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 34,
+          "endMs": 47,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "natural",
+      "page": "natural-test",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 20,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 15,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 33,
+          "endMs": 37,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "NaturalTest-CjxIcETA.js",
+          "startMs": 33,
+          "endMs": 44,
+          "encoded": 69051,
+          "decoded": 181701,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 33,
+          "endMs": 40,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 33,
+          "endMs": 40,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 33,
+          "endMs": 41,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "presentationFlags-C4pboJLy.js",
+          "startMs": 33,
+          "endMs": 47,
+          "encoded": 935,
+          "decoded": 935,
+          "initiator": "script"
+        },
+        {
+          "file": "ArticleContent-i5cLOMV3.js",
+          "startMs": 33,
+          "endMs": 47,
+          "encoded": 1440,
+          "decoded": 2984,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 33,
+          "endMs": 48,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-j7JrWQLd.js",
+          "startMs": 33,
+          "endMs": 50,
+          "encoded": 1423,
+          "decoded": 3211,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 35,
+          "endMs": 51,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 35,
+          "endMs": 49,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 35,
+          "endMs": 50,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 35,
+          "endMs": 50,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 35,
+          "endMs": 53,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 35,
+          "endMs": 53,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 35,
+          "endMs": 53,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 35,
+          "endMs": 53,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 35,
+          "endMs": 56,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 35,
+          "endMs": 55,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 35,
+          "endMs": 56,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "human",
+      "page": "human-test",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 5,
+          "endMs": 16,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 5,
+          "endMs": 12,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "HumanTest-BZ_HHGEf.js",
+          "startMs": 28,
+          "endMs": 38,
+          "encoded": 57336,
+          "decoded": 139945,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 28,
+          "endMs": 32,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "ArticleContent-i5cLOMV3.js",
+          "startMs": 28,
+          "endMs": 34,
+          "encoded": 1440,
+          "decoded": 2984,
+          "initiator": "script"
+        },
+        {
+          "file": "presentationFlags-C4pboJLy.js",
+          "startMs": 28,
+          "endMs": 33,
+          "encoded": 935,
+          "decoded": 935,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-j7JrWQLd.js",
+          "startMs": 28,
+          "endMs": 42,
+          "encoded": 1423,
+          "decoded": 3211,
+          "initiator": "script"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 28,
+          "endMs": 41,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "NaturalTest-CjxIcETA.js",
+          "startMs": 28,
+          "endMs": 48,
+          "encoded": 69051,
+          "decoded": 181701,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 28,
+          "endMs": 44,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 28,
+          "endMs": 44,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "asyncReadiness-5dVBYxZU.js",
+          "startMs": 28,
+          "endMs": 44,
+          "encoded": 538,
+          "decoded": 1084,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 30,
+          "endMs": 45,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 30,
+          "endMs": 46,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 30,
+          "endMs": 48,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 30,
+          "endMs": 48,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 30,
+          "endMs": 48,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 30,
+          "endMs": 52,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 30,
+          "endMs": 50,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 30,
+          "endMs": 51,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 30,
+          "endMs": 51,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    },
+    {
+      "edition": "favorites",
+      "page": "ball-test",
+      "errors": [],
+      "js": [
+        {
+          "file": "index-TpznQHeJ.js",
+          "startMs": 6,
+          "endMs": 17,
+          "encoded": 71415,
+          "decoded": 228738,
+          "initiator": "script"
+        },
+        {
+          "file": "rolldown-runtime-hePW80VL.js",
+          "startMs": 6,
+          "endMs": 11,
+          "encoded": 716,
+          "decoded": 716,
+          "initiator": "other"
+        },
+        {
+          "file": "palette-C-IZgPHR.js",
+          "startMs": 25,
+          "endMs": 28,
+          "encoded": 305,
+          "decoded": 305,
+          "initiator": "script"
+        },
+        {
+          "file": "BallTest-CsPxWil1.js",
+          "startMs": 25,
+          "endMs": 36,
+          "encoded": 53094,
+          "decoded": 161164,
+          "initiator": "script"
+        },
+        {
+          "file": "AnimatePresence-CjY8wAib.js",
+          "startMs": 25,
+          "endMs": 30,
+          "encoded": 1981,
+          "decoded": 4271,
+          "initiator": "script"
+        },
+        {
+          "file": "useEditableText-DGFNzfAo.js",
+          "startMs": 25,
+          "endMs": 31,
+          "encoded": 1763,
+          "decoded": 3857,
+          "initiator": "script"
+        },
+        {
+          "file": "useFloatingGeometry-xbz7vbyr.js",
+          "startMs": 25,
+          "endMs": 32,
+          "encoded": 673,
+          "decoded": 1390,
+          "initiator": "script"
+        },
+        {
+          "file": "use-reduced-motion-BxUMhbDb.js",
+          "startMs": 25,
+          "endMs": 35,
+          "encoded": 39856,
+          "decoded": 123887,
+          "initiator": "script"
+        },
+        {
+          "file": "config-C4Oayumg.js",
+          "startMs": 25,
+          "endMs": 35,
+          "encoded": 1460,
+          "decoded": 3585,
+          "initiator": "script"
+        },
+        {
+          "file": "PhotoCredit-j7JrWQLd.js",
+          "startMs": 26,
+          "endMs": 37,
+          "encoded": 1423,
+          "decoded": 3211,
+          "initiator": "script"
+        },
+        {
+          "file": "App-BRo19O3g.js",
+          "startMs": 32,
+          "endMs": 41,
+          "encoded": 12027,
+          "decoded": 34128,
+          "initiator": "script"
+        },
+        {
+          "file": "config-B9JDiAdQ.js",
+          "startMs": 32,
+          "endMs": 40,
+          "encoded": 3447,
+          "decoded": 24588,
+          "initiator": "script"
+        },
+        {
+          "file": "icon-potion-BT7Apnsb.js",
+          "startMs": 32,
+          "endMs": 42,
+          "encoded": 359,
+          "decoded": 359,
+          "initiator": "script"
+        },
+        {
+          "file": "TextDraftLayer-Bia-c7y7.js",
+          "startMs": 32,
+          "endMs": 43,
+          "encoded": 967,
+          "decoded": 1689,
+          "initiator": "script"
+        },
+        {
+          "file": "viewport-sFh9nv_T.js",
+          "startMs": 32,
+          "endMs": 44,
+          "encoded": 915,
+          "decoded": 2139,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalBackButton-MtWTbhiC.js",
+          "startMs": 32,
+          "endMs": 43,
+          "encoded": 248,
+          "decoded": 248,
+          "initiator": "script"
+        },
+        {
+          "file": "useViewport-Dosb4BzE.js",
+          "startMs": 32,
+          "endMs": 44,
+          "encoded": 219,
+          "decoded": 219,
+          "initiator": "script"
+        },
+        {
+          "file": "PortalPageArrival-CiP6uocH.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 1235,
+          "decoded": 2877,
+          "initiator": "script"
+        },
+        {
+          "file": "ResourceStatus-BriNh0tn.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 639,
+          "decoded": 639,
+          "initiator": "script"
+        },
+        {
+          "file": "useParallax-DSm1oP_N.js",
+          "startMs": 32,
+          "endMs": 45,
+          "encoded": 645,
+          "decoded": 1385,
+          "initiator": "script"
+        }
+      ],
+      "reload": true
+    }
+  ]
+}

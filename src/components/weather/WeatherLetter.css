@@ -3,7 +3,7 @@
   --wp-letter-gutter:clamp(18px,4vh,44px);
   position:fixed; inset:0; box-sizing:border-box; width:100%; max-width:none;
   height:100dvh; max-height:none; margin:0; padding:var(--wp-letter-gutter) clamp(14px,4vw,48px);
-  border:0; color:var(--edition-ink); background:#fdf9ee99; backdrop-filter:blur(3px);
+  border:0; color:var(--edition-ink); background:rgba(0, 0, 0, 0.12); backdrop-filter:blur(3px);
   overflow:hidden; overscroll-behavior:contain;
 }
 .wp-letter-overlay[open] { display:grid; place-items:center; }

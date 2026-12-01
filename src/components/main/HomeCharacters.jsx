@@ -41,7 +41,7 @@ export default function HomeCharacters({ onEnter }) {
         }} onPointerCancel={() => { gesture.current = null }}>
           <AnimatePresence initial={false} custom={direction}>
             {cards.map(({character, position}) => <motion.button key={character.id} type="button" className="hc-portrait" tabIndex={position === 0 ? 0 : -1} aria-label={position === 0 ? `目前肖像：${character.name}，切換下一位` : position < 0 ? '顯示上一位同行者' : '顯示下一位同行者'} onClick={() => { if (Date.now() - swipedAt.current > 350) turn(position || 1) }} initial={{ x: `${direction * 144 - 50}%`, y: 25, scale: .65, opacity: 0, rotate: direction * 12 }} animate={{ x: `${position * 72 - 50}%`, y: position === 0 ? 0 : 22, scale: position === 0 ? 1 : .8, opacity: position === 0 ? 1 : .72, rotate: position * 9 }} exit={custom => ({ x: `${-custom * 144 - 50}%`, y: 30, scale: .65, opacity: 0, rotate: -custom * 12 })} transition={{ duration: reduced ? 0 : .55, ease: [.22, .75, .25, 1] }} style={{zIndex:position===0?3:2}}>
-              <span className="hc-portrait-image"><img src={character.image} alt="" loading="lazy" draggable="false"/></span><span className="hc-caption"><small>FELLOW EXPLORER</small><span>{character.name}</span><i>✦</i></span>
+              <span className="hc-portrait-image"><img src={character.imageGallery || character.image} alt="" loading="lazy" draggable="false" onError={event => { event.currentTarget.style.visibility = 'hidden' }} onLoad={event => { event.currentTarget.style.visibility = '' }}/></span><span className="hc-caption"><small>FELLOW EXPLORER</small><span>{character.name}</span><i>✦</i></span>
             </motion.button>)}
           </AnimatePresence>
           {!characters.length && <p className="hc-loading" role="status">正在翻閱肖像收藏⋯</p>}

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { characterIndex, geometry, modulo, rebase, wheelPixels } from './gridMath'
+import { desktopRatio } from '../../edition/desktopLayout'
 
 /** Fixed viewport-sized pool. All per-frame work stays outside React. */
 export default function InfinitePortraits({ characters, paused, onOpen }) {
@@ -35,7 +36,8 @@ export default function InfinitePortraits({ characters, paused, onOpen }) {
             slot.button.setAttribute('aria-label', `開啟${characters[index].name}的角色檔案`)
             slot.name.textContent = characters[index].name
             if (slot.index !== index) {
-              slot.image.src = characters[index].image
+              slot.image.style.visibility = ''
+              slot.image.src = characters[index].imageGallery || characters[index].image
               slot.index = index
             }
           }
@@ -75,12 +77,14 @@ export default function InfinitePortraits({ characters, paused, onOpen }) {
     const requestPaint = () => { if (!frame) frame = requestAnimationFrame(tick) }
     const resize = () => {
       size = { width: element.clientWidth, height: element.clientHeight }
-      grid = geometry(size.width, size.height)
+      grid = geometry(size.width, size.height, desktopRatio())
       for (const slot of pool) slot.animation?.cancel()
       world.replaceChildren()
       pool = Array.from({ length: grid.columns * grid.rows }, () => {
         const node = document.createElement('div'), button = document.createElement('button')
         const image = document.createElement('img'), name = document.createElement('span')
+        image.onerror = () => { image.style.visibility = 'hidden' }
+        image.onload = () => { image.style.visibility = '' }
         node.className = 'cw-slot'; button.className = 'cw-portrait'; button.type = 'button'; button.tabIndex = -1
         node.style.width = node.style.height = `${grid.tile}px`
         image.alt = ''; image.draggable = false; image.decoding = 'async'

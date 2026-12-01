@@ -32,7 +32,7 @@ export default function WorkDialog({ work, onClose }) {
   const musicSections = musicSectionsStart < 0 ? '' : musicMarkdown.slice(musicSectionsStart)
   const workDescription = work?.markdown
     ? <WorkMarkdown markdown={WORK_MARKDOWN[work.markdown]}/>
-    : <div className="ball-work-basic-content"><small>{CATEGORIES.find(category => category.id === work?.category)?.name}</small><h2 id="ball-work-title">{work?.name}</h2><p>{work?.originalTitle}</p>{work?.summary && <p>{work.summary}</p>}{work?.description?.map((text, index) => <p key={index}>{text}</p>)}{work?.recommendation && <section className="ball-reason"><Text as="h3" id="reason">WHY WE LOVE IT</Text><p>{work.recommendation}</p></section>}{work?.illustration && <img src={work.illustration} alt={work.name}/>}</div>
+    : <div className="ball-work-basic-content"><small>{CATEGORIES.find(category => category.id === work?.category)?.name}</small><h2 id="ball-work-title" className={`ball-work-markdown-title${work?.releaseYear ? ' ball-work-markdown-title--with-year' : ''}`}>{work?.name}</h2>{work?.releaseYear && <p className="ball-work-release-year">{work.releaseYear}</p>}<p>{work?.originalTitle}</p>{work?.summary && <p>{work.summary}</p>}{work?.description?.map((text, index) => <p key={index}>{text}</p>)}{work?.recommendation && <section className="ball-reason"><Text as="h3" id="reason">WHY WE LOVE IT</Text><p>{work.recommendation}</p></section>}{work?.illustration && <img src={work.illustration} alt={work.name}/>}</div>
   return <div inert={!work} className="edition-work-modal-host" style={{ pointerEvents: work ? 'auto' : 'none' }}>
     <AnimatePresence>
       {work && <motion.div key={work.id} className="ball-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : SELECTOR.duration }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
@@ -42,13 +42,13 @@ export default function WorkDialog({ work, onClose }) {
             {work.category !== 'music' && <motion.div ref={posterFrame} key={`art-${work.id}`} className="ball-work-art" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : SELECTOR.duration, ease: SELECTOR.easing }}><Cover work={work} mode="detail"/><WorkPosterCredit work={work} photoRef={posterFrame}/></motion.div>}
             <motion.div key={`content-${work.id}`} className={work.markdown || spotifyEmbed ? 'ball-work-content-scroll' : undefined} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : SELECTOR.duration, delay: reduced ? 0 : .04, ease: SELECTOR.easing }}>
               {work.category === 'music' ? <>
-                <WorkMarkdown markdown={musicOverview}/>
-                {work.releaseYear && <div className="ball-music-facts"><p><strong>發行年份</strong>{work.releaseYear}</p></div>}
+                <WorkMarkdown markdown={musicOverview} releaseYear={work.releaseYear}/>
+                {work.artist && <div className="ball-music-facts"><p><strong>歌手</strong>{work.artist}</p></div>}
                 {spotifyEmbed && <iframe key={work.id} className="ball-spotify-embed" src={spotifyEmbed.src} title={`${work.name} Spotify 播放器`} width="100%" height={spotifyEmbed.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/>}
                 {musicSections && <WorkMarkdown markdown={musicSections}/>}
               </> : <>
-                {(work.artist || work.releaseYear) && <div className="ball-music-facts">{work.artist && <p><strong>歌手</strong>{work.artist}</p>}{work.releaseYear && <p><strong>發行年份</strong>{work.releaseYear}</p>}</div>}
-                {workDescription}
+                {work.artist && <div className="ball-music-facts"><p><strong>歌手</strong>{work.artist}</p></div>}
+                {work.markdown ? <WorkMarkdown markdown={WORK_MARKDOWN[work.markdown]} releaseYear={work.releaseYear}/> : workDescription}
                 {spotifyEmbed && <iframe key={work.id} className="ball-spotify-embed" src={spotifyEmbed.src} title={`${work.name} Spotify 播放器`} width="100%" height={spotifyEmbed.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/>}
               </>}
             </motion.div>

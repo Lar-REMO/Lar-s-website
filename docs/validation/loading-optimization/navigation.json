@@ -1,0 +1,290 @@
+{
+  "steps": [
+    {
+      "step": "weather-not-preloaded",
+      "value": true
+    },
+    {
+      "step": "weather-intent",
+      "value": true,
+      "navigated": "http://127.0.0.1:4186/Lar-s-website/?edition=lab"
+    },
+    {
+      "step": "delayed-home-covered",
+      "homeMounted": 0,
+      "covered": 1
+    },
+    {
+      "step": "home-after-load",
+      "revealed": "hero edition-hero is-revealed"
+    },
+    {
+      "step": "character-return",
+      "before": 2233.5,
+      "after": 2233.5,
+      "focus": "edition-enter hc-enter"
+    },
+    {
+      "step": "home-reload",
+      "before": 5019,
+      "after": 5019,
+      "revealCount": 0
+    },
+    {
+      "step": "browser-back-forward",
+      "url": "http://127.0.0.1:4186/Lar-s-website/?edition=main",
+      "scroll": 5019
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "file": "index-TpznQHeJ.js",
+      "at": 1796110085725
+    },
+    {
+      "file": "rolldown-runtime-hePW80VL.js",
+      "at": 1796110085725
+    },
+    {
+      "file": "BigTest-Cl_QfpSk.js",
+      "at": 1796110085754
+    },
+    {
+      "file": "palette-C-IZgPHR.js",
+      "at": 1796110085755
+    },
+    {
+      "file": "config-B9JDiAdQ.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "icon-potion-BT7Apnsb.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "TextDraftLayer-Bia-c7y7.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "useEditableText-DGFNzfAo.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "viewport-sFh9nv_T.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "use-reduced-motion-BxUMhbDb.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "AnimatePresence-CjY8wAib.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "PortalBackButton-MtWTbhiC.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "ResourceStatus-BriNh0tn.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "LayoutEditor-B2YroO24.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "useViewport-Dosb4BzE.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "config-C4Oayumg.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "AssetCrop-BDfbuAYe.js",
+      "at": 1796110085756
+    },
+    {
+      "file": "visibleFrameLoop-CUI25vI0.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "asyncReadiness-5dVBYxZU.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "ArticleContent-i5cLOMV3.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "App-BRo19O3g.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "PortalPageArrival-CiP6uocH.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "useParallax-DSm1oP_N.js",
+      "at": 1796110085757
+    },
+    {
+      "file": "WeatherPage-BORqsfQN.js",
+      "at": 1796110088193
+    },
+    {
+      "file": "HomePage-08rch9k-.js",
+      "at": 1796110089258
+    },
+    {
+      "file": "desktopLayout-CG36_sQD.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "publishedLayoutStyle-DcwDb5Qn.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "characters-CNxZDEdo.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "Text-B2fecBtN.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "PuzzleGallery-CoYDqE0B.js",
+      "at": 1796110089259
+    },
+    {
+      "file": "HomeSectionGeometry-C4NtMGrO.js",
+      "at": 1796110089262
+    },
+    {
+      "file": "HistorySquares-CeYiSKzS.js",
+      "at": 1796110089262
+    },
+    {
+      "file": "CharactersPage-CMURMv49.js",
+      "at": 1796110092712
+    },
+    {
+      "file": "characters-DRLFa2hA.js",
+      "at": 1796110092712
+    },
+    {
+      "file": "index-TpznQHeJ.js",
+      "at": 1796110098246
+    },
+    {
+      "file": "rolldown-runtime-hePW80VL.js",
+      "at": 1796110098247
+    },
+    {
+      "file": "HomePage-08rch9k-.js",
+      "at": 1796110098265
+    },
+    {
+      "file": "config-B9JDiAdQ.js",
+      "at": 1796110098270
+    },
+    {
+      "file": "palette-C-IZgPHR.js",
+      "at": 1796110098270
+    },
+    {
+      "file": "icon-potion-BT7Apnsb.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "viewport-sFh9nv_T.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "use-reduced-motion-BxUMhbDb.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "AnimatePresence-CjY8wAib.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "useEditableText-DGFNzfAo.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "desktopLayout-CG36_sQD.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "publishedLayoutStyle-DcwDb5Qn.js",
+      "at": 1796110098271
+    },
+    {
+      "file": "characters-CNxZDEdo.js",
+      "at": 1796110098273
+    },
+    {
+      "file": "%E9%98%BF%E7%91%9E%E5%A8%9C-DkIXhDqx.js",
+      "at": 1796110098273
+    },
+    {
+      "file": "Text-B2fecBtN.js",
+      "at": 1796110098273
+    },
+    {
+      "file": "PuzzleGallery-CoYDqE0B.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "HomeSectionGeometry-C4NtMGrO.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "HistorySquares-CeYiSKzS.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "App-BRo19O3g.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "TextDraftLayer-Bia-c7y7.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "PortalBackButton-MtWTbhiC.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "useViewport-Dosb4BzE.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "PortalPageArrival-CiP6uocH.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "ResourceStatus-BriNh0tn.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "useParallax-DSm1oP_N.js",
+      "at": 1796110098274
+    },
+    {
+      "file": "CharactersPage-CMURMv49.js",
+      "at": 1796110101020
+    },
+    {
+      "file": "characters-DRLFa2hA.js",
+      "at": 1796110101021
+    }
+  ]
+}

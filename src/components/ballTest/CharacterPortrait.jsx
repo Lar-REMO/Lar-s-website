@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { memo, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { CHARACTER_ASSETS, characterAssetState, characterDecoration } from './characterAssets'
 import { characterImages } from './decodedImages'
 import { flushSync } from 'react-dom'
@@ -13,7 +13,7 @@ const subscribeMotion = listener => {
 const getReducedMotion = () => window.matchMedia(reducedMotionQuery).matches
 
 // Reusable sprite composition. Body and optimized face always share body-space coordinates.
-export default function CharacterPortrait({ character, body = character.defaultBody, face = character.defaultFace, talking = false, transition = 0, cueKey = 0 }) {
+export default function CharacterPortrait({ character, body = character.defaultBody, face = character.defaultFace, talking = false, transition = 0, cueKey = 0, chatReady = false, onChat }) {
   const requested = useMemo(() => characterAssetState(character.id, body, face), [character.id, body, face])
   const currentLayer = useRef(null), previousLayer = useRef(null)
   const componentLayer = useRef(null), flashLayer = useRef(null)
@@ -35,14 +35,26 @@ export default function CharacterPortrait({ character, body = character.defaultB
     queueMicrotask(() => { if (active) transitions.request(requested, transition) })
     return () => { active = false; transitions.cancel(false) }
   }, [transitions, requested, transition, cueKey, retry])
-  return <div className={`ball-portrait ball-portrait-${character.side}`} data-character={character.id} data-load-state={status} data-body={displayed?.body} data-face={displayed?.face} data-talking={talking} data-transition={transition}>
+  function handleClick(event) {
+    if(event.target.closest('button'))return
+    onChat?.()
+  }
+  function handleKeyDown(event) {
+    if(chatReady && (event.key==='Enter' || event.key===' ')) {
+      event.preventDefault()
+      onChat?.()
+    }
+  }
+  return <div className={`ball-portrait ball-portrait-${character.side}`} data-character={character.id} data-load-state={status} data-body={displayed?.body} data-face={displayed?.face} data-talking={talking} data-transition={transition} data-chat-ready={chatReady || undefined}
+    role={chatReady ? 'button' : undefined} tabIndex={chatReady ? 0 : undefined} aria-label={chatReady ? `開始與${character.name}閒聊` : undefined}
+    onClick={chatReady ? handleClick : undefined} onKeyDown={chatReady ? handleKeyDown : undefined}>
     <div className="ball-portrait-float"><CharacterScene character={character} displayed={displayed} previous={presentation.previous} currentRef={currentLayer} previousRef={previousLayer} componentRef={componentLayer} flashRef={flashLayer}/></div>
     {!displayed && status === 'loading' && <span className="ball-portrait-status" role="status">載入{character.name}立繪…</span>}
     {status === 'error' && <button className="ball-portrait-retry" type="button" onClick={() => setRetry(value => value + 1)}>重新載入{character.name}立繪</button>}
   </div>
 }
 
-export function CharacterScene({ character, displayed, previous = null, currentRef, previousRef, componentRef, flashRef }) {
+export const CharacterScene = memo(function CharacterScene({ character, displayed, previous = null, currentRef, previousRef, componentRef, flashRef }) {
   const reducedMotion = useSyncExternalStore(subscribeMotion, getReducedMotion, () => true)
   const spec = CHARACTER_ASSETS[character.id], decoration = characterDecoration(character.id)
   const uid = useId().replace(/:/g, ''), mask = `ball-mask-${uid}`, outline = `ball-outline-${uid}`, shadow = `ball-shadow-${uid}`
@@ -97,4 +109,4 @@ export function CharacterScene({ character, displayed, previous = null, currentR
       </g>
       <image className="ball-portrait-frame" href={decoration.frame} width={width} height={height}/>
     </svg></div>
-}
+})

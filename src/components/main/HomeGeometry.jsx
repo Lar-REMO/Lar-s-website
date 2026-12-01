@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { createScrollPathMap } from './scrollPathMap'
+import { getViewportSnapshot, subscribeViewport } from '../../lib/viewport'
 
 export default function HomeGeometry() {
   const root = useRef(null), svg = useRef(null), line = useRef(null), lead = useRef(null)
@@ -8,25 +9,36 @@ export default function HomeGeometry() {
     const hero = host.querySelector('.edition-hero')
     const footer = host.parentElement.querySelector('.site-footer')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame=0,total=1,homeTop=0,mapHeight=()=>0
+    let frame=0,measureFrame=0,total=1,homeTop=0,pathWidth=1,mapHeight=()=>0,lastDrawn=-1
     const paint = () => {
       frame=0
-      const targetY=window.scrollY-homeTop+innerHeight*.82
+      // Rasterize only the visible viewport. Path coordinates remain in Home's
+      // document space, so its shape and scroll-to-length mapping do not change.
+      const viewportTop=window.scrollY-homeTop
+      const viewportHeight=getViewportSnapshot().height
+      svg.current.style.transform=`translateY(${viewportTop}px)`
+      svg.current.setAttribute('viewBox', `0 ${viewportTop} ${pathWidth} ${viewportHeight}`)
+      const targetY=window.scrollY-homeTop+viewportHeight*.82
       const drawn=reduced.matches?total:mapHeight(targetY)
-      line.current.style.strokeDashoffset=String(total-drawn)
+      if (drawn !== lastDrawn) {
+        line.current.style.strokeDashoffset=String(total-drawn)
+        root.current.dataset.drawMapped=(drawn/total).toFixed(4)
+        lastDrawn=drawn
+      }
       const tip=line.current.getPointAtLength(drawn)
-      root.current.dataset.drawMapped=(drawn/total).toFixed(4)
       root.current.dataset.tipX=tip.x.toFixed(1)
       root.current.dataset.tipY=(tip.y+homeTop-window.scrollY).toFixed(1)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint) }
     const measure = () => {
+      measureFrame=0
       const history = host.querySelector('#home-history')
       const characters = host.querySelector('#home-characters')
       const gallery = host.querySelector('#home-puzzle-gallery')
       const wishbox = host.querySelector('#wishbox')
       const author = host.querySelector('#home-author')
       const w = host.clientWidth, fullHeight = host.offsetHeight, hh = hero.offsetHeight
+      pathWidth=w;lastDrawn=-1
       // Preserve every pre-existing Hero/Explore anchor. The added section
       // extends the path instead of stretching the old composition.
       const h = history?.offsetTop || characters?.offsetTop || fullHeight
@@ -114,16 +126,17 @@ export default function HomeGeometry() {
       cancelAnimationFrame(frame)
       paint()
     }
-    const observer = new ResizeObserver(measure)
+    const scheduleMeasure = () => { if (!measureFrame) measureFrame=requestAnimationFrame(measure) }
+    const observer = new ResizeObserver(scheduleMeasure)
     observer.observe(host); observer.observe(hero)
     if (footer) observer.observe(footer)
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', measure)
+    const unsubscribeViewport=subscribeViewport(scheduleMeasure)
     reduced.addEventListener('change', schedule)
     measure()
     return () => {
-      observer.disconnect(); cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule); window.removeEventListener('resize', measure)
+      observer.disconnect(); cancelAnimationFrame(frame); cancelAnimationFrame(measureFrame)
+      window.removeEventListener('scroll', schedule); unsubscribeViewport()
       reduced.removeEventListener('change', schedule)
     }
   }, [])

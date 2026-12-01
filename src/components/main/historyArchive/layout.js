@@ -1,6 +1,6 @@
 // Normalize visible heights and space opaque silhouettes, rather than PNG boxes.
-export function makeStripLayout(placements, scale = .28) {
-  const visibleHeight = 1060 * scale, baseline = visibleHeight + 47
+export function makeStripLayout(placements, scale = .28, ratio = 1) {
+  const visibleHeight = 1060 * scale, baseline = visibleHeight + 47*ratio
   const gap=visibleHeight*.32, margin=visibleHeight*.22
   const items=placements.map(item=>{
     const [,top,,bottom]=item.bounds
@@ -14,8 +14,8 @@ export function makeStripLayout(placements, scale = .28) {
     cursor+=(right-left)/2109*item.width+gap
   }
   return {scale,visibleHeight,baseline,gap,
-    width:Math.max(cursor-gap+margin,...items.map(item=>item.x+item.width+24)),
-    height:baseline+70,items}
+    width:Math.max(cursor-gap+margin,...items.map(item=>item.x+item.width+24*ratio)),
+    height:baseline+70*ratio,items}
 }
 export { opaqueAt as maskHit } from '../../../dev/history/interactionMath.js'
 export function nearestRecord(items, center) {

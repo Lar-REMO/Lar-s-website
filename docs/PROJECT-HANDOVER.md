@@ -7,7 +7,7 @@
 ## 版本保護與備份
 
 - Original：`/Users/remoanpu/Desktop/The Wizard's GENESIS`。原資料夾就是完整歷史留存，包含 .git、所有既有素材、未提交與未追蹤檔案、開發紀錄及配置。沒有重新複製一份，也沒有刪除任何內容。
-- 主開發：`/Users/remoanpu/Desktop/GENESIS-Codex-Edition`。維持目前兩輪設計，沒有替换舊版 CSS 或新做頁面。
+- 主開發：`/Users/remoanpu/Desktop/The-Wizards-GENESIS`。維持目前兩輪設計，沒有替换舊版 CSS 或新做頁面。
 - 第一輪 Edition 封存：`versions/round-1-20261011-122856.tar.gz`；第二輪程式與素材保持在主開發資料夾。
 - 本次對原版 316 個來源／紀錄檔案記錄 SHA256、大小、修改時間，Git HEAD／全部 refs／狀態／remote 一併保存；完成後比對一致。原版的 deleted/modified/untracked 都是交接開始時既有狀態，沒有清理或重設。
 - 原版 `git fsck --connectivity-only --no-dangling` 成功。這是原資料夾留存，不是另外的外接磁碟備份。
@@ -56,7 +56,7 @@ Edition 目前沒有 .git，因此沒有分支、commit 或 remote。
 雙擊 `GENESIS-Main.code-workspace`，或 VS Code → File → Open Folder → 選擇主開發資料夾。
 
 ```bash
-cd /Users/remoanpu/Desktop/GENESIS-Codex-Edition
+cd /Users/remoanpu/Desktop/The-Wizards-GENESIS
 npm run dev
 ```
 

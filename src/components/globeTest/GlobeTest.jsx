@@ -32,10 +32,13 @@ export default function GlobeTest({ onBack, onModelReady, onModelError, animateE
   const onReady = useCallback(api => {
     commands.current = api
     setReady(Boolean(api))
+    if (!api) { setSelected(null); setContinent(null); setChapterId(null); setLine(0) }
     setEntrySettled(true)
     if (api) onModelReady?.()
   }, [onModelReady])
   const onError = useCallback(error => {
+    commands.current = null
+    setReady(false)
     setEntrySettled(true)
     onModelError?.(error)
   }, [onModelError])

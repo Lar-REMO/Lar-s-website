@@ -254,7 +254,7 @@ function TComicPage({ onComplete, onBack }) {
         onBack={onBack}
         onStart={onComplete}
         startLabel="開始觀測"
-        title={<div className="t-comic-title"><h1>望遠鏡的故事</h1><p lang="en">The Story of the Telescope</p></div>}
+        title={<div className="edition-comic-title"><h1>望遠鏡的故事</h1><p lang="en">The Story of the Telescope</p></div>}
       />
       <div className="edition-comic-frame-heading" aria-hidden="true" />
       <div className="portal-comic__panels edition-comic-frame t-comic-frame">
@@ -275,6 +275,7 @@ function TComicPage({ onComplete, onBack }) {
         </div>
       </div>
       <button
+        data-preload-screen="telescope"
         className={`portal-comic__continue edition-comic-frame-footer${canContinue ? ' is-visible' : ''}`}
         onClick={onComplete}
         onPointerDown={event => event.stopPropagation()}

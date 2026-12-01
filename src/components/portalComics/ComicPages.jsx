@@ -6,6 +6,7 @@ import { enablePageTextPersistence } from '../../dev/textEditorStore'
 import { usePersistedEditableText } from '../../dev/useEditableText'
 import { PORTAL_COMICS } from './config'
 import BallComicPage from './BallComicPage'
+import EditionComicControls from './EditionComicControls'
 import naturalLayout from './naturalComicLayout.json'
 import humanLayout from './humanComicLayout.json'
 import naturalTextConfig from './naturalComicTextConfig.json'
@@ -225,11 +226,14 @@ function ComicPage({ portalId, onContinue, onBack }) {
       onTransitionEnd={handleFadeComplete}
       style={{ '--field-comic-fade-duration': '560ms' }}
     >
-      <header>
-        <button type="button" onClick={onBack}><Text id={`${prefix}back`}>BACK</Text></button>
-        <Text as="h1" id={`${prefix}title`}>{data.title}</Text>
-        <span aria-hidden="true" />
-      </header>
+      <EditionComicControls
+        onBack={onBack}
+        title={<div className="edition-comic-title">
+          <Text as="h1" id={`${prefix}titleZh`}>{data.titleZh}</Text>
+          <Text as="p" id={`${prefix}title`} lang="en">{data.title}</Text>
+        </div>}
+      />
+      <div className="field-comic-heading-space" aria-hidden="true" />
       <section ref={frameRef} className="portal-comic__panels field-comic-frame" aria-label="Comic artwork">
         <div className="field-comic-fit">
           <LayoutEditor
@@ -257,6 +261,7 @@ function ComicPage({ portalId, onContinue, onBack }) {
       </section>
       <button
         type="button"
+        data-preload-screen={data.destination}
         className={`portal-comic__continue${canContinue ? ' is-visible' : ''}`}
         onClick={onContinue}
         onPointerDown={event => event.stopPropagation()}
@@ -272,7 +277,7 @@ function ComicPage({ portalId, onContinue, onBack }) {
     <section className="portal-comic__panels" aria-label="Comic content">
       {data.panels.length ? data.panels.map(panel => <img key={panel.id} src={panel.src} alt={panel.alt || ''} />) : <Text id={`${prefix}placeholder`}>COMIC COMING SOON</Text>}
     </section>
-    <button className="portal-comic__continue" onClick={onContinue}><Text id={`${prefix}continue`}>CONTINUE</Text></button>
+    <button className="portal-comic__continue" data-preload-screen={data.destination} onClick={onContinue}><Text id={`${prefix}continue`}>CONTINUE</Text></button>
   </main>
 }
 export function GlobeComicPage(props) { return <ComicPage portalId="globe" {...props} /> }
@@ -281,15 +286,4 @@ export function HumanComicPage(props) { return <ComicPage portalId="book-close1"
 export { BallComicPage }
 export const COMIC_PAGES = { 'globe-comic': GlobeComicPage, 'natural-comic': NaturalComicPage, 'human-comic': HumanComicPage, 'ball-comic': BallComicPage }
 
-// Commit only after the lazy destination resolves. Match Main's existing arrival stage.
-export function PortalPageArrival({ children, onReady, onMounted, animate }) {
-  useLayoutEffect(() => { onMounted?.() }, [onMounted])
-  useEffect(() => {
-    if (!animate || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const frame = requestAnimationFrame(() => onReady?.())
-    return () => cancelAnimationFrame(frame)
-  }, [animate, onReady])
-  return <div className={animate ? "portal-page-arrival" : undefined} onAnimationEnd={event => {
-    if (event.target === event.currentTarget && event.animationName === 'home-page-arrive') onReady()
-  }}>{children}</div>
-}
+export { PortalPageArrival } from './PortalPageArrival'

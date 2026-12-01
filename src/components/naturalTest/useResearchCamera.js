@@ -1,4 +1,5 @@
 import { fittedView } from '../research/categoryBounds'
+import { readElementFrame } from '../../lib/viewport'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { CAMERA, STYLE } from './data'
 const clampScale = (value, minimum) => Math.min(CAMERA.maxScale, Math.max(minimum, value))
@@ -86,10 +87,10 @@ export default function useResearchCamera(bounds, minimumScale = CAMERA.minScale
   }, [move, minimum])
   useLayoutEffect(() => {
     const element = viewportRef.current
-    size.current = { width: element.clientWidth, height: element.clientHeight }
+    size.current = readElementFrame(element)
     overview(false)
     const observer = new ResizeObserver(() => {
-      const old = size.current, next = { width: element.clientWidth, height: element.clientHeight }, v = view.current
+      const old = size.current, next = readElementFrame(element), v = view.current
       size.current = next
       const currentIntent = intent.current
       if (currentIntent.type === 'overview') overview(false)

@@ -1,0 +1,24 @@
+[
+  {
+    "tool": "book-open1",
+    "loadedBeforeIntent": false,
+    "closed": {
+      "phase": "preparing",
+      "clip": "circle(0px at 720px 450px)"
+    },
+    "destination": "http://127.0.0.1:4186/Lar-s-website/?edition=natural-comic",
+    "returned": "http://127.0.0.1:4186/Lar-s-website/?edition=lab",
+    "errors": []
+  },
+  {
+    "tool": "potion",
+    "loadedBeforeIntent": false,
+    "closed": {
+      "phase": "preparing",
+      "clip": "circle(0px at 720px 450px)"
+    },
+    "destination": "http://127.0.0.1:4186/Lar-s-website/?edition=bottled-weather",
+    "returned": "http://127.0.0.1:4186/Lar-s-website/?edition=lab",
+    "errors": []
+  }
+]

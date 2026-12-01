@@ -4,9 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test": "node scripts/test.mjs",
     "dev": "vite --host 127.0.0.1 --port 5186 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4186 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4186 --strictPort",
+    "images:optimize": "python3 scripts/optimize-images.py",
+    "images:check": "python3 scripts/optimize-images.py --check",
+    "fonts:prepare": "python3 scripts/prepare-fonts.py",
+    "fonts:check": "python3 scripts/prepare-fonts.py --check",
+    "models:check": "node scripts/check-models.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

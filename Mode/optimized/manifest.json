@@ -1,0 +1,21 @@
+{
+  "approved": "2026-12-01",
+  "models": [
+    {
+      "source": "Mode/Big.glb",
+      "sourceSha256": "765b361b52698ac4fe5c48029503de218021b002723015fe9b07323ff31fada5",
+      "sourceBytes": 48872580,
+      "output": "Mode/optimized/Big.glb",
+      "sha256": "7d8663a2552e51da5a2d599d4801596d4cf03777c78464e6579704c1fd1c0761",
+      "bytes": 34929596
+    },
+    {
+      "source": "Mode/globe.glb",
+      "sourceSha256": "8df75cafe7aaca21335ed8099cd66d46b2e3970a9a8c2f2df0c38b395608d213",
+      "sourceBytes": 24738928,
+      "output": "Mode/optimized/globe.glb",
+      "sha256": "ee04ad7a3c6aa06f43c211227ed7258ff8ad3dfe2d724031e8f1fb92cdecd673",
+      "bytes": 13656892
+    }
+  ]
+}

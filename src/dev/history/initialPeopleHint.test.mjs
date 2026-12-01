@@ -21,15 +21,15 @@ test('only decoded interactive silhouettes are candidates', () => {
   assert.deepEqual(indices.map(i => assets[i].id), ['people-2', 'people-3', 'people-4'])
 })
 
-test('500ms pulses overlap at 180ms intervals and end after one 860ms wave', () => {
+test('650ms pulses overlap at 220ms intervals and end after one 1090ms wave', () => {
   const hint = createInitialPeopleHint([0, 1, 2], 1050)
   assert.equal(hint.update(1049).size, 0)
-  assert.deepEqual([...hint.update(1050 + 179).keys()], [0])
-  assert.deepEqual([...hint.update(1050 + 181).keys()], [0, 1])
-  assert.deepEqual([...hint.update(1050 + 361).keys()], [0, 1, 2])
-  assert.deepEqual([...hint.update(1050 + 500).keys()], [1, 2])
-  assert.deepEqual([...hint.update(1050 + 680).keys()], [2])
-  assert.equal(hint.update(1050 + 860).size, 0)
+  assert.deepEqual([...hint.update(1050 + 219).keys()], [0])
+  assert.deepEqual([...hint.update(1050 + 221).keys()], [0, 1])
+  assert.deepEqual([...hint.update(1050 + 441).keys()], [0, 1, 2])
+  assert.deepEqual([...hint.update(1050 + 650).keys()], [1, 2])
+  assert.deepEqual([...hint.update(1050 + 870).keys()], [2])
+  assert.equal(hint.update(1050 + 1090).size, 0)
   assert.equal(hint.running, false)
   assert.equal(hint.phase, 'complete')
   assert.equal(hint.update(10000).size, 0)
@@ -39,11 +39,11 @@ test('each cue has exactly one 1.10 peak and no scale undershoot or extra bounce
   for (let index = 0; index < 3; index++) {
     const hint = createInitialPeopleHint([0, 1, 2], 0)
     let previous = 0
-    for (let ms = 0; ms <= 500; ms++) {
-      const weight = hint.update(index * 180 + ms).get(index) ?? 0
+    for (let ms = 0; ms <= 650; ms++) {
+      const weight = hint.update(index * 220 + ms).get(index) ?? 0
       assert(weight >= 0 && weight <= 1)
-      assert(ms <= 250 ? weight >= previous : weight <= previous)
-      if (ms === 250) assert.equal(1 + .1 * weight, 1.1)
+      assert(ms <= 325 ? weight >= previous : weight <= previous)
+      if (ms === 325) assert.equal(1 + .1 * weight, 1.1)
       previous = weight
     }
   }

@@ -196,22 +196,51 @@
   background: #edf3f2;
 }
 
-/* Reference artboard: narration on the left, illustrations and book on the right. */
+/* Keep the copy and its backdrop anchored to the same illustration artboard. */
+.story-copy {
+  position: absolute;
+  --story-circle-size: min(max(380px, calc(1920px * .42 * var(--story-scale))), calc(100vw - 32px), calc(100dvh - 32px));
+  left: clamp(calc(var(--story-circle-size) / 2 + 16px), calc(50% - 1920px * .23 * var(--story-scale)), calc(100% - var(--story-circle-size) / 2 - 16px));
+  top: clamp(calc(var(--story-circle-size) / 2 + 16px), calc(50% + 57.6px * var(--story-scale)), calc(100% - var(--story-circle-size) / 2 - 16px));
+  width: var(--story-circle-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 .story-reference-circle {
   position: absolute;
-  left: calc(50% - 1920px * .44 * var(--story-scale));
-  top: calc(50% - 1080px * .32 * var(--story-scale));
-  width: calc(1920px * .42 * var(--story-scale));
-  aspect-ratio: 1;
+  inset: 0;
   border-radius: 50%;
   background: #fffef8;
-  pointer-events: none;
   animation: home-arrive 900ms both;
 }
 
-.comic-intro .story-narration {
-  left: calc(50% - 1920px * .23 * var(--story-scale));
-  top: calc(50% - 1080px * .04 * var(--story-scale));
-  width: calc(1920px * .34 * var(--story-scale));
-  max-width: calc(1920px * .38 * var(--story-scale));
+.story-copy--foreground {
+  z-index: 130;
+}
+
+.story-copy-content {
+  position: absolute;
+  z-index: 130;
+  inset: 0;
+  left: 12%;
+  width: 62%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 3%, 24px);
+}
+
+body .comic-intro .story-copy .edition-story-page-label,
+body .comic-intro .story-copy .story-narration {
+  position: static;
+  width: 100%;
+  max-width: none;
+  transform: none;
+}
+
+body .comic-intro .story-copy .story-narration {
+  font-size: clamp(18px, calc(var(--story-circle-size) * .0357), 28.8px) !important;
+  line-height: clamp(27px, calc(var(--story-circle-size) * .0684), 55px) !important;
 }

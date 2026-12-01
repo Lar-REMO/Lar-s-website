@@ -19,7 +19,7 @@ export const POTIONS = [
   { id: 'sun', name: '陽光', english: 'Borrowed sunshine', color: PIGMENTS.butter, number: '02', mark: 'sun', note: '增加光照提高溫度' },
   { id: 'cold', name: '雪', english: 'Winter, bottled', color: PIGMENTS.mint, number: '03', mark: 'snow', note: '加入白雪！降低溫度' },
   { id: 'wind', name: '風', english: 'A bottled breeze', color: PIGMENTS.peach, number: '04', mark: 'wind', note: '增強風勢！' },
-  { id: 'cloud', name: '多雲', english: 'A little overcast', color: PIGMENTS.lavender, number: '05', mark: 'cloud', note: '增加雲朵' },
+  { id: 'cloud', name: '雲朵', english: 'A little overcast', color: PIGMENTS.lavender, number: '05', mark: 'cloud', note: '增加雲朵' },
   { id: 'lava', name: '岩漿', english: 'Warm earth', color: PIGMENTS.strawberry, number: '06', mark: 'lava', note: '就是！岩漿！' },
   { id: 'rainbow', name: '彩虹', english: 'A change of colour', color: '#D8DBA9', number: '07', mark: 'rainbow', note: '沒什麼用' },
 ]

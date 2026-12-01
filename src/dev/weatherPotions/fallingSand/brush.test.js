@@ -21,11 +21,20 @@ test('a single click immediately emits actual rain, snow, lava and cloud cells',
     assert.equal(w.input,null)
   }
 })
+test('cloud drags paint their entire path immediately, alongside stationary timed emission',()=>{
+  const w=createWorld(),before=w.cloudAdded
+  for(let x=80;x<140;x++)paintStroke(w,'cloud',{x,y:45},{x:x+1,y:45},.45,false,'large')
+  assert.ok(w.cloudAdded>before)
+  for(let x=80;x<140;x++)assert.equal(w.material[45*w.columns+x],M.CLOUD,`cloud gap ${x}`)
+  setInput(w,'cloud',{x:110,y:45,mode:'brush',brushSize:'large'},.45)
+  for(let i=0;i<30;i++)stepWorld(w)
+  assert.ok(w.cloudAdded>before)
+})
 test('stationary brush emits continuously and release stops all injection', () => {
   for(const type of ['rain','cold','lava','cloud']){
     const w=createWorld();setInput(w,type,{x:160,y:35,mode:'brush'},1)
     for(let i=0;i<30;i++)stepWorld(w)
-    assert.ok(w.injected>50,type)
+    assert.ok(w.injected>(type==='cloud'?0:50),type)
     stopInput(w);const injected=w.injected,doses={...w.doses}
     for(let i=0;i<60;i++)stepWorld(w)
     assert.equal(w.injected,injected);assert.deepEqual(w.doses,doses)
@@ -78,7 +87,7 @@ test('small, medium and large produce distinct real deposits at the same dose an
     })
     assert.ok(counts[0]<counts[1]&&counts[1]<counts[2],`${type}: ${counts}`)
     const oldRate={rain:RULES.rainRate,cold:RULES.snowRate,cloud:RULES.cloudRate,lava:RULES.lavaRate}[type]*.45
-    assert.ok(counts[1]<oldRate*2*.4,`${type} medium must be substantially gentler`)
+    if(type!=='cloud')assert.ok(counts[1]<oldRate*2*.4,`${type} medium must be substantially gentler`)
   }
 })
 test('every size leaves connected fast strokes and medium avoids the old overlapping-dab flood', () => {

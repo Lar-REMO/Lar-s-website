@@ -1,7 +1,7 @@
 # 作者名片與社群網址
 
 `HomeAuthor.jsx` 是正式主頁許願箱後的最後一個主要內容區塊。
-樣式集中於 `HomeAuthor.css`，作者頭像直接引用 `Art/Main-art/REMOANPU.jpg`，不修改原圖。
+樣式集中於 `HomeAuthor.css`，作者頭像直接引用 `Art/Main-art/REMOANPU.jpg`，不修改原圖。邀請函內文由 `content/author/invitation.md` 載入，段落間留一行空白；「我的信箱」會保留為可點擊的郵件連結。
 
 請在同目錄 **`authorLinks.json`** 填入六個平台的 `url`，例如：
 

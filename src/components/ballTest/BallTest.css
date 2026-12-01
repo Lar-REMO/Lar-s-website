@@ -29,7 +29,7 @@
 .ball-group-progress-track button span { display:block; width:3px; height:100%; min-height:8px; border-radius:4px; background:rgba(52,70,90,.18); transition:width var(--ball-duration) var(--ball-ease),background-color var(--ball-duration) var(--ball-ease); }
 .ball-group-progress-track button[aria-current=step] span { width:5px; background:var(--ball-teal); }
 .ball-group-progress-track button:hover span,.ball-group-progress-track button:focus-visible span { width:6px; background:var(--ball-pink); }
-.ball-cover-window { touch-action:pan-x pinch-zoom; position: relative; flex: 1; min-height: 0; overflow: clip; overflow-clip-margin: 8px; display: flex; flex-direction: column; gap: 8px; }
+.ball-cover-window { touch-action:pinch-zoom; position: relative; flex: 1; min-height: 0; overflow: clip; overflow-clip-margin: 8px; display: flex; flex-direction: column; gap: 8px; }
 .ball-test .ball-cover { padding: 0; width: 100%; flex-shrink: 0; border-radius: 24px; overflow: hidden; position: relative; translate:0 0; transition:translate 180ms cubic-bezier(.22,.75,.25,1); }
 .ball-cover-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Translate is independent of Framer Motion's layout transform. The inset ring
@@ -110,6 +110,10 @@ body .ball-test .ball-cover.is-selected { outline:none; }
 .ball-work-legal-note p { margin-bottom: 5px; }
 .ball-work-legal-note .ball-work-kicker { margin-bottom: 3px; color: inherit; font-size: 9px; }
 .ball-work-markdown-title { margin: 0 0 17px; font: 400 clamp(29px, 3vw, 40px)/1.2 var(--display); color: var(--ball-ink); }
+.ball-work-markdown-title--with-year { margin-bottom: 2px; }
+.ball-work-dialog h2.ball-work-markdown-title { margin: 0 0 17px; }
+.ball-work-dialog h2.ball-work-markdown-title--with-year { margin-bottom: 2px; }
+p.ball-work-release-year { margin: 0 0 22px; color: rgba(52,70,90,.66); font: 400 12px/1.5 var(--sans); letter-spacing: .02em; }
 .ball-work-markdown h3 { margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 1px solid rgba(52, 70, 90, .15); font: 400 22px/1.4 var(--display); color: var(--ball-ink); }
 .ball-work-markdown strong { font-weight: 700; }
 .ball-work-markdown ul { margin: 0 0 16px; padding-left: 1.4em; }
@@ -134,6 +138,7 @@ body:has(.ball-test) .orientation-prompt { z-index: 10040; }
 
 /* Portrait slots use a separate class from legacy paper standees and their !important rules. */
 .ball-portrait { position:absolute; top:25px; bottom:183px; width:23%; pointer-events:none; overflow:visible; z-index:2; transform-origin:bottom center; animation:ball-arrive 600ms var(--ball-ease) both; }
+.ball-portrait[data-chat-ready="true"] { pointer-events:auto; cursor:pointer; }
 .ball-portrait-left { left:5%; }
 .ball-portrait-right { right:5%; }
 .ball-portrait-float { position:absolute; inset:0; width:100%; height:100%; transform:rotate(calc(var(--pointer-x) * 1deg)); transform-origin:bottom center; }
@@ -166,7 +171,7 @@ body .ball-test button.ball-dialogue { border-radius:24px; overflow:visible; gap
 .ball-character-dev { max-width:min(340px, calc(100vw - 24px)); }
 
 body .ball-test .ball-header button.ball-back { padding:0 0 4px; border:0; border-bottom:1px solid currentColor; border-radius:0; background:transparent; box-shadow:none; }
-.ball-test > .ball-page > .ball-credit { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); z-index:7; white-space:nowrap; }
+.ball-test > .ball-page > .ball-credit { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); z-index:5; white-space:nowrap; }
 
 /* Only the song's text layout differs from the shared placeholder cover. */
 .ball-cover-placeholder--song { padding:6px 14px; }

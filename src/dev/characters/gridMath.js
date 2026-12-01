@@ -1,10 +1,11 @@
 export const modulo = (n, size) => ((n % size) + size) % size
 export const characterIndex = (column, row, count) => modulo(column + row * 4, count)
 
-export function geometry(width, height) {
-  const tile = width < 600 ? 116 : 160
-  const stepX = tile + (width < 600 ? 30 : 50)
-  const stepY = tile + (width < 600 ? 30 : 40)
+export function geometry(width, height, ratio = 1) {
+  const narrow = ratio===1 && width < 600
+  const tile = (narrow ? 116 : 160)*ratio
+  const stepX = tile + (narrow ? 30 : 50)*ratio
+  const stepY = tile + (narrow ? 30 : 40)*ratio
   return { tile, stepX, stepY, columns: Math.ceil(width / stepX) + 3, rows: Math.ceil(height / stepY) + 3 }
 }
 

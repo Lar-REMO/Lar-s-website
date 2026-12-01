@@ -3,7 +3,7 @@
  * attribution required. Original demo artwork and unused Swiper imports are omitted.
  */
 import { forwardRef, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { photoUrl } from '../research/photoUrl.js'
+import { photoUrl } from '../research/optimizedPhotoUrl.js'
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion'
 import { SELECTOR } from './data'
 import Text from './Text'

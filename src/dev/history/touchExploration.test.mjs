@@ -54,10 +54,32 @@ test('short/vertical drags, out-and-back movement, pinch and cancellation neithe
   assert.deepEqual(swipes,[])
 })
 
+test('native controls keep their click and never become panorama taps or captures',()=>{
+  const {controller:c,event:e,taps,swipes,capture}=fixture()
+  c.start(e(0,0));c.move(e(100,0));c.end(e(100,0))
+  const button=e(5,5,{target:{closest:()=>true}})
+  c.start(button);c.end(button);c.click(button)
+  assert.equal(button.prevented,undefined)
+  assert.equal(capture.size,0)
+  assert.deepEqual(taps,[])
+  assert.equal(swipes.length,1)
+})
+
+test('swipe decoding is prepared once per direction without navigating before release',()=>{
+  const prepared=[]
+  const {controller:c,event:e,swipes}=fixture({prepareSwipe:forward=>prepared.push(forward)})
+  c.start(e(0,0));c.move(e(20,0));assert.deepEqual(prepared,[])
+  c.move(e(50,0));c.move(e(90,0));assert.deepEqual(prepared,[true])
+  c.move(e(-60,0));assert.deepEqual(prepared,[true,false])
+  assert.deepEqual(swipes,[])
+  c.end(e(-60,0));assert.deepEqual(swipes,[[false,60]])
+})
+
 test('actual page touch callbacks reuse hover selection, close on blank, reset on swipe and leave desktop wheel separate',()=>{
   const source=fs.readFileSync(new URL('./HistoryTest.jsx',import.meta.url),'utf8')
   const block=source.slice(source.indexOf('    const touch = createHistoryTouch('),source.indexOf('    function preference()'))
   const context={createHistoryTouch,nextEra,stops,disabledRef:{current:false},ready:true,touchMode:false,touchSelected:-1,hovered:-1,pointerIntent:true,mouse:[0,0],lastPointer:null,ignoreMouseUntil:0,lastWheel:0,arrowDismissed:false,entryRequested:0,target:1,camera:1,touchTransition:null,
+    max:1000,width:844,scale:1,required:()=>[],loader:{prioritize(){}},
     performance:{now:()=>100},pickPerson:x=>x===10?3:x===20?7:-1,request(){},gesture:{input:()=>false},requestEntry(){throw Error('Unexpected entry')},arrow:{current:{dataset:{}}},
   }
   vm.createContext(context)

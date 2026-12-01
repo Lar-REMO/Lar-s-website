@@ -1,0 +1,96 @@
+{
+  "models": [
+    {
+      "url": "http://127.0.0.1:4186/Lar-s-website/assets/Big-DZGF-7Ub.glb",
+      "status": 200,
+      "bytes": "34929596"
+    },
+    {
+      "url": "http://127.0.0.1:4186/Lar-s-website/assets/globe-CjOSXU8b.glb",
+      "status": 200,
+      "bytes": "13656892"
+    },
+    {
+      "url": "http://127.0.0.1:4186/Lar-s-website/assets/globe-CjOSXU8b.glb",
+      "status": 200,
+      "bytes": "13656892"
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "result": [
+    {
+      "object": "貓咪杯",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "杯子",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "時鐘",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "沙漏",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "放大鏡",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "研究椅 / 01",
+      "descriptionOpen": 1
+    },
+    {
+      "object": "研究椅 / 02",
+      "descriptionOpen": 1
+    },
+    {
+      "body": "earth",
+      "selected": "earth"
+    },
+    {
+      "body": "moon",
+      "selected": "moon"
+    },
+    {
+      "body": "jupiter",
+      "selected": "jupiter"
+    },
+    {
+      "body": "mars",
+      "selected": "mars"
+    },
+    {
+      "body": "mercury",
+      "selected": "mercury"
+    },
+    {
+      "body": "neptune",
+      "selected": "neptune"
+    },
+    {
+      "body": "pluto",
+      "selected": "pluto"
+    },
+    {
+      "body": "saturn",
+      "selected": "saturn"
+    },
+    {
+      "body": "uranus",
+      "selected": "uranus"
+    },
+    {
+      "body": "venus",
+      "selected": "venus"
+    },
+    {
+      "body": "sun",
+      "selected": "sun"
+    }
+  ],
+  "testPanel": 0
+}

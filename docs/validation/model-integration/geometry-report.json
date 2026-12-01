@@ -1,0 +1,57 @@
+{
+  "blender": "5.2.1 LTS",
+  "source": "generated/performance/models/Big-resolution.glb",
+  "sourceHash": "4adceeb42f1875ab32b099274d58c8199eb7a5f1b18eaf837eed2c5b47f1b432",
+  "originalModelBytes": 48872580,
+  "textureOnlyBytes": 37380548,
+  "optimizedBytes": 34929596,
+  "targets": [
+    {
+      "name": "Cylinder_0",
+      "material": "\u6750\u8cea.029",
+      "beforeTriangles": 105470,
+      "afterTriangles": 11601,
+      "ratio": 0.11,
+      "beforeVertices": 56203,
+      "afterVertices": 7724
+    },
+    {
+      "name": "Object_2.002",
+      "material": "Material.001",
+      "beforeTriangles": 2176,
+      "afterTriangles": 761,
+      "ratio": 0.35,
+      "beforeVertices": 1202,
+      "afterVertices": 450
+    },
+    {
+      "name": "Object_3",
+      "material": "sand",
+      "beforeTriangles": 3296,
+      "afterTriangles": 922,
+      "ratio": 0.28,
+      "beforeVertices": 1714,
+      "afterVertices": 505
+    },
+    {
+      "name": "Object_4.001",
+      "material": "gold",
+      "beforeTriangles": 9696,
+      "afterTriangles": 2520,
+      "ratio": 0.26,
+      "beforeVertices": 5534,
+      "afterVertices": 1970
+    },
+    {
+      "name": "Object_5",
+      "material": "gold",
+      "beforeTriangles": 12288,
+      "afterTriangles": 3194,
+      "ratio": 0.26,
+      "beforeVertices": 6890,
+      "afterVertices": 2104
+    }
+  ],
+  "nonTargetBuffersExact": true,
+  "nodeMaterialHierarchyAnimationsExact": true
+}

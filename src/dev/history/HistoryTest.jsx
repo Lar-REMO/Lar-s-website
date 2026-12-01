@@ -1,7 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react'
+import { readElementFrame } from '../../lib/viewport'
 import { ASSETS, HISTORY as C } from './config'
 import { createImageLoader } from './imageLoader'
 import { stepParallax } from './inertiaParallax'
+import { followWheelCamera } from './cameraFollow'
 import { entranceProgress, spring, localPoint, opaqueAt } from './interactionMath'
 import { createEntryGesture } from './entryGesture'
 import { HISTORY_LABELS } from './labels'
@@ -150,7 +152,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
           const p = reduced.matches ? 1 : Math.min(1,(time-touchTransition.at)/C.entrance.layer.duration)
           camera = touchTransition.from + (target-touchTransition.from)*(1-(1-p)**3)
           if(p===1) { camera=target;touchTransition=null }
-        } else camera = target
+        } else camera = ready ? followWheelCamera(camera,target,dt,max,reduced.matches) : target
         if (!ready) {
           if (warmCamera !== camera) {
             if (warming) for (const i of openingSet) { items.current[i].style.visibility='hidden';items.current[i].style.willChange='auto' }
@@ -198,7 +200,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       let moving = stepParallax(parallax, travel, dt, C.parallaxDynamics, reduced.matches)
       const elapsed = time - openingStart
       const opening = !reduced.matches && elapsed < openingDuration
-      moving ||= opening || Boolean(touchTransition && canPresent)
+      moving ||= opening || Boolean(touchTransition && canPresent) || Boolean(canPresent && camera !== target)
       host.dataset.opening = opening ? 'playing' : 'complete'
       loader.setBackgroundPaused(opening)
       if (travel !== 0 && !arrowDismissed) { arrowDismissed = true; arrow.current.dataset.dismissed = 'true' }
@@ -272,8 +274,9 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
         const hintScale = reduced.matches ? 1 : 1 + (C.hover.scale - 1) * (hintWeights?.get(i) ?? 0)
         const hoverScale = Math.max(interaction.scale.value, hintScale)
         setStyle(item, 'zIndex', String(selected ? 81 : hoverScale > 1.001 ? 80 : asset.z))
-        nodes[i].dataset.hovered = String(selected)
-        nodes[i].dataset.hoverScale = hoverScale.toFixed(4)
+        const selectedText=String(selected),scaleText=hoverScale.toFixed(4)
+        if(nodes[i].dataset.hovered!==selectedText)nodes[i].dataset.hovered=selectedText
+        if(nodes[i].dataset.hoverScale!==scaleText)nodes[i].dataset.hoverScale=scaleText
         const transformed = rotateX || rotateZ || hoverScale !== 1
         setStyle(motionItems.current[i], 'transform', visible && transformed ? `perspective(${2600 * scale}px) rotateX(${rotateX}deg) rotateZ(${rotateZ}deg) scale(${hoverScale})` : 'none')
         poses[i] = { x: asset.x * scale - camera * max, y: (height - C.height * scale) / 2 + asset.y * scale, width: asset.width * scale, height: asset.height * scale, origin: asset.origin, entryY, rotateX, rotateZ, scale: hoverScale, perspective: 2600 * scale, entered: entrance.progress === 1 }
@@ -308,7 +311,8 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     function request() { if (!frame && alive) frame = requestAnimationFrame(render) }
     function resize() {
       pointerIntent = false; hovered = touchSelected = -1; touchTransition = null
-      width = host.clientWidth; height = host.clientHeight
+      const area = readElementFrame(host)
+      width = area.width; height = area.height
       scale = Math.max(height / C.height, width / C.width)
       max = Math.max(0, C.width * scale - width)
       // Size in final CSS pixels. Do not rasterize a 12524px reference scene and
@@ -370,6 +374,14 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     }
     function leave() { lastPointer = null; mouse = null; pointerIntent = false; if(!touchMode)hovered = -1; request() }
     const touch = createHistoryTouch({
+      prepareSwipe(forward) {
+        if(disabledRef.current || !ready)return
+        // Start decoding the next stop while the finger is still down. The
+        // camera remains unchanged until release, preserving one-era gestures.
+        const destination=nextEra(stops,target,forward)
+        const margin=Math.abs(camera-destination)*max+40
+        loader.prioritize(required(destination,margin),(destination*max+width/2)/scale)
+      },
       tap(x,y) {
         if(disabledRef.current || !ready)return
         touchMode=true;ignoreMouseUntil=performance.now()+500
@@ -395,7 +407,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       },
     })
     function touchStart(e) {
-      if(e.target.closest('.history-entry-hint')){touch.clearClickSuppression();return}
+      if(e.target.closest('button, a, input, select, textarea, [role=button]')){touch.cancel(e);touch.clearClickSuppression();return}
       if(disabledRef.current)return
       touch.start(e)
       if(e.pointerType!=='mouse'){touchMode=true;ignoreMouseUntil=performance.now()+500;lastPointer=null;pointerIntent=false}

@@ -10,8 +10,9 @@ export default forwardRef(function HistoryLabel(_, ref) {
     let active='',animation=null,last=null,size={width:0,height:0}
     function move(){if(!last||!active)return
       const position=labelPosition(last.anchor,size,last.viewport,S)
-      host.current.style.transform=`translate(${position.x}px,${position.y}px)`
-      host.current.dataset.side=position.side
+      const transform=`translate(${position.x}px,${position.y}px)`
+      if(host.current.style.transform!==transform)host.current.style.transform=transform
+      if(host.current.dataset.side!==position.side)host.current.dataset.side=position.side
     }
     function fade(show,reduced){
       const node=paper.current,style=getComputedStyle(node)

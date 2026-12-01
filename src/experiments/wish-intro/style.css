@@ -1,5 +1,5 @@
-@font-face{font-family:WI Sung;src:url('../../../Font/Ch-1/ChironSungHK-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:WI Display;src:url('../../../Font/En-1/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:WI Sung;src:url('../../../generated/fonts/ChironSungHK-VariableFont_wght.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:WI Display;src:url('../../../generated/fonts/PlayfairDisplay-VariableFont_wght.woff2') format('woff2');font-weight:400 900;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#fdf9ee;color:#34465a;font-family:WI Sung,'Songti TC',serif;-webkit-font-smoothing:antialiased}
 .wi-page{position:relative;overflow:clip;isolation:isolate}

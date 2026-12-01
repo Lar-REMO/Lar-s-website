@@ -1,0 +1,610 @@
+[
+  {
+    "edition": "main",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "story",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "globe-comic",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "natural-comic",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "human-comic",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "ball-comic",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "t-comic",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1035242,
+    "requests": 9,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      }
+    ]
+  },
+  {
+    "edition": "characters",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1046391,
+    "requests": 11,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      },
+      {
+        "file": "assets/CharactersPage-DD84AtKc.js",
+        "bytes": 7090
+      },
+      {
+        "file": "assets/characters-DUTpt9x-.js",
+        "bytes": 4059
+      }
+    ]
+  },
+  {
+    "edition": "puzzle",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1052772,
+    "requests": 10,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      },
+      {
+        "file": "assets/PuzzlePage-DqAKUBfg.js",
+        "bytes": 17530
+      }
+    ]
+  },
+  {
+    "edition": "natural",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1228720,
+    "requests": 15,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      },
+      {
+        "file": "assets/NaturalTest-lWED-pzw.js",
+        "bytes": 181689
+      },
+      {
+        "file": "assets/config-C4Oayumg.js",
+        "bytes": 3585
+      },
+      {
+        "file": "assets/asyncReadiness-5dVBYxZU.js",
+        "bytes": 1084
+      },
+      {
+        "file": "assets/ArticleContent-vFcsdK_3.js",
+        "bytes": 2984
+      },
+      {
+        "file": "assets/presentationFlags-DpgyfPYT.js",
+        "bytes": 935
+      },
+      {
+        "file": "assets/PhotoCredit-t-hBC3IB.js",
+        "bytes": 3201
+      }
+    ]
+  },
+  {
+    "edition": "human",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1368653,
+    "requests": 16,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      },
+      {
+        "file": "assets/HumanTest-CkgrvFJ2.js",
+        "bytes": 139933
+      },
+      {
+        "file": "assets/ArticleContent-vFcsdK_3.js",
+        "bytes": 2984
+      },
+      {
+        "file": "assets/presentationFlags-DpgyfPYT.js",
+        "bytes": 935
+      },
+      {
+        "file": "assets/PhotoCredit-t-hBC3IB.js",
+        "bytes": 3201
+      },
+      {
+        "file": "assets/NaturalTest-lWED-pzw.js",
+        "bytes": 181689
+      },
+      {
+        "file": "assets/config-C4Oayumg.js",
+        "bytes": 3585
+      },
+      {
+        "file": "assets/asyncReadiness-5dVBYxZU.js",
+        "bytes": 1084
+      }
+    ]
+  },
+  {
+    "edition": "favorites",
+    "method": "derived from original production static JS import graph, including unconditional Weather preload",
+    "bytes": 1204517,
+    "requests": 13,
+    "files": [
+      {
+        "file": "assets/index-BIvam-pq.js",
+        "bytes": 221304
+      },
+      {
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716
+      },
+      {
+        "file": "assets/App-BManPlB4.js",
+        "bytes": 621496
+      },
+      {
+        "file": "assets/viewport-sFh9nv_T.js",
+        "bytes": 2139
+      },
+      {
+        "file": "assets/use-reduced-motion-B6EVk8_c.js",
+        "bytes": 123887
+      },
+      {
+        "file": "assets/阿瑞娜-DkIXhDqx.js",
+        "bytes": 2007
+      },
+      {
+        "file": "assets/palette-C-IZgPHR.js",
+        "bytes": 305
+      },
+      {
+        "file": "assets/WeatherPage-ChhWhN9n.js",
+        "bytes": 62665
+      },
+      {
+        "file": "assets/visibleFrameLoop-CUI25vI0.js",
+        "bytes": 723
+      },
+      {
+        "file": "assets/BallTest-Do4lBcw9.js",
+        "bytes": 161099
+      },
+      {
+        "file": "assets/useFloatingGeometry-BG0KMMSC.js",
+        "bytes": 1390
+      },
+      {
+        "file": "assets/config-C4Oayumg.js",
+        "bytes": 3585
+      },
+      {
+        "file": "assets/PhotoCredit-t-hBC3IB.js",
+        "bytes": 3201
+      }
+    ]
+  }
+]

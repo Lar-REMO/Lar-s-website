@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import useViewport from '../lib/useViewport'
+import { projectViewportOrigin } from '../lib/viewport'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import './CircularReveal.css'
@@ -8,26 +9,8 @@ const REVEAL_EASING = [0.22, 1, 0.36, 1]
 
 function CircularReveal({ origin, isRevealing, ready = true, onRevealComplete, children }) {
   const reduced=useReducedMotion()
-  const [viewport, setViewport] = useState(() => ({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  }))
-
-  useEffect(() => {
-    const updateViewport = () => setViewport({
-      width: window.innerWidth,
-      height: window.innerHeight,
-    })
-    window.addEventListener('resize', updateViewport)
-    return () => window.removeEventListener('resize', updateViewport)
-  }, [])
-
-  const originX = origin
-    ? (origin.x / (origin.viewportWidth || viewport.width)) * viewport.width
-    : viewport.width / 2
-  const originY = origin
-    ? (origin.y / (origin.viewportHeight || viewport.height)) * viewport.height
-    : viewport.height / 2
+  const viewport = useViewport()
+  const { x: originX, y: originY } = projectViewportOrigin(origin, viewport)
   const coverRadius = Math.max(
     Math.hypot(originX, originY),
     Math.hypot(viewport.width - originX, originY),

@@ -19,9 +19,11 @@ export function WorkPosterCredit({ work, photoRef }) {
 export function PosterSourceDetails({ source }) {
   return <>
     <p>{source.workTitle}</p>
+    {source.imageDescription && <p>{source.imageDescription}</p>}
     <dl>
       <dt>指定圖片來源平台</dt><dd>{source.sourcePlatform}（來源平台不等於著作權人）</dd>
-      <dt>指定圖片連結</dt><dd><a href={source.requestedImageUrl} target="_blank" rel="noopener noreferrer">原始指定圖片 ↗︎</a>{source.sourcePageUrl && <> · <a href={source.sourcePageUrl} target="_blank" rel="noopener noreferrer">來源作品頁 ↗︎</a></>}</dd>
+      <dt>指定圖片連結</dt><dd><a href={source.requestedImageUrl} target="_blank" rel="noopener noreferrer">{source.imageUrlLabel || '原始指定圖片'} ↗︎</a>{source.sourcePageUrl && <> · <a href={source.sourcePageUrl} target="_blank" rel="noopener noreferrer">{source.sourcePageLabel || '來源作品頁'} ↗︎</a></>}</dd>
+      {source.localImageOriginUrl && <><dt>目前本地封面的下載網址</dt><dd><a href={source.localImageOriginUrl} target="_blank" rel="noopener noreferrer">Google 圖片快取下載來源 ↗︎</a></dd></>}
       <dt>已確認的作品權利相關方</dt><dd>{source.workRightsParties.map((party, index) => <div key={`${party.name}-${index}`}><a href={party.sourceUrl} target="_blank" rel="noopener noreferrer">{party.name} ↗︎</a>：{party.role}{party.officialNotice && <div>{party.officialNotice}</div>}</div>)}</dd>
       <dt>指定海報／封面權利人</dt><dd>{source.posterRightsHolder}</dd>
       {source.bookCredits && <><dt>此版本封面設計／插畫</dt><dd>{source.bookCredits.coverDesigner}／{source.bookCredits.coverIllustrator}。{source.bookCredits.edition}</dd></>}

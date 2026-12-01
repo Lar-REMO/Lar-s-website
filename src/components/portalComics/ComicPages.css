@@ -6,7 +6,9 @@
 .portal-comic__panels { flex: 1; min-height: 0; overflow: auto; border-radius: 24px; border: 2px dashed #91d9df; display: grid; place-items: center; font-weight: 800; }
 .portal-comic__panels img { max-width: 100%; height: auto; }
 .portal-comic__continue { align-self: center; }
+.edition-comic-title{text-align:center;color:var(--edition-ink)}
+.edition-comic-title h1{margin:0;font:400 20px/1.2 var(--body)}
+.edition-comic-title p{margin:5px 0 0;font:11px/1.2 var(--sans);opacity:.7}
 .edition-comic-frame-heading { flex: 0 0 clamp(28px, 5vw, 64px); }
 .edition-comic-frame { position: relative; flex: 1; min-height: 0; width: 96%; align-self: center; overflow: visible; }
 .edition-comic-frame-footer { flex: 0 0 48px; }
-.portal-page-arrival { animation: home-page-arrive 700ms ease both; }

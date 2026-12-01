@@ -1,23 +1,13 @@
-import HomeGeometry from './components/main/HomeGeometry'
-import HomeCharacters from './components/main/HomeCharacters'
-import HomePuzzleGallery from './components/main/HomePuzzleGallery'
-import HomeWishbox from './components/main/HomeWishbox'
-import HomeAuthor from './components/main/HomeAuthor'
-import HomeHistory from './components/main/HomeHistory'
 import { markEarthExplored } from './components/bigTest/earthExplorationStore'
+import { installNativeTouchScroll } from './lib/nativeTouchScroll'
+import { canonicalScreen, createPageHistory, readPageEntry } from './lib/pageHistory'
+import { viewportOrigin } from './lib/viewport'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import ComicIntro from './components/ComicIntro'
-import HistoryEntrance from './dev/history/HistoryTest'
-import Header from './components/Header'
-import HeroSection from './components/HeroSection'
-import ExploreSection from './components/ExploreSection'
-import Footer from './components/Footer'
 import BigIntroductionStack from './components/BigIntroductionStack'
 import PortalPlaceholderPage from './components/PortalPlaceholderPage'
 import CurveTransition from './components/CurveTransition'
 import CircularReveal from './components/CircularReveal'
 import DestinationBoundary from './components/DestinationBoundary'
-import TComicPage from './components/TComicPage'
 import EditionChrome from './edition/EditionChrome'
 import useParallax from './edition/useParallax'
 import { TOOLS } from './edition/config'
@@ -28,38 +18,40 @@ import { BIG_INTRODUCTION_PAGES } from './components/bigIntroductionPages'
 import { getPortalDestination, PORTAL_DESTINATIONS } from './components/portalDestinations'
 
 import { pickReturnTransition, PORTAL_COMICS } from './components/portalComics/config'
-import { COMIC_PAGES, PortalPageArrival } from './components/portalComics/ComicPages'
+import { PortalPageArrival, PageCommit } from './components/portalComics/PortalPageArrival'
+import { pageModules, warmScreen } from './pages/pageModules'
+import { installPageIntentPreload } from './lib/pagePreload'
 
 const HOME_FADE_ANIMATION = 'home-page-arrive'
 const getTextPageId = screen => screen === 'transitioning' ? 'intro' : screen === 'scene' ? 'big-test' : screen === PORTAL_DESTINATIONS.globe ? 'globe-test' : screen === PORTAL_DESTINATIONS.telescope ? 'telescope-test' : screen
-const BallTest = lazy(() => import('./components/ballTest/BallTest'))
-const CharactersPage = lazy(() => import('./dev/characters/CharactersPage'))
-const PuzzlePage = lazy(() => import('./components/puzzle/PuzzlePage'))
-const isBallTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'ball-test'
-const HumanTest = lazy(() => import('./components/humanTest/HumanTest'))
-const isHumanTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'human-test'
-const NaturalTest = lazy(() => import('./components/naturalTest/NaturalTest'))
-const isNaturalTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'natural-test'
-const TelescopeTest = lazy(() => import('./components/telescopeTest/TelescopeTest'))
-const isTelescopeTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'telescope-test'
-const GlobeTest = lazy(() => import('./components/globeTest/GlobeTest'))
-const isGlobeTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'globe-test'
-const loadWeatherPage = () => import('./components/weather/WeatherPage')
-const WeatherPage = lazy(loadWeatherPage)
-const BigTest = lazy(() => import('./components/bigTest/BigTest'))
+const HistoryEntrance = lazy(pageModules.intro)
+const ComicIntro = lazy(pageModules.comic)
+const HomePage = lazy(pageModules.home)
+const BallTest = lazy(pageModules['ball-test'])
+const CharactersPage = lazy(pageModules.characters)
+const PuzzlePage = lazy(pageModules.puzzle)
+const HumanTest = lazy(pageModules['human-test'])
+const NaturalTest = lazy(pageModules['natural-test'])
+const TelescopeTest = lazy(pageModules.telescope)
+const GlobeTest = lazy(pageModules.globe)
+const WeatherPage = lazy(pageModules['bottled-weather'])
+const BigTest = lazy(pageModules.scene)
+const TComicPage = lazy(pageModules['t-comic'])
+const COMIC_PAGES = Object.fromEntries(['globe-comic', 'natural-comic', 'human-comic', 'ball-comic'].map(screen => [screen, lazy(pageModules[screen])]))
 const isBigTestSession = import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 'big-test'
 
-const EDITION_ROUTES = { puzzle: 'puzzle', characters: 'characters', weather: 'bottled-weather', 'bottled-weather': 'bottled-weather', main: 'home', lab: 'scene', globe: 'globe', telescope: 'telescope', natural: 'natural-test', human: 'human-test', favorites: 'ball-test', story: 'comic', 't-comic': 't-comic' }
-
 function App() {
+  const [initialEntry] = useState(() => readPageEntry(window, import.meta.env.DEV))
+  const initialSnapshot = initialEntry.snapshot
+  useEffect(() => installNativeTouchScroll(document), [])
   useParallax()
-  useEffect(() => { loadWeatherPage().catch(error => console.error('Bottled Weather preload failed', error)) }, [])
-  const [homeRevealed, setHomeRevealed] = useState(false)
+  const [homeMounted, setHomeMounted] = useState(false)
+  const [homeRevealed, setHomeRevealed] = useState(initialSnapshot.homeRevealed === true)
   const [indexSignal, setIndexSignal] = useState(0)
   const [sceneReady,setSceneReady] = useState(false)
-  // These independent entry gates live only for this App lifetime.
-  const hasEnteredBig = useRef(false)
-  const hasEnteredTelescope = useRef(false)
+  // Reload restores this entry's gates; Back must never rewind an entry gate.
+  const hasEnteredBig = useRef(initialSnapshot.hasEnteredBig === true)
+  const hasEnteredTelescope = useRef(initialSnapshot.hasEnteredTelescope === true)
   const globeResourceReady = useRef(false)
   const claimBigFirstEntry = useCallback(() => {
     if (hasEnteredBig.current) return false
@@ -71,19 +63,15 @@ function App() {
   const destinationMounted = useRef(false)
   const portalArrivalReady = useRef(false)
   const pendingScreen = useRef('home')
-  const [puzzleArtwork,setPuzzleArtwork] = useState('genesis-mainart')
-  const puzzleHomeScroll=useRef(0),restorePuzzleScroll=useRef(null),restorePuzzleFocus=useRef(false)
-  const characterHomeScroll = useRef(0), restoreCharacterScroll = useRef(null), restoreCharacterFocus = useRef(false)
+  const [puzzleArtwork,setPuzzleArtwork] = useState(initialSnapshot.puzzleArtwork || 'genesis-mainart')
+  const puzzleHomeScroll=useRef(initialSnapshot.puzzleHomeScroll || 0),restorePuzzleScroll=useRef(null),restorePuzzleFocus=useRef(false)
+  const characterHomeScroll = useRef(initialSnapshot.characterHomeScroll || 0), restoreCharacterScroll = useRef(null), restoreCharacterFocus = useRef(false)
   const visitedRef = useRef([])
   const failedExplorationDestinations = useRef(new Set())
-  const [screenState, setScreenState] = useState(() => (
-    EDITION_ROUTES[new URLSearchParams(window.location.search).get('edition')] || (isBallTestSession ? 'ball-test' : isHumanTestSession ? 'human-test' : isNaturalTestSession ? 'natural-test' : isTelescopeTestSession ? 'telescope-test' : isGlobeTestSession ? 'globe-test' : isBigTestSession ? 'big-test' : import.meta.env.DEV && new URLSearchParams(window.location.search).get('dev') === 't-comic'
-      ? 't-comic'
-      : 'intro')
-  ))
+  const [screenState, setRenderedScreen] = useState(initialEntry.screen)
   const [returnedFromEntrance, setReturnedFromEntrance] = useState(null)
   const [activePortalInteractionId, setActivePortalInteractionId] = useState(null)
-  const [visitedBigPortals, setVisitedBigPortals] = useState([])
+  const [visitedBigPortals, setVisitedBigPortals] = useState(initialSnapshot.visitedBigPortals || [])
   visitedRef.current = visitedBigPortals
   const [bigIntroductionStack, setBigIntroductionStack] = useState([])
   const [bigIntroductionAction, setBigIntroductionAction] = useState(null)
@@ -97,6 +85,29 @@ function App() {
   const comicHomePhaseRef = useRef('idle')
   const comicHomeLocked = useRef(false)
   const portalRevealLocked = useRef(false)
+  const navigation = useRef(null)
+  if (!navigation.current) navigation.current = createPageHistory(window, initialEntry, import.meta.env.DEV)
+  const [historySignal, setHistorySignal] = useState(0)
+  const homeReturnFocus = useRef(initialSnapshot.homeReturnFocus || null)
+  const historyRestore = useRef(initialEntry.screen === 'home' ? { scroll: initialSnapshot.homeScroll || 0 } : null)
+  const historyFocus = useRef(null)
+  const navigationCallbacks = useRef(null)
+  navigationCallbacks.current = { capture: () => ({
+    screen: screenState, homeRevealed, hasEnteredBig: hasEnteredBig.current,
+    hasEnteredTelescope: hasEnteredTelescope.current, visitedBigPortals: visitedRef.current,
+    puzzleArtwork, puzzleHomeScroll: puzzleHomeScroll.current, characterHomeScroll: characterHomeScroll.current,
+    homeScroll: screenState === 'home' ? (historyRestore.current?.pending ? historyRestore.current.scroll : window.scrollY) : 0,
+    homeReturnFocus: homeReturnFocus.current,
+  }) }
+  useLayoutEffect(() => navigation.current.start({
+    capture: () => navigationCallbacks.current.capture(),
+    onPending: () => setHistorySignal(value => value + 1),
+  }), [])
+
+  function setScreenState(screen) {
+    navigation.current.commit(screen)
+    setRenderedScreen(canonicalScreen(screen))
+  }
 
   useEffect(() => () => window.clearTimeout(transitionTimer.current), [])
 
@@ -107,8 +118,23 @@ function App() {
 
   const [introDeparting, setIntroDeparting] = useState(false)
 
+  function portalDestination(portalId, { skipStory = false, replayStory = false } = {}) {
+    const comic = PORTAL_COMICS[portalId]
+    const shouldReplayStory = replayStory && comic?.replayableStory
+    const hasComicContent = Boolean(comic?.story || comic?.panels?.length || comic?.replayableStory)
+    const shouldSkipComic = comic && !shouldReplayStory && (skipStory || (portalId !== 'ball' && (!hasComicContent || visitedRef.current.includes(portalId))))
+    return shouldSkipComic ? comic.destination : comic?.screen || getPortalDestination(portalId)
+  }
+
+  useEffect(() => installPageIntentPreload(document, (screen, tool) => {
+    const inLab = ['scene', 'big-test'].includes(screenState)
+    warmScreen(tool ? (inLab ? portalDestination(tool) : TOOLS.find(item => item.id === tool)?.route) : screen)
+  }), [screenState])
+
   function beginComicTransition() {
     if (screenState !== 'intro') return
+    warmScreen('comic')
+    navigation.current.save()
     setScreenState('transitioning')
   }
 
@@ -126,6 +152,8 @@ function App() {
 
   function beginComicHomeTransition() {
     if (screenState !== 'comic' || comicHomeLocked.current) return
+    navigation.current.save()
+    warmScreen('home')
     pendingScreen.current = 'home'
     comicHomeLocked.current = true
     comicHomePhaseRef.current = 'covering'
@@ -140,7 +168,6 @@ function App() {
       setPortalReveal(null)
       portalRevealLocked.current = false
       setIsBigIntroductionOpen(false)
-      window.scrollTo({top:0,behavior:'instant'})
       setScreenState(pendingScreen.current)
       return
     }
@@ -175,28 +202,27 @@ function App() {
     beginEditionReveal()
   }
 
-  useEffect(() => {
-    // Eager pages already have DOM at this commit. Lazy destinations report
-    // mounting from inside Suspense instead of relying on a fixed delay.
-    if (comicHomePhase === 'covered' && ['home', 'comic', 'intro'].includes(screenState)) handleDestinationMounted()
-  }, [comicHomePhase, screenState])
-
-  function editionNavigate(target) {
+  function editionNavigate(target, { fromHistory = false } = {}) {
     if (comicHomePhaseRef.current !== 'idle' || portalCurveRef.current || portalRevealLocked.current) return
     if (target === screenState) return
-    if (screenState === 'home' && target === 'puzzle') puzzleHomeScroll.current=window.scrollY
-    if (screenState === 'puzzle' && target === 'home') {restorePuzzleScroll.current=puzzleHomeScroll.current;restorePuzzleFocus.current=true}
-    if (screenState === 'home' && target === 'characters') characterHomeScroll.current = window.scrollY
-    if (screenState === 'characters' && target === 'home') {
-      restoreCharacterScroll.current = characterHomeScroll.current
-      restoreCharacterFocus.current = true
+    warmScreen(target)
+    if (!fromHistory) {
+      if (screenState === 'home') homeReturnFocus.current = target === 'characters' ? '.hc-enter' : target === 'puzzle' ? '.pg-artwork' : null
+      if (screenState === 'home' && target === 'puzzle') puzzleHomeScroll.current=window.scrollY
+      if (screenState === 'puzzle' && target === 'home') {restorePuzzleScroll.current=puzzleHomeScroll.current;restorePuzzleFocus.current=true}
+      if (screenState === 'home' && target === 'characters') characterHomeScroll.current = window.scrollY
+      if (screenState === 'characters' && target === 'home') {
+        restoreCharacterScroll.current = characterHomeScroll.current
+        restoreCharacterFocus.current = true
+      }
+      navigation.current.save()
     }
     if (target === PORTAL_DESTINATIONS.globe) {
       globeResourceReady.current = false
       failedExplorationDestinations.current.delete(PORTAL_DESTINATIONS.globe)
     }
     if (['scene', 'big-test'].includes(target)) { sceneSettledRef.current = false; setSceneReady(false) }
-    setHomeRevealed(true)
+    if (!fromHistory) setHomeRevealed(true)
     pendingScreen.current = target
     comicHomeLocked.current = true
     comicHomePhaseRef.current = 'covering'
@@ -209,6 +235,20 @@ function App() {
   }
 
   const isHomeVisible = screenState === 'home'
+  useLayoutEffect(() => { if (!isHomeVisible) setHomeMounted(false) }, [isHomeVisible])
+  function handleHomeMounted() { setHomeMounted(true); handleDestinationMounted() }
+  // Home alone owns document scrolling. Switch only after the curtain covers
+  // the old screen, and before the existing Home restoration effects run.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const previous = root.getAttribute('data-genesis-scroll')
+    root.setAttribute('data-genesis-scroll', isHomeVisible ? 'home' : 'fullscreen')
+    window.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+    return () => {
+      if (previous === null) root.removeAttribute('data-genesis-scroll')
+      else root.setAttribute('data-genesis-scroll', previous)
+    }
+  }, [screenState, isHomeVisible])
   const isTComicScreen = screenState === 't-comic'
   const isPortalComicScreen = Boolean(COMIC_PAGES[screenState])
   const devPageId = getTextPageId(screenState)
@@ -226,34 +266,52 @@ function App() {
   const isPuzzleVisible = screenState === 'puzzle'
   const isCharactersVisible = screenState === 'characters'
   const isPortalPageVisible = isPuzzleVisible || isCharactersVisible || isWeatherVisible || isBallTestVisible || isHumanTestVisible || isNaturalTestVisible || isTelescopeTestVisible || isGlobeTestVisible || isGlobeVisible || isTelescopeVisible || isPortalPlaceholderVisible
-  // Only the characters → Home round trip restores a scroll position.
+  // The characters and puzzle → Home round trips restore a scroll position.
   // Restore under the existing paper curtain, before its reveal animation.
   useLayoutEffect(() => {
-    if (!isHomeVisible || restoreCharacterScroll.current === null) return
+    if (!isHomeVisible || !homeMounted || restoreCharacterScroll.current === null) return
     window.scrollTo({ top: restoreCharacterScroll.current, behavior: 'instant' })
     restoreCharacterScroll.current = null
-  }, [isHomeVisible])
+  }, [isHomeVisible, homeMounted])
   useEffect(() => {
-    if (!isHomeVisible || comicHomePhase !== 'idle' || !restoreCharacterFocus.current) return
+    if (!isHomeVisible || !homeMounted || comicHomePhase !== 'idle' || !restoreCharacterFocus.current) return
     restoreCharacterFocus.current = false
     document.querySelector('.hc-enter')?.focus({ preventScroll: true })
-  }, [isHomeVisible, comicHomePhase])
-  useLayoutEffect(()=>{if(isHomeVisible && restorePuzzleScroll.current!==null){window.scrollTo({top:restorePuzzleScroll.current,behavior:'instant'});restorePuzzleScroll.current=null}},[isHomeVisible])
-  useEffect(()=>{if(isHomeVisible && comicHomePhase==='idle' && restorePuzzleFocus.current){restorePuzzleFocus.current=false;document.querySelector('.pg-artwork')?.focus({preventScroll:true})}},[isHomeVisible,comicHomePhase])
+  }, [isHomeVisible, homeMounted, comicHomePhase])
+  useLayoutEffect(()=>{if(isHomeVisible && homeMounted && restorePuzzleScroll.current!==null){window.scrollTo({top:restorePuzzleScroll.current,behavior:'instant'});restorePuzzleScroll.current=null}},[isHomeVisible,homeMounted])
+  useEffect(()=>{if(isHomeVisible && homeMounted && comicHomePhase==='idle' && restorePuzzleFocus.current){restorePuzzleFocus.current=false;document.querySelector('.pg-artwork')?.focus({preventScroll:true})}},[isHomeVisible,homeMounted,comicHomePhase])
+  useLayoutEffect(() => {
+    if (!isHomeVisible) { historyRestore.current = null; return }
+    if (!homeMounted || !historyRestore.current) return
+    const restore = historyRestore.current
+    restore.pending = true
+    const apply = () => window.scrollTo({ left: 0, top: Math.max(0, restore.scroll || 0), behavior: 'instant' })
+    apply()
+    // Home's ResizeObservers finish its document height after the first layout.
+    // A reload near the footer must not save an initially clamped position.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        apply(); restore.pending = false; navigation.current.save()
+      })
+    })
+    // Retain through StrictMode's mount-effect replay; clear when Home leaves.
+    return () => cancelAnimationFrame(frame)
+  }, [isHomeVisible, homeMounted])
+  // Save after the phase-one scroll reset and all Home restoration effects.
+  useLayoutEffect(() => { if (!isHomeVisible || homeMounted) navigation.current.save() })
   const activePortalRevealDestination = portalReveal?.destination || (isTComicScreen || isPortalComicScreen ? screenState : null)
 
   function enterMainScene(event) {
     event?.preventDefault()
+    warmScreen('scene')
     setScreenState(isBigTestSession ? 'big-test' : 'scene')
   }
 
   function openPortal(portalId, revealOrigin, { skipStory = false, replayStory = false } = {}) {
-    const comic = PORTAL_COMICS[portalId]
-    const shouldReplayStory = replayStory && comic?.replayableStory
-    const hasComicContent = Boolean(comic?.story || comic?.panels?.length || comic?.replayableStory)
-    const shouldSkipComic = comic && !shouldReplayStory && (skipStory || (portalId !== 'ball' && (!hasComicContent || visitedRef.current.includes(portalId))))
-    const destination = shouldSkipComic ? comic.destination : comic?.screen || getPortalDestination(portalId)
+    const destination = portalDestination(portalId, { skipStory, replayStory })
     if (!destination || portalRevealLocked.current || portalCurveRef.current || comicHomePhaseRef.current !== 'idle') return false
+    warmScreen(destination)
+    navigation.current.save()
     failedExplorationDestinations.current.delete(destination)
     if (portalId === 'globe') globeResourceReady.current = false
     portalRevealLocked.current = true
@@ -270,6 +328,8 @@ function App() {
 
   function returnFromPortal(portalId) {
     if (portalCurveRef.current || comicHomePhaseRef.current !== 'idle' || (portalReveal && screenState !== portalReveal.destination)) return
+    warmScreen('scene')
+    navigation.current.save()
     if ((isPortalPageVisible || isTComicScreen || isPortalComicScreen) && PORTAL_COMICS[portalId]) {
       const next = { portalId, phase: 'covering', returning: true, markVisited: isPortalPageVisible, theme: pickReturnTransition(portalId) }
       portalCurveRef.current = next
@@ -358,6 +418,8 @@ function App() {
 
   function beginPortalComicTransition(portalId) {
     if (portalCurveRef.current || screenState !== PORTAL_COMICS[portalId]?.screen) return
+    warmScreen(PORTAL_COMICS[portalId].destination)
+    navigation.current.save()
     const next = { portalId, phase: 'covering' }
     portalCurveRef.current = next
     portalArrivalReady.current = false
@@ -402,12 +464,7 @@ function App() {
   }
 
   function getViewportCenter() {
-    return {
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
-      viewportWidth: window.innerWidth,
-      viewportHeight: window.innerHeight,
-    }
+    return viewportOrigin()
   }
 
   function handlePortalRevealComplete() {
@@ -505,12 +562,47 @@ function App() {
 
   const transitionBusy = comicHomePhase !== 'idle' || Boolean(portalCurve) || Boolean(portalReveal && screenState !== portalReveal.destination)
 
+  useEffect(() => {
+    if (transitionBusy || screenState === 'transitioning') return
+    const entry = navigation.current.takePending()
+    if (!entry) return
+    const snapshot = entry.snapshot
+    homeReturnFocus.current = snapshot.homeReturnFocus || null
+    // These are visit gates, not page-local progress: older entries cannot
+    // make an already-seen welcome or Home reveal play for a second time.
+    hasEnteredBig.current ||= snapshot.hasEnteredBig === true
+    hasEnteredTelescope.current ||= snapshot.hasEnteredTelescope === true
+    setHomeRevealed(value => value || snapshot.homeRevealed === true)
+    const departedPortal = Object.keys(PORTAL_COMICS).find(id => PORTAL_COMICS[id].destination === screenState)
+    setVisitedBigPortals(value => [...new Set([...value, ...(snapshot.visitedBigPortals || []), ...(departedPortal ? [departedPortal] : [])])])
+    if (entry.screen === 'scene') {
+      const returnedPortal = departedPortal || Object.keys(PORTAL_COMICS).find(id => PORTAL_COMICS[id].screen === screenState)
+      setReturnedFromEntrance(returnedPortal || null)
+      setActivePortalInteractionId(null)
+    }
+    if (snapshot.puzzleArtwork) setPuzzleArtwork(snapshot.puzzleArtwork)
+    puzzleHomeScroll.current = snapshot.puzzleHomeScroll || 0
+    characterHomeScroll.current = snapshot.characterHomeScroll || 0
+    if (entry.screen === 'home') {
+      historyFocus.current = ['.hc-enter', '.pg-artwork'].includes(snapshot.homeReturnFocus) ? snapshot.homeReturnFocus : null
+      if (entry.screen === screenState) window.scrollTo({ left: 0, top: snapshot.homeScroll || 0, behavior: 'instant' })
+      else historyRestore.current = { scroll: snapshot.homeScroll || 0 }
+    }
+    if (entry.screen === screenState) navigation.current.commit(entry.screen)
+    else editionNavigate(entry.screen, { fromHistory: true })
+  }, [historySignal, transitionBusy, screenState])
+  useEffect(() => {
+    if (!isHomeVisible || !homeMounted || transitionBusy || !historyFocus.current) return
+    document.querySelector(historyFocus.current)?.focus({ preventScroll: true })
+    historyFocus.current = null
+  }, [isHomeVisible, homeMounted, transitionBusy, historySignal])
+
   function returnToMainPage() { editionNavigate('home') }
 
 
   return (
     <>
-      <div className="site-shell codex-edition" data-edition-page={screenState} inert={transitionBusy || undefined}>
+      <div className="site-shell codex-edition" data-edition-page={screenState} data-page-layout={isHomeVisible ? 'home' : 'fullscreen'} inert={transitionBusy || undefined}>
       {activePortalRevealDestination && (
         <CircularReveal
           origin={portalReveal?.origin}
@@ -518,33 +610,25 @@ function App() {
           ready={portalReveal?.ready !== false}
           onRevealComplete={handlePortalRevealComplete}
         >
-          <Suspense fallback={null}><DestinationBoundary key={activePortalRevealDestination} onError={() => handleDestinationError(activePortalRevealDestination)}><PortalPageArrival onMounted={() => handlePortalMounted(activePortalRevealDestination)}>{renderPortalDestination(activePortalRevealDestination)}</PortalPageArrival></DestinationBoundary></Suspense>
+          <Suspense fallback={null}><DestinationBoundary key={activePortalRevealDestination} onError={() => handleDestinationError(activePortalRevealDestination)}><PortalPageArrival onMounted={() => { handlePortalMounted(activePortalRevealDestination); handleDestinationMounted() }}>{renderPortalDestination(activePortalRevealDestination)}</PortalPageArrival></DestinationBoundary></Suspense>
           {!import.meta.env.DEV && activePortalRevealDestination !== 't-comic' && <TextDraftLayer pageId={getTextPageId(activePortalRevealDestination)} />}
         </CircularReveal>
       )}
-      {(screenState === 'intro' || screenState === 'transitioning') && <HistoryEntrance onEnter={beginComicTransition} disabled={screenState === 'transitioning'} leaving={introDeparting} />}
-      {(screenState === 'comic' || screenState === 'transitioning') && <div inert={screenState === 'transitioning' ? true : undefined}><ComicIntro onContinue={beginComicHomeTransition} onReady={handleIntroDestinationReady} /></div>}
+      {(screenState === 'intro' || screenState === 'transitioning') && <Suspense fallback={null}><DestinationBoundary onError={() => handleDestinationError('intro')}><PageCommit onMounted={handleDestinationMounted}><HistoryEntrance onEnter={beginComicTransition} disabled={screenState === 'transitioning'} leaving={introDeparting} /></PageCommit></DestinationBoundary></Suspense>}
+      {(screenState === 'comic' || screenState === 'transitioning') && <Suspense fallback={null}><DestinationBoundary onError={() => { handleIntroDestinationReady(); handleDestinationError('comic') }}><PageCommit onMounted={handleDestinationMounted}><div inert={screenState === 'transitioning' ? true : undefined}><ComicIntro onContinue={beginComicHomeTransition} onReady={handleIntroDestinationReady} /></div></PageCommit></DestinationBoundary></Suspense>}
           {!portalReveal && isPortalPageVisible && <Suspense fallback={null}>
             <DestinationBoundary key={screenState} onError={() => handleDestinationError(screenState)}><PortalPageArrival onMounted={handleDestinationMounted} animate={Boolean(portalCurve) && portalCurve.phase !== 'covering'} onReady={revealPortalDestination}>{renderPortalDestination(screenState === 'globe-test' ? 'globe' : screenState === 'telescope-test' ? 'telescope' : screenState)}</PortalPageArrival></DestinationBoundary>
           </Suspense>}
           {isSceneVisible && <Suspense fallback={null}><DestinationBoundary key={screenState} onError={() => handleDestinationError(screenState)}><PortalPageArrival onMounted={handleDestinationMounted} animate={Boolean(portalCurve) && portalCurve.phase !== 'covering'} onReady={revealPortalDestination}><BigTest claimWelcome={claimBigFirstEntry} checklistReady={sceneReady && comicHomePhase === 'idle' && !portalCurve && !portalReveal} onResourceStatus={handleSceneResourceStatus} onBack={returnToMainPage} returnedFromEntrance={returnedFromEntrance} onPortalSelect={openPortal} onBigObjectSelect={handleBigObjectSelect} onOpenIntroduction={openBigIntroduction} onCloseIntroduction={closeBigIntroduction} visitedBigPortals={visitedBigPortals} hasBigIntroduction={hasBigIntroduction} /></PortalPageArrival></DestinationBoundary></Suspense>}
-      {!isSceneVisible && !isPortalPageVisible && !isTComicScreen && !isPortalComicScreen && <>
-        <Header onHome={() => { setHomeRevealed(true); window.scrollTo({top:0,behavior:'smooth'}) }} onExplore={() => editionNavigate('scene')} onStory={() => editionNavigate('comic')} onIndex={() => {setHomeRevealed(true);setIndexSignal(v=>v+1)}} />
-        <main
-          className={isHomeVisible ? 'home-content is-home-entering' : 'home-content is-waiting'}
-          onAnimationEnd={handleHomeAnimationEnd}
-        >
-          {isHomeVisible && <HomeGeometry />}
-          <HeroSection onEnter={() => editionNavigate('scene')} isHomeVisible={isHomeVisible} revealed={homeRevealed} onRevealComplete={() => setHomeRevealed(true)} onTool={editionTool} />
-          <ExploreSection onTool={editionTool} />
-          <HomeHistory />
-          <HomeCharacters onEnter={() => editionNavigate('characters')} />
-          <HomePuzzleGallery selectedId={puzzleArtwork} onSelect={setPuzzleArtwork} onEnter={id=>{setPuzzleArtwork(id);editionNavigate('puzzle')}} />
-          <HomeWishbox />
-          <HomeAuthor />
-        </main>
-        <Footer textEditable={isHomeVisible} />
-      </>}
+      {isHomeVisible && <Suspense fallback={null}><DestinationBoundary onError={() => handleDestinationError('home')}><HomePage
+        onMounted={handleHomeMounted} onNavigate={editionNavigate} onTool={editionTool}
+        onHome={() => { setHomeRevealed(true); window.scrollTo({top:0,behavior:'smooth'}) }}
+        onIndex={() => {setHomeRevealed(true);setIndexSignal(v=>v+1)}}
+        homeRevealed={homeRevealed} onRevealComplete={() => setHomeRevealed(true)}
+        puzzleArtwork={puzzleArtwork} onPuzzleSelect={setPuzzleArtwork}
+        onPuzzleEnter={id => {setPuzzleArtwork(id);editionNavigate('puzzle')}}
+        onAnimationEnd={handleHomeAnimationEnd}
+      /></DestinationBoundary></Suspense>}
       </div>
       <div className="orientation-prompt" role="status" aria-live="polite">
         <div className="orientation-prompt__content">

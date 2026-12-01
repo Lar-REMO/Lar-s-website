@@ -7,10 +7,10 @@ const markdownUrl = new URL('../../../content/telescope/recommendations.md', imp
 const markdown = readFileSync(markdownUrl, 'utf8')
 const recommendations = parseRecommendations(markdown)
 
-test('parses all fifteen recommendations in the requested order', () => {
+test('parses all seventeen recommendations in the requested order', () => {
   assert.deepEqual(recommendations.map(place => place.id), [
     'ral', 'il', 'ost', 'yuta', 'reed', 'anpu', 'harriet', 'kane',
-    'seth', 'laike', 'pato', 'arena', 'dioscuri', 'farenai', 'isis',
+    'seth', 'laike', 'vils', 'pato', 'arena', 'dioscuri', 'shiyi', 'farenai', 'isis',
   ])
 })
 

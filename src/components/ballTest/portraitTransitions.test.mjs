@@ -92,6 +92,20 @@ test('first appearance still executes every explicitly requested mode',async()=>
   }
 })
 
+test('mounted body/face are reused without decoding again, while identical cues still animate',async()=>{
+  const loads=[]
+  const f=fixture(url=>{loads.push(url);return Promise.resolve()})
+  await f.controller.request(pair(1,1))
+  assert.equal(loads.length,2)
+  const next=f.controller.request(pair(1,2),3)
+  await flush();await finish(f);await next
+  assert.deepEqual(loads,['body-1','face-1','face-2'])
+  const identical=f.controller.request(pair(1,2),4)
+  await flush();await finish(f);await identical
+  assert.equal(loads.length,3)
+  assert.ok(f.animations.some(a=>a.layer==='component'&&a.options.duration===220))
+})
+
 test('rapid switching cancels a Flash without a late midpoint replacement',async()=>{
   const f=fixture(),old=pair(1,1),abandoned=pair(2,2),latest=pair(3,3)
   await f.controller.request(old)

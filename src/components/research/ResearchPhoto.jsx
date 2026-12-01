@@ -1,5 +1,5 @@
 import './ResearchPhoto.css'
-import { photoUrl } from './photoUrl.js'
+import { photoUrl } from './optimizedPhotoUrl.js'
 
 // Both research atlases use the article image; empty slots contain no UI text.
 export default function ResearchPhoto({ content, className = '' }) {

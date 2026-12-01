@@ -171,6 +171,22 @@
 - avatarPath: Art/avatar/檑恪楒.jpg
 - photoPath: /images/telescope/recommendations/laike-galapagos.jpg
 
+## vils
+- characterId: vils
+- characterName: 維爾斯
+- locationName: 澳洲・弗里曼特爾
+- englishName: Fremantle
+- country: 澳洲
+- quote: 那裡有非常好吃的炸魚薯條！
+- introduction: 位於澳洲西部、天鵝河入海口的港口城市，保留了許多十九世紀的歷史建築。當地以港口風光、市集、藝術文化及海鮮料理聞名，尤其是漁人碼頭附近的炸魚薯條。
+- visitInfo: 可自由遊覽市區、港口及海濱步道。
+- latitude: -32.0569
+- longitude: 115.7439
+- zoom: 12
+- website: https://www.visitfremantle.com.au/
+- avatarPath: Art/avatar/維爾斯.jpg
+- photoPath: /images/telescope/recommendations/vils-fremantle.jpg
+
 ## pato
 - characterId: pato
 - characterName: 帕托
@@ -220,6 +236,23 @@
 - website: https://www.theoi.com/Cult/DioskouroiCult.html
 - avatarPath: Art/avatar/德俄斯庫里.jpg
 - photoPath: /images/telescope/recommendations/dioscuri-pephnos.jpg
+
+## shiyi
+- characterId: shiyi
+- characterName: 夜溯時一
+- locationName: 中國・西藏
+- englishName: Tibet
+- country: 中國
+- quote: 天地廣闊，偶爾也能回憶起自己漫山遍野撒歡跑的日子呢。
+- introduction: 位於青藏高原西南部，平均海拔超過4000公尺，擁有連綿的雪山、廣闊的草原及眾多高原湖泊。當地獨特的自然環境也孕育出了具有鮮明特色的藏族文化。
+- visitInfo: 部分地區有旅遊限制，前往高海拔地區須注意身體適應情況。
+- latitude: 31.5
+- longitude: 88.5
+- zoom: 6
+- coordinateNote: 西藏地區的約略代表座標，並非特定景點。
+- website: https://www.xizang.gov.cn/
+- avatarPath: Art/avatar/夜溯時一.jpg
+- photoPath: /images/telescope/recommendations/shiyi-tibet.jpg
 
 ## farenai
 - characterId: farenai
