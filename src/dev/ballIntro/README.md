@@ -1,6 +1,6 @@
 # BallIntroTest：魔法收藏架組裝
 
-開發網址：<http://127.0.0.1:5186/Lar-s-website/?dev=ball-intro-test>。沿用既有 `npm run dev`（5186），不需新啟動服務。這是 DEV 專用入口，正式 App／BallTest 開場流程未修改，正式 build 不包含本試演模組。
+開發網址：<http://127.0.0.1:5186/?dev=ball-intro-test>。沿用既有 `npm run dev`（5186），不需新啟動服務。這是 DEV 專用入口，正式 App／BallTest 開場流程未修改，正式 build 不包含本試演模組。
 
 ## 演出與操作
 

@@ -1,5 +1,8 @@
 # The Wizard’s GENESIS — 主開發版本
 
+正式網站：https://thewizardsgenesis.com/ · 儲存庫：https://github.com/Lar-REMO/Lar-s-website
+
+
 自 2026-10-11 起，這個資料夾承接兩輪 Codex Edition，作為接下來主要開發版本。視覺、互動與原創素材保留。主開發分支為 `genesis-next`；正式網站由 `main` 的既有 GitHub Pages 工作流程部署。
 
 - 開發路徑：`/Users/remoanpu/Desktop/The-Wizards-GENESIS`
@@ -24,3 +27,5 @@
 ### 正式效能優化與部署驗證
 
 已核准的模型與原始備份見 [模型整合](docs/ModelOptimization.md)，頁面拆分、意圖預載及回歸結果見 [載入優化](docs/LoadingOptimization.md)。`npm test`、`npm run build` 與 `npm run models:check -- --dist` 為發布前檢查；GitHub Pages 沿用 `.github/workflows/deploy.yml`。
+
+儲存庫轉移與自訂域名根目錄設定見 [正式部署](docs/Deployment.md)。

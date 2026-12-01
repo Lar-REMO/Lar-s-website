@@ -45,6 +45,9 @@ jobs:
           VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
         run: npm run build
 
+      - name: Verify custom-domain build
+        run: node scripts/check-deployment.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

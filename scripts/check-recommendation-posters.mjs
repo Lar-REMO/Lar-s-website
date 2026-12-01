@@ -1,4 +1,4 @@
-// node scripts/check-recommendation-posters.mjs [http://127.0.0.1:4186/Lar-s-website/]
+// node scripts/check-recommendation-posters.mjs [http://127.0.0.1:4186/]
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'

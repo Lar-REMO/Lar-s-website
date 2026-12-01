@@ -7,7 +7,7 @@ import desktopLandscapeCss from './scripts/desktopLandscapeCss.mjs'
 
 export default defineConfig({
   cacheDir: process.env.GENESIS_TEST_CACHE_DIR || 'node_modules/.vite',
-  base: '/Lar-s-website/',
+  base: '/',
   plugins: [optimizedImages(), verifiedFonts(), verifiedModels(), react()],
   css: { postcss: { plugins:[desktopLandscapeCss()] } },
   optimizeDeps: {

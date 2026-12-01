@@ -1,5 +1,8 @@
 # Git 接入：主開發版本
 
+> 2026-12-01 更新：現行儲存庫為 `Lar-REMO/Lar-s-website`，正式域名為 https://thewizardsgenesis.com/，Vite base 使用根目錄。下方保留原接入歷史；現行發布方式見 [正式部署](Deployment.md)。
+
+
 日期：2026-10-11。經使用者確認，只進行本機版本管理，未 push、未部署。
 
 ## 現在的開發入口

@@ -359,17 +359,17 @@ test('cards and details load every selected poster locally under the Vite base',
     for (const mode of ['preview','hover','detail']) {
       const html = renderToStaticMarkup(createElement(Cover,{work:WORKS[id],mode}))
       assert.ok(!html.includes(sources[id].requestedImageUrl),id)
-      assert.ok(html.includes(`src="/Lar-s-website${sources[id].localPath}"`),id)
+      assert.ok(html.includes(`src="${server.config.base}${sources[id].localPath.slice(1)}"`),id)
       assert.ok(!html.includes('ball-cover-title'),id)
     }
     const html = renderToStaticMarkup(createElement(WorkDialog,{work:WORKS[id],onClose(){}}))
     assert.ok(html.includes('class="research-photo-info"'),id)
     assert.ok(!/<img[^>]+src="https:/.test(html),id)
     assert.ok(!html.includes('待補充'),id)
-    assert.ok(html.includes(`src="/Lar-s-website${sources[id].localPath}"`),id)
+    assert.ok(html.includes(`src="${server.config.base}${sources[id].localPath.slice(1)}"`),id)
   }
   const html = renderToStaticMarkup(createElement(Cover,{work:{name:'Local test',posterDetail:'/images/recommendations/movies/test.jpg'},mode:'detail'}))
-  assert.ok(html.includes('src="/Lar-s-website/images/recommendations/movies/test.jpg"'))
+  assert.ok(html.includes(`src="${server.config.base}images/recommendations/movies/test.jpg"`))
 })
 
 test('all six shelves show original titles on closed covers and unobstructed artwork in details', async () => {

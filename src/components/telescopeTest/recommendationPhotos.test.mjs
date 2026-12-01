@@ -61,7 +61,7 @@ test('each recommendation renders a base-aware photo, lazy loading, shared credi
   const { default: RecommendationPhoto } = await server.ssrLoadModule('/src/components/telescopeTest/RecommendationPhoto.jsx')
   for (const place of places) {
     const html = renderToStaticMarkup(createElement(RecommendationPhoto, { place }))
-    assert.ok(html.includes(`src="/Lar-s-website${place.photoPath}"`), place.id)
+    assert.ok(html.includes(`src="${server.config.base}${place.photoPath.slice(1)}"`), place.id)
     assert.ok(html.includes('loading="lazy"') && html.includes('decoding="async"'), place.id)
     assert.ok(html.includes('class="research-photo-info"') && html.includes('aria-haspopup="dialog"'), place.id)
     assert.equal(html.includes('tt-recommendation-photo-note'), Boolean(photos[place.id].note))

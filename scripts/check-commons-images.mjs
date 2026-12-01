@@ -1,4 +1,4 @@
-// Usage: node scripts/check-commons-images.mjs http://127.0.0.1:4186/Lar-s-website/
+// Usage: node scripts/check-commons-images.mjs http://127.0.0.1:4186/
 // With no URL, checks the local files only. A URL also checks served bytes and MIME.
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'

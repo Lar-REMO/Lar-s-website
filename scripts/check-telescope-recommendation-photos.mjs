@@ -1,5 +1,5 @@
 // Optional argument: a running development or preview URL, including its Vite base.
-// Example: node scripts/check-telescope-recommendation-photos.mjs http://127.0.0.1:4186/Lar-s-website/
+// Example: node scripts/check-telescope-recommendation-photos.mjs http://127.0.0.1:4186/
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
