@@ -6,7 +6,7 @@
 - Title：The Wizard’s GENESIS  魔法師們的創世紀
 - Description：其實地球⋯是魔法師們創造出來的？！結合故事、科普與互動，一起來探索這顆他們創造的「世界」吧！
 - 站級 Metadata、Open Graph、Twitter Card、canonical、WebSite JSON-LD 均直接置於 `index.html`，不依賴 JavaScript 或開場完成。
-- 原圖 `Art/website-post.jpg` 為 1200×630 JPEG；`public/social/website-post-e44e99baf5.jpg` 是原檔逐位元組複本，沒有裁切或重新壓縮。
+- 原圖 `Art/website-post.jpg` 為 1200×630 JPEG；`public/social/website-post-56e59ae4fe.jpg` 是原檔逐位元組複本，沒有裁切或重新壓縮。
 - 圖標來源 `Art/genesis-icon.png` 為 512×512 透明 PNG。沿用 32／180／192／512px 衍生檔及 Manifest，另補 48px PNG 供搜尋結果使用。原檔不變。
 - 圖標與分享圖片含內容版本識別，便於快取更新；社群平台自己的預覽快取仍可能需要重新抓取。
 
