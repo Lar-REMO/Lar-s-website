@@ -6,7 +6,7 @@ export function verifyRootEntry(html,cname){
  assert.equal(cname.trim(),'thewizardsgenesis.com','Custom domain CNAME must be preserved')
  const resources=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1])
  assert.ok(resources.some(url=>url.endsWith('.js')),'Missing JavaScript entry')
- for(const url of resources)assert.ok((url.startsWith('/assets/') || /^\/icons\/genesis-[a-f0-9]+-(32|180|192|512)\.png$/.test(url) || /^\/site-[a-f0-9]+\.webmanifest$/.test(url)),`Entry resource must use custom-domain root: ${url}`)
+ for(const url of resources)assert.ok((url === 'https://thewizardsgenesis.com/' || url.startsWith('/assets/') || /^\/icons\/genesis-[a-f0-9]+-(32|48|180|192|512)\.png$/.test(url) || /^\/site-[a-f0-9]+\.webmanifest$/.test(url)),`Entry resource must use custom-domain root: ${url}`)
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  verifyRootEntry(await readFile('dist/index.html','utf8'),await readFile('dist/CNAME','utf8'))
