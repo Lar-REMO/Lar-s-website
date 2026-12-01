@@ -37,6 +37,7 @@ export default function BallTest({ onBack }) {
   const poses = useMemo(() => dialoguePortraits(dialogue, line), [dialogue, line])
   const portraitStates = Object.fromEntries(CHARACTERS.map(character => [character.id, { ...poses[character.id], transition: session.done ? 0 : poses[character.id]?.transition ?? 0, ...characterStates[character.id] }]))
   const message = session.done ? null : dialogue[line]
+  const chatReady = !message && CHAT_DIALOGUE.length > 0
   const characterLines = latestCharacterLines(dialogue, line)
   useEffect(() => {
     const next = dialogue[line + 1]
@@ -81,7 +82,7 @@ export default function BallTest({ onBack }) {
     dispatchDialogue({type:'advance',length:dialogue.length})
   }
   function startChat() {
-    if(session.done && !opened && !indexOpen)dispatchDialogue({type:'chat',length:CHAT_DIALOGUE.length})
+    if(chatReady && !opened && !indexOpen)dispatchDialogue({type:'chat',length:CHAT_DIALOGUE.length})
   }
   function step(direction) {
     if (!works.length) return
@@ -105,7 +106,7 @@ export default function BallTest({ onBack }) {
   }
   return <main className="ball-test" style={{ '--ball-cream': THEME.cream, '--ball-panel': THEME.panel, '--ball-ink': THEME.ink, '--ball-teal': THEME.teal, '--ball-mint': THEME.mint, '--ball-pink': THEME.pink, '--ball-yellow': THEME.yellow, '--ball-blue': THEME.blue, '--ball-duration': `${THEME.motion.duration}ms`, '--ball-ease': THEME.motion.easing }}>
     <div className="ball-page" inert={Boolean(opened || indexOpen)} onClick={collapseOnPageClick}><div ref={background} className="ball-background" aria-hidden="true"><i data-floating-square="yellow"/><i data-floating-square="stripes"/><i data-floating-square="dots"/><i className="ball-background-mint" data-floating-square="mint"/><i className="ball-background-pink-stripes" data-floating-square="pink-stripes"/><i className="ball-background-blue-grid" data-floating-square="blue-grid"/></div><header className="ball-header"><button className="ball-back" onClick={onBack}><Text id="back">BACK</Text></button><Text as="h1" id="title">OUR FAVORITES!</Text><div className="ball-header-tools"><nav aria-label="作品分類">{CATEGORIES.map(item => <button key={item.id} aria-pressed={item.id === categoryId} onClick={() => changeCategory(item.id)}><Text id={item.id === 'anime' ? 'category-manga' : `category-${item.id}`}>{item.name}</Text></button>)}</nav><button className="ball-index-trigger" onClick={() => setIndexOpen(true)}>作品索引</button></div></header>
-    <div className="ball-stage">{CHARACTERS.map(character => <CharacterPortrait key={character.id} character={character} body={portraitStates[character.id]?.body} face={portraitStates[character.id]?.face} transition={portraitStates[character.id]?.transition ?? 0} cueKey={`${session.revision}:${session.kind ?? 'idle'}:${session.workId ?? 'opening'}:${portraitStates[character.id]?.cueIndex ?? 'idle'}:${portraitStates[character.id]?.revision ?? 0}`} talking={message?.speaker === character.id} chatReady={session.done && CHAT_DIALOGUE.length > 0} onChat={startChat}/>) }{works.length ? <WorkSelector key={categoryId} works={works} start={navigation.start} direction={navigation.direction} expandedWorkId={expandedWorkId} onStep={step} onSelectWindow={selectWindow} onOpen={openWork}/> : <p className="ball-empty-category"><Text id={`category-empty-${category.id}`}>這個分類的作品正在準備中。</Text></p>}</div>
+    <div className="ball-stage">{CHARACTERS.map(character => <CharacterPortrait key={character.id} character={character} body={portraitStates[character.id]?.body} face={portraitStates[character.id]?.face} transition={portraitStates[character.id]?.transition ?? 0} cueKey={`${session.revision}:${session.kind ?? 'idle'}:${session.workId ?? 'opening'}:${portraitStates[character.id]?.cueIndex ?? 'idle'}:${portraitStates[character.id]?.revision ?? 0}`} talking={message?.speaker === character.id} chatReady={chatReady} onChat={startChat}/>) }{works.length ? <WorkSelector key={categoryId} works={works} start={navigation.start} direction={navigation.direction} expandedWorkId={expandedWorkId} onStep={step} onSelectWindow={selectWindow} onOpen={openWork}/> : <p className="ball-empty-category"><Text id={`category-empty-${category.id}`}>這個分類的作品正在準備中。</Text></p>}</div>
     {message && CHARACTERS.map(character => characterLines[character.id] && <CharacterDialogue
       key={`${session.revision}:${session.kind}:${session.workId}:${character.id}`}
       character={character} entry={characterLines[character.id]} active={message.speaker === character.id}
