@@ -30,3 +30,12 @@ test('roleplay does not leak to another chapter and markers do not consume readi
  assert.ok(record.chapters[0].blockContexts.every(c=>c.roles.拉爾==='天使族'))
  assert.deepEqual(record.chapters[1].blockContexts,[null])
 })
+
+test('multiple blank lines do not create empty reading steps or disturb roleplay boundaries',()=>{
+ const record=parseRecord('# 測試\n成員：拉爾\n## 01\n:::roleplay 拉爾=天使族\n拉爾：一\n\n\n\n拉爾：（二）\n\n \n\t\n拉爾：三\n:::end-roleplay\n\n\n拉爾：四','test')
+ const chapter=record.chapters[0]
+ assert.deepEqual(chapter.blocks,['拉爾：一','拉爾：（二）','拉爾：三','拉爾：四'])
+ assert.equal(chapter.blockContexts.length,4)
+ assert.ok(chapter.blockContexts.slice(0,3).every(c=>c.roles.拉爾==='天使族'))
+ assert.equal(chapter.blockContexts[3],null)
+})

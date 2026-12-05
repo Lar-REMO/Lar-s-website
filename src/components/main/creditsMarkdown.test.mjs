@@ -12,11 +12,24 @@ test('public Markdown retains every model attribution and separates internal not
   const parsed = parseCredits(markdown)
   const models = parsed.sections.find(section => section.title === '3D 模型與素材授權')
   assert.equal(models.entries.length, 13)
+  // Preserve the author's current declarations where the original audit had
+  // no modification report. Canonical work links identify the same models;
+  // the originally supplied short links remain in the audit archive.
+  const publishedModifications = {
+    自然研究筆記: '無',
+    懷錶: '無',
+    墨水瓶與羽毛筆: '修改貼圖',
+    放大鏡: '修改紀錄待確認',
+  }
+  assert.equal(new Set(audit.models.map(model => model.modelUid)).size, 13)
   for (const model of audit.models) {
     const body = models.entries.find(entry => entry.title === model.siteObject)?.body
-    for (const value of [model.originalTitle, model.author, model.authorUrl, model.sourceUrl, model.license, model.licenseUrl, model.shortUrl]) assert.ok(body?.includes(value), value)
-    if (model.userReportedModifications) assert.ok(body.includes(model.userReportedModifications))
-    else assert.ok(body.includes('修改紀錄待確認'))
+    for (const value of [model.originalTitle, model.author, model.authorUrl, model.sourceUrl, model.license, model.licenseUrl]) assert.ok(body?.includes(value), value)
+    assert.equal(new URL(model.sourceUrl).pathname.split('-').at(-1), model.modelUid)
+    assert.match(model.shortUrl, /^https:\/\/skfb\.ly\/[A-Za-z0-9]+$/)
+    const expectedModification = model.userReportedModifications ?? publishedModifications[model.siteObject]
+    assert.ok(expectedModification, `Missing modification expectation: ${model.siteObject}`)
+    assert.equal(body.match(/^- 修改：(.+)$/m)?.[1], expectedModification, model.siteObject)
   }
   assert.ok(!markdown.includes('posterSources.json'))
   assert.ok(!markdown.includes('核對日期'))

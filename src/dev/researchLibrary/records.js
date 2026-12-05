@@ -7,7 +7,7 @@ export function parseRecord(raw, id) {
   if(text) {
    const target=inSources ? (chapterSources ? chapter.sources : sources) : chapter ? chapter.blocks : prologue
    const members=(metadata.成員 || '').split('、').map(name=>name.trim())
-   const blocks=text.split(/\n[ \t]*\n/).flatMap(block=>{
+   const blocks=text.split(/\n(?:[ \t]*\n)+/).flatMap(block=>{
     const parts=[];let lines=[]
     for(const line of block.split('\n')) {
      const speaker=line.match(/^([^：\n]+)：/)

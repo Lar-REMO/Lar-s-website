@@ -13,3 +13,11 @@ test('deployment rejects the subdirectory entry that caused the white screen',()
  assert.throws(()=>verifyRootEntry('<script src="/Lar-s-website/assets/app.js"></script>','thewizardsgenesis.com'),/custom-domain root/)
  assert.throws(()=>verifyRootEntry('<script src="/assets/app.js"></script>','other.example'),/CNAME/)
 })
+test('only the portrait inline image is exempt from network resource paths',()=>{
+ const entry='<script src="/assets/app.js"></script>'
+ const pixel='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+ verifyRootEntry(`${entry}<img src="${pixel}">`,'thewizardsgenesis.com')
+ for(const element of [`<script src="${pixel}"></script>`,`<link href="${pixel}">`,'<img src="data:image/svg+xml,untrusted">','<img src="https://other.example/image.png">','<img src="/Lar-s-website/image.png">']){
+  assert.throws(()=>verifyRootEntry(entry+element,'thewizardsgenesis.com'),/custom-domain root/)
+ }
+})

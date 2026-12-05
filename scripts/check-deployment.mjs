@@ -5,9 +5,15 @@ import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 export function verifyRootEntry(html,cname){
  assert.equal(cname.trim(),'thewizardsgenesis.com','Custom domain CNAME must be preserved')
- const resources=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1])
- assert.ok(resources.some(url=>url.endsWith('.js')),'Missing JavaScript entry')
- for(const url of resources)assert.ok((url === 'https://thewizardsgenesis.com/' || url.startsWith('/assets/') || /^\/icons\/genesis-[a-f0-9]+-(32|48|180|192|512)\.png$/.test(url) || /^\/site-[a-f0-9]+\.webmanifest$/.test(url)),`Entry resource must use custom-domain root: ${url}`)
+ const resources=[...html.matchAll(/<([a-z][\w-]*)\b[^>]*>/gi)].flatMap(([element,tag])=>
+  [...element.matchAll(/\b(src|href)="([^"]+)"/g)].map(([,attribute,url])=>({tag:tag.toLowerCase(),attribute,url})))
+ assert.ok(resources.some(({tag,attribute,url})=>tag==='script' && attribute==='src' && url.endsWith('.js')),'Missing JavaScript entry')
+ for(const {tag,attribute,url} of resources){
+  // The portrait picture's exact transparent fallback is inline, not a request
+  // to a deployment path. Never allow data URLs for scripts or links.
+  const inlinePlaceholder=tag==='img' && attribute==='src' && url==='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  assert.ok((inlinePlaceholder || url === 'https://thewizardsgenesis.com/' || url.startsWith('/assets/') || /^\/icons\/genesis-[a-f0-9]+-(32|48|180|192|512)\.png$/.test(url) || /^\/site-[a-f0-9]+\.webmanifest$/.test(url)),`Entry resource must use custom-domain root: ${url}`)
+ }
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const html = await readFile('dist/index.html','utf8')
