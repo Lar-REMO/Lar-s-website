@@ -228,7 +228,6 @@
 @media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
   /* Dialogue groups have two nested artboard scales. Compensate only the type,
      leaving the bubble artwork, placement and sequence animations untouched. */
-  .field-comic-page .field-comic-dialogue,
   .t-comic-page .t-comic-dialogue-text,
   .b-comic-page .b-comic-dialogue-text {
     font-size:max(var(--dialogue-authored-font-size),calc(12px / var(--dialogue-render-scale,1))) !important;
