@@ -1,0 +1,20 @@
+{
+  "earlyFuture": [],
+  "waiting": {
+    "page": "1",
+    "phase": "ready",
+    "busy": "true",
+    "images": true
+  },
+  "preparationMs": 21414,
+  "final": {
+    "storyPage": "2",
+    "storyPhase": "ready",
+    "storyRevealed": "3",
+    "storyEntranceRevealed": "6",
+    "storySentence": "1",
+    "dialogueAdvanceFocus": ""
+  },
+  "broken": [],
+  "errors": []
+}

@@ -39,7 +39,7 @@ Commons 逐張核對檔案頁的 imageinfo/extmetadata 與 wikitext，保留來�
 | 角色 | 指定來源 | 作者 | 授權 | 本機尺寸 | bytes |
 |---|---|---|---|---|---:|
 | 拉爾 | [Svalbard Global Seed Vault Exterior 2020.jpg](https://commons.wikimedia.org/wiki/File:Svalbard_Global_Seed_Vault_Exterior_2020.jpg) | Cierra Martin for Crop Trust | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 1280 x 913 | 345849 |
-| 伊爾 | [基隆市](https://www.pexels.com/zh-tw/photo/26065891/) | Alix Lee | [Pexels License](https://www.pexels.com/license/) | 1200 x 800 | 161702 |
+| 伊爾 | [日光下的巴黎迪士尼樂園活力四射](https://www.pexels.com/zh-tw/photo/35176022/) | Vinícius Vieira ft | [Pexels License](https://www.pexels.com/license/) | 1200 x 800 | 210549 |
 | 俄斯塔 | [British Museum at night 2024-12-20.jpg](https://commons.wikimedia.org/wiki/File:British_Museum_at_night_2024-12-20.jpg) | Andy Li | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | 1280 x 964 | 313824 |
 | 尤塔 | [秋季羅德島州普羅維登斯市的城市天際線](https://www.pexels.com/zh-tw/photo/34571466/) | Beth Fitzpatrick | [Pexels License](https://www.pexels.com/license/) | 1200 x 800 | 196768 |
 | 里德 | [伏見稻荷大社絢麗多彩的鳥居](https://www.pexels.com/zh-tw/photo/39195537/) | Bruna Santos | [Pexels License](https://www.pexels.com/license/) | 1200 x 800 | 162753 |

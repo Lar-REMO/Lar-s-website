@@ -1,5 +1,5 @@
 .home-author { position: relative; z-index: 1; padding: 52px 6vw 76px; color: var(--edition-ink); }
-.ha-card { position: relative; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 44px; align-items: center; width: min(100%,1020px); margin: 0 auto; padding: 36px 48px 32px 36px; border: 1px solid #34465a29; border-radius: 5px 40px 5px 5px; background: var(--edition-white); box-shadow: 7px 8px 0 #a2d8de23; }
+.ha-card { position: relative; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 44px; align-items: center; width: min(100%,1020px); margin: 0 auto; padding: 36px 48px 32px 36px; border: 1px solid #34465a29; border-radius: 5px 40px 5px 40px; background: var(--edition-white); box-shadow: 7px 8px 0 #a2d8de23; }
 .ha-thread-end { position: absolute; left: -21px; top: calc(50% - 20px); width: 40px; height: 40px; display: grid; place-items: center; color: #987d4c; background: var(--edition-paper); border: 1px solid #b79a5c66; border-radius: 50%; font: 26px/1 var(--display); }
 .ha-portrait-column { position: relative; padding: 5px 0 12px; }
 .ha-portrait { position: relative; margin: 0; padding: 7px 7px 0; background: #fdf9ee; border: 1px solid #34465a25; border-radius: 23px 23px 4px 4px; transform: rotate(-3deg); transition: transform .45s var(--edition-ease); }

@@ -1,3 +1,4 @@
+import HomeChapter from './HomeChapter'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { loadCharacters } from '../../dev/characters/characters'
@@ -29,7 +30,7 @@ export default function HomeCharacters({ onEnter }) {
   }) : []
   return <motion.section ref={section} id="home-characters" className="home-characters" aria-labelledby="home-characters-title" initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .7, ease: [.22, .75, .25, 1] }}>
     <HomeSectionGeometry variant="home-characters"/>
-    <div className="hc-section-label"><span>03 / FELLOW EXPLORERS</span><span>THE PEOPLE BEHIND THE WONDER</span></div>
+    <div className="hc-section-label"><span aria-hidden="true">&nbsp;</span><span>THE PEOPLE BEHIND THE WONDER</span></div>
     <div className="hc-composition">
       <div className="hc-gallery" role="region" aria-roledescription="輪播" aria-label="研究計畫同行者肖像" onKeyDown={event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); turn(event.key === 'ArrowLeft' ? -1 : 1) } }}>
         <div className="hc-orbit" aria-hidden="true"><i/><i/><span>✧</span><b>COLLECTED WITH CURIOSITY</b></div>
@@ -51,5 +52,5 @@ export default function HomeCharacters({ onEnter }) {
       <div className="hc-copy"><p className="edition-kicker">A LITTLE MAGIC. A SHARED CURIOSITY.</p><h2 id="home-characters-title">角色介紹<em>關於B-612研究室的大家</em></h2><p className="hc-description">地球研究計畫越做越大，參與的人也越來越多了！<br/>大家來自不同的地方，有各自擅長的事情，也有完全不同的個性。<br/>那麼，就來認識一下大家吧！</p><button type="button" className="edition-enter hc-enter" onClick={onEnter}><span>瀏覽成員檔案</span><i aria-hidden="true">↗︎</i></button><p className="hc-postscript"><span aria-hidden="true">✦</span> B-612 / MEMBER ARCHIVE</p></div>
     </div>
     <div className="hc-bottom-note"><span>PORTRAITS & FIELD NOTES</span><span>研究室成員檔案持續收錄中⋯</span></div>
-  </motion.section>
+  <HomeChapter chapter="characters" edge /></motion.section>
 }

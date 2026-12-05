@@ -14,7 +14,7 @@ const places = parseRecommendations(read('content/telescope/recommendations.md')
 const photos = JSON.parse(read('src/components/telescopeTest/recommendationPhotos.json'))
 const audit = JSON.parse(read('docs/TelescopeRecommendationImageLicenses.json')).images
 const expected = {
-  ral:'Svalbard_Global_Seed_Vault_Exterior_2020.jpg', il:'26065891',
+  ral:'Svalbard_Global_Seed_Vault_Exterior_2020.jpg', il:'35176022',
   ost:'British_Museum_at_night_2024-12-20.jpg', yuta:'34571466', reed:'39195537',
   anpu:'木雕阿努比斯像.jpg', harriet:'American_Airlines_Center_(6246886325)_cropped.jpg',
   kane:'4228971', seth:'37687962', laike:'26381580', pato:'40692070',

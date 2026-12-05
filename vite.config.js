@@ -10,6 +10,22 @@ export default defineConfig({
   base: '/',
   plugins: [optimizedImages(), verifiedFonts(), verifiedModels(), react()],
   css: { postcss: { plugins:[desktopLandscapeCss()] } },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Keep large engines cacheable independently of page edits. These
+          // remain static dependencies of the existing lazy/preloaded pages.
+          groups: ['three', 'maplibre-gl'].map(name => ({
+            name: `${name}-vendor`,
+            test: new RegExp(`node_modules[\\\\/]${name}[\\\\/]`),
+            entriesAware: true,
+            includeDependenciesRecursively: false,
+          })),
+        },
+      },
+    },
+  },
   optimizeDeps: {
     include: [
       'three',

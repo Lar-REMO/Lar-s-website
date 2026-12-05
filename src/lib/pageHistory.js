@@ -20,7 +20,8 @@ export const canonicalScreen = screen => lookup(DEV_ROUTES, screen) || screen
 
 export function screenFromUrl(href, development = false) {
   const url = new URL(href)
-  return lookup(ROUTES, url.searchParams.get('edition'))
+  return lookup(ROUTES, url.hash.startsWith('#/') ? url.hash.slice(2) : null)
+    || lookup(ROUTES, url.searchParams.get('edition'))
     || (development && lookup(DEV_ROUTES, url.searchParams.get('dev'))) || 'intro'
 }
 
@@ -28,10 +29,13 @@ export function pageUrl(href, screen) {
   const url = new URL(href)
   const edition = lookup(EDITIONS, canonicalScreen(screen))
   if (!edition) throw new Error(`Unknown page: ${screen}`)
-  if (edition === 'intro') url.searchParams.delete('edition')
-  else url.searchParams.set('edition', edition)
-  // Keep unrelated editor/query options, the deployment base path and hash.
-  if (lookup(DEV_ROUTES, url.searchParams.get('dev'))) url.searchParams.delete('dev')
+  // Keep an active development shortcut intact; formal navigation uses hashes.
+  const devScreen = lookup(DEV_ROUTES, url.searchParams.get('dev'))
+  if (devScreen === canonicalScreen(screen) && !url.searchParams.has('edition') && !url.hash.startsWith('#/')) return url.href
+  url.searchParams.delete('edition')
+  url.hash = edition === 'intro' ? '' : `/${edition}`
+  // Retain the deployment subpath and unrelated query options.
+  if (devScreen) url.searchParams.delete('dev')
   return url.href
 }
 

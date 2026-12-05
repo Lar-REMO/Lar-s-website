@@ -1,3 +1,5 @@
+import { scheduleStagePreload } from '../lib/stagePreload'
+import { warmScreen } from '../pages/pageModules'
 import { COMPACT } from '../edition/desktopLayout'
 import useViewport from '../lib/useViewport'
 import { containFrame } from '../lib/viewport'
@@ -137,12 +139,16 @@ function ComicIntro({ onContinue, onReady }) {
   const clickLockedRef = useRef(true)
   const bookBlobRef = useRef(null)
   const bookTimerRef = useRef(null)
+  const assetsRef = useRef(null)
+  const mountedRef = useRef(false)
+  const [preparingTurn, setPreparingTurn] = useState(false)
   const { active } = useDevEditorState()
   useEffect(() => {
     if (!import.meta.env.DEV) return enablePageTextPersistence('comic', 'story', { readOnly: true })
   }, [])
   const [visibleStoryPage, setVisibleStoryPage] = useState(1)
   const [phase, setPhase] = useState('loading')
+  const [readingPage, setReadingPage] = useState(null)
   // Optional entry handoff; standalone/story navigation keeps its original flow.
   useEffect(() => {
     if (phase === 'entering' || phase === 'error') onReady?.()
@@ -188,29 +194,62 @@ function ComicIntro({ onContinue, onReady }) {
 
   useEffect(() => {
     const controller = new AbortController()
+    mountedRef.current = true
     let cancelled = false
-    const illustrations = initialItems.filter(item => /^storypage/.test(item.id) || STORY_ENTRANCE_ITEMS.includes(item.id))
-    const preload = illustrations.map(item => {
-      const image = new Image()
-      image.src = item.src
-      return image.decode()
-    })
-    Promise.all([
-      ...preload,
-      fetch(bookAnime, { signal: controller.signal }).then(response => {
+    const decoded = new Map()
+    let bookPromise = null
+    // Two image decoders at a time; queued work is discarded on unmount.
+    let active = 0
+    const queue = []
+    function pump() {
+      while (active < 2 && queue.length && !controller.signal.aborted) {
+        const { item, resolve, reject } = queue.shift()
+        active++
+        const image = new Image()
+        image.decoding = 'async'; image.src = item.src
+        image.decode().then(resolve, reject).finally(() => { active--; pump() })
+      }
+    }
+    function image(item) {
+      if (!decoded.has(item.id)) decoded.set(item.id, new Promise((resolve, reject) => {
+        queue.push({ item, resolve, reject }); pump()
+      }))
+      return decoded.get(item.id)
+    }
+    const page = number => Promise.all(initialItems.filter(item => item.id.startsWith(`storypage${number}-`)).map(image))
+    const book = () => {
+      if (!bookPromise) bookPromise = fetch(bookAnime, { signal: controller.signal }).then(response => {
         if (!response.ok) throw new Error('Unable to load book animation')
         return response.blob()
-      }).then(blob => { bookBlobRef.current = blob }),
-    ]).then(() => {
-      if (!cancelled) setPhase('entering')
-    }).catch(() => {
-      if (!cancelled) setPhase('error')
-    })
+      }).then(blob => { bookBlobRef.current = blob }).catch(error => { bookPromise = null; throw error })
+      return bookPromise
+    }
+    assetsRef.current = { page, book }
+    Promise.all([...initialItems.filter(item => STORY_ENTRANCE_ITEMS.includes(item.id)).map(image), page(1)])
+      .then(() => { if (!cancelled) setPhase('entering') })
+      .catch(() => { if (!cancelled) setPhase('error') })
     return () => {
       cancelled = true
+      mountedRef.current = false
       controller.abort()
+      queue.splice(0).forEach(job => job.reject(new DOMException('Unmounted', 'AbortError')))
     }
   }, [initialItems])
+
+  useEffect(() => {
+    if (['ready', 'finished'].includes(phase)) setReadingPage(visibleStoryPage)
+  }, [phase, visibleStoryPage])
+
+  useEffect(() => {
+    if (readingPage !== visibleStoryPage) return
+    return scheduleStagePreload(async () => {
+      warmScreen('home')
+      if (visibleStoryPage < 4) {
+        await assetsRef.current.page(visibleStoryPage + 1)
+        if (mountedRef.current) await assetsRef.current.book()
+      }
+    })
+  }, [readingPage, visibleStoryPage])
 
   useEffect(() => {
     if (phase === 'entering') {
@@ -329,7 +368,7 @@ function ComicIntro({ onContinue, onReady }) {
     const entranceIndex = STORY_ENTRANCE_ITEMS.indexOf(item.id)
     if (entranceIndex !== -1) return { ...item, opacity: entranceIndex < entranceRevealedCount ? 1 : 0 }
     const pageMatch = item.id.match(/^storypage(\d+)-(\d+)$/)
-    if (pageMatch) return { ...item, opacity: visibleStoryPage === Number(pageMatch[1]) && Number(pageMatch[2]) <= revealedCount && phase !== 'fading' && phase !== 'turning' ? 1 : 0 }
+    if (pageMatch) return { ...item, isNode: visibleStoryPage !== Number(pageMatch[1]), opacity: visibleStoryPage === Number(pageMatch[1]) && Number(pageMatch[2]) <= revealedCount && phase !== 'fading' && phase !== 'turning' ? 1 : 0 }
     if (item.id === 'book-anime') return { ...alignBookAnimation(item, openbookLayout, STORYBOOK_STAGE), isNode: true }
     return item
   })
@@ -355,11 +394,19 @@ function ComicIntro({ onContinue, onReady }) {
       return
     }
     clickLockedRef.current = true
-    setPhase('fading')
+    setPreparingTurn(true)
+    Promise.all([assetsRef.current.page(visibleStoryPage + 1), assetsRef.current.book()]).then(() => {
+      if (mountedRef.current) { setPreparingTurn(false); setPhase('fading') }
+    }).catch(error => {
+      if (mountedRef.current) { setPreparingTurn(false); clickLockedRef.current = false }
+      console.warn('[Storybook preparation]', error)
+    })
   }
 
-  function previewPage(page) {
+  async function previewPage(page) {
     clickLockedRef.current = true
+    try { await assetsRef.current.page(page) } catch { clickLockedRef.current = false; return }
+    if (!mountedRef.current) return
     setRevealedCount(0)
     setNarrationIndex(0)
     setVisibleStoryPage(page)
@@ -386,7 +433,7 @@ function ComicIntro({ onContinue, onReady }) {
       style={{ '--book-animation-origin': BOOK_ANIMATION_ORIGIN, ...(compactStory ? storyViewportStyle(viewport.width, viewport.height, STORYBOOK_STAGE) : {}) }}
       aria-label="Storybook introduction"
       aria-disabled={!canAdvance || clickLockedRef.current}
-      aria-busy={!['ready', 'finished', 'error'].includes(phase)}
+      aria-busy={preparingTurn || !['ready', 'finished', 'error'].includes(phase)}
       data-story-page={visibleStoryPage}
       data-story-phase={phase}
       data-story-revealed={revealedCount}

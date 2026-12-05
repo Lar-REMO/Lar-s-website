@@ -138,3 +138,29 @@ test('story circle and copy retain their shared geometry and readable font on co
   const text=values(root,'body .comic-intro .story-copy .story-narration',844,390,'coarse')
   assert.equal(text['font-size'],'clamp(18px, calc(var(--story-circle-size) * .0357), 28.8px)')
 })
+
+test('screen-space reading and controls stay outside the desktop cascade',async()=>{
+  const from=new URL('../src/edition/compactLandscape.css',import.meta.url)
+  const {root}=await postcss([plugin()]).process(readFileSync(from,'utf8'),{from:from.pathname})
+  const text=' .natural-test .nt-article-body'.trim()
+  const back='.natural-test .nt-back,.natural-test .nt-category-navigation > button'
+  for(const [w,h]of[[568,320],[844,390],[932,430],[1024,768]]) {
+    assert.equal(values(root,text,w,h,'coarse')['font-size'],'16px')
+    assert.equal(values(root,back,w,h,'coarse')['min-height'],'36px')
+    assert.equal(values(root,'.pg-game .pg-toolbar',w,h,'coarse')['overflow-x'],'auto')
+  }
+  for(const [w,h]of[[1440,900],[1366,768],[1920,1080]]) {
+    assert.deepEqual(values(root,text,w,h,'fine'),{})
+    assert.deepEqual(values(root,back,w,h,'fine'),{})
+  }
+})
+
+test('desk tools may scroll inside a bounded sidebar at both desktop and touch sizes',async()=>{
+  const from=new URL('../src/edition/edition.css',import.meta.url)
+  const {root}=await postcss([plugin()]).process(readFileSync(from,'utf8'),{from:from.pathname})
+  for(const [w,h,p]of[[1366,768,'fine'],[1440,900,'fine'],[568,320,'coarse'],[844,390,'coarse']]) {
+    const nav=values(root,'.edition-lab-index nav',w,h,p)
+    assert.equal(nav['overflow-y'],'auto')
+    assert.equal(nav['min-height'],'0')
+  }
+})

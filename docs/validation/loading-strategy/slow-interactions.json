@@ -1,0 +1,30 @@
+{
+  "during": {
+    "leaving": "false",
+    "entryState": "idle",
+    "ready": "true",
+    "opening": "complete",
+    "initialHintPeople": "people-1,people-2,people-3",
+    "initialHintPeakOverlap": "0",
+    "initialHintState": "cancelled",
+    "initialHintAsset": "",
+    "camera": "1",
+    "hoverAsset": ""
+  },
+  "final": {
+    "leaving": "false",
+    "entryState": "idle",
+    "ready": "true",
+    "opening": "complete",
+    "initialHintPeople": "people-1,people-2,people-3",
+    "initialHintPeakOverlap": "0",
+    "initialHintState": "cancelled",
+    "initialHintAsset": "",
+    "camera": "0",
+    "hoverAsset": ""
+  },
+  "failedImages": 0,
+  "coldFrames": [],
+  "errors": [],
+  "failures": []
+}

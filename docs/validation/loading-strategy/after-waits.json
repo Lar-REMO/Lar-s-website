@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:4187/",
+  "marks": {
+    "introReady": 887,
+    "storyEntrance": 780,
+    "storyReady": 2948,
+    "firstTurnPreparation": 73,
+    "firstTurnReady": 3067,
+    "homeNavigation": 732
+  },
+  "errors": []
+}

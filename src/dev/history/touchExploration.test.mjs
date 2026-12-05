@@ -79,8 +79,8 @@ test('actual page touch callbacks reuse hover selection, close on blank, reset o
   const source=fs.readFileSync(new URL('./HistoryTest.jsx',import.meta.url),'utf8')
   const block=source.slice(source.indexOf('    const touch = createHistoryTouch('),source.indexOf('    function preference()'))
   const context={createHistoryTouch,nextEra,stops,disabledRef:{current:false},ready:true,touchMode:false,touchSelected:-1,hovered:-1,pointerIntent:true,mouse:[0,0],lastPointer:null,ignoreMouseUntil:0,lastWheel:0,arrowDismissed:false,entryRequested:0,target:1,camera:1,touchTransition:null,
-    max:1000,width:844,scale:1,required:()=>[],loader:{prioritize(){}},
-    performance:{now:()=>100},pickPerson:x=>x===10?3:x===20?7:-1,request(){},gesture:{input:()=>false},requestEntry(){throw Error('Unexpected entry')},arrow:{current:{dataset:{}}},
+    max:1000,width:844,scale:1,touchDevice:false,preparedTouch:null,required:()=>[],loader:{prioritize(){}},
+    clock:{now:()=>100},performance:{now:()=>100},pickPerson:x=>x===10?3:x===20?7:-1,request(){},gesture:{input:()=>false},requestEntry(){throw Error('Unexpected entry')},arrow:{current:{dataset:{}}},
   }
   vm.createContext(context)
   vm.runInContext(block+'\nglobalThis.input=touch',context)
@@ -93,4 +93,34 @@ test('actual page touch callbacks reuse hover selection, close on blank, reset o
   context.input.start(e(0,0));context.input.move(e(100,0));context.input.end(e(100,0))
   assert.equal(context.target,stops[2].camera)
   assert.ok(source.includes('const travel = Math.abs(dx) > Math.abs(dy) ? dx : -dy'),'desktop wheel mapping remains intact')
+})
+
+test('mobile keeps decoded loads local and preserves a next-era prefetch across stationary frames',async()=>{
+  const {createImageLoader}=await import('./imageLoader.js')
+  const started=[],finish=[]
+  const assets=Array.from({length:5},(_,i)=>({x:i*100,width:20,src:`/${i}.PNG`}))
+  const nodes=assets.map((_,i)=>({dataset:{},naturalWidth:100,naturalHeight:100,
+    set src(value){started.push(i)},decode(){return new Promise(resolve=>{finish[i]=resolve})}}))
+  const source=fs.readFileSync(new URL('./HistoryTest.jsx',import.meta.url),'utf8')
+  const block=source.slice(source.indexOf('    const loader = createImageLoader('),source.indexOf('    function pickPerson('))
+  const context={createImageLoader,ASSETS:assets,nodes,alive:true,request(){},touchDevice:true,
+    visible:true,clock:{now:()=>1000},reduced:{matches:false},openingStart:0,openingDuration:0,performance:{now:()=>1000},
+    camera:1,target:1,preparedTouch:null,touchTransition:null,max:400,width:80,scale:1,priorityKey:'',
+    required:(at,margin)=>assets.flatMap((a,i)=>a.x+a.width>=at*400-margin&&a.x<=at*400+80+margin?[i]:[]),
+  }
+  vm.createContext(context)
+  vm.runInContext(block+'\nglobalThis.prefetch=prioritize;globalThis.imageLoader=loader',context)
+  context.prefetch()
+  assert.deepEqual(started,[4])
+  finish[4]();await new Promise(resolve=>setImmediate(resolve))
+  assert.deepEqual(started,[4],'idle mobile must not decode the distant scene')
+  context.preparedTouch=.75
+  context.prefetch()
+  assert.deepEqual(started,[4,3],'finger-down prefetch loads the next stop')
+  context.priorityKey='';context.prefetch()
+  finish[3]();await new Promise(resolve=>setImmediate(resolve))
+  assert.deepEqual(started,[4,3],'a stationary frame retains prefetch without draining the whole queue')
+  assert.equal(context.imageLoader.state[0],'queued')
+  assert.equal(context.camera,1,'preloading must not move the camera before release')
+  context.imageLoader.dispose()
 })

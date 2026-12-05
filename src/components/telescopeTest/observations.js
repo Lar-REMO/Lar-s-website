@@ -4,7 +4,11 @@ import { parseRecommendations } from './recommendationsParser'
 
 const avatarUrls = Object.fromEntries(Object.entries(characterAvatars).map(([name, url]) => [`Art/avatar/${name}.jpg`, url]))
 
-export const RECOMMENDATIONS = parseRecommendations(recommendationsMarkdown, avatarUrls)
+export const RECOMMENDATION_ERRORS = []
+export const RECOMMENDATIONS = parseRecommendations(recommendationsMarkdown, avatarUrls, { onError(error) {
+  RECOMMENDATION_ERRORS.push(error)
+  console.error('[Recommendations]', error.message)
+} })
 
 // Deliberate map locations; not recommendations or character-authored records.
 export const RANDOM_LOCATIONS = [

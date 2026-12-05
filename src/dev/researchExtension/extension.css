@@ -1,0 +1,216 @@
+/* Only new study-route and dialogue extensions. Atlas and article styles are production components. */
+.rx-atlas .nt-category-menu{max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:contain}
+.rx-atlas .nt-controls>p{visibility:hidden}.rx-worlds{position:fixed;z-index:45;bottom:24px;left:5vw;display:flex;align-items:center;gap:10px;color:var(--edition-ink);font:11px var(--body)}.rx-worlds small{opacity:.6}.rx-worlds button{border:1px solid var(--edition-line);border-radius:16px;background:var(--edition-paper);padding:7px 13px;color:inherit;font:inherit}.rx-worlds button[aria-pressed=true]{background:var(--edition-mint)}
+.rx-map{position:absolute;z-index:7;left:0;right:clamp(320px,42vw,620px);top:122px;bottom:84px;display:flex;flex-direction:column;padding:30px 4vw 20px;background:var(--edition-paper);color:var(--edition-ink);animation:rx-map-in .5s var(--edition-ease) both;isolation:isolate;pointer-events:auto}.rx-map:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#34465a20 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,#000,transparent 75%);opacity:.4}.rx-map header{position:relative;border-bottom:1px solid var(--edition-line);padding-bottom:20px}.rx-map h2{font:400 34px var(--body);margin:15px 0 10px}.rx-map p{font:13px var(--body);margin:0}.rx-map small{font:9px/1.6 var(--sans);letter-spacing:.08em}.rx-stamp{position:absolute;right:0;top:5px;border:1px dashed #34465a50;padding:14px;font:10px/1.8 var(--sans);transform:rotate(8deg);opacity:.55}.rx-map-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:24px 10px}.rx-nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:26px;padding:10px 0 35px}.rx-node-wrap{position:relative}.rx-node-wrap:nth-child(even){transform:translateY(28px)}.rx-node-wrap button{position:relative;width:100%;min-height:110px;background:var(--nt-panel);border:1px solid #34465a35;border-left:5px solid var(--nt-mint);border-radius:0 24px 0 14px;padding:15px;text-align:left;box-shadow:4px 5px 0 #A2D8DE30;transition:transform .3s var(--edition-ease),background .3s,box-shadow .3s}.rx-node-wrap:nth-child(3n+2) button{border-left-color:var(--nt-pink)}.rx-node-wrap:nth-child(3n) button{border-left-color:var(--nt-yellow)}.rx-node-wrap button:hover,.rx-node-wrap button:focus-visible{transform:translateY(-5px) rotate(-1deg);background:#f3faf8;box-shadow:6px 9px 0 #A2D8DE50}.rx-node-wrap button:active{transform:scale(.97)}.rx-node-wrap small{display:block}.rx-node-wrap small span{float:right;font-size:17px}.rx-node-wrap strong{display:block;font:400 19px/1.5 var(--body);margin:10px 0}.rx-node-wrap em{font:8px var(--sans);letter-spacing:.08em;opacity:.6}.rx-connector{position:absolute;left:45%;top:-30px;width:55%;height:60px;border-left:1px dashed #34465a50;border-top:1px dashed #34465a50;border-radius:28px 0 0 0;transform:rotate(-12deg);pointer-events:none}.rx-node-wrap:first-child .rx-connector{display:none}.rx-map>footer{border-top:1px solid var(--edition-line);padding-top:14px;font:9px var(--sans);letter-spacing:.04em}
+.rx-dialog-shell{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--edition-ink)}.rx-dialog-shell::backdrop{background:transparent}
+@keyframes rx-map-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}@media(max-height:680px){.rx-map{top:88px;bottom:72px;padding-top:20px}.rx-map header{padding-bottom:12px}.rx-map h2{font-size:26px;margin:8px 0}.rx-node-wrap button{min-height:95px}.rx-atlas .edition-atlas-labels>button{min-height:100px}.rx-atlas .edition-atlas-labels strong{min-height:44px}}
+@media(max-width:1000px){.rx-map{padding-inline:22px}.rx-nodes{column-gap:20px}.rx-stamp{display:none}.rx-node-wrap strong{font-size:16px}.rx-worlds{left:18px}.rx-worlds small{display:none}}
+@media(prefers-reduced-motion:reduce){.rx-map,.rx-node-wrap button,.rx-dialog-shell *{animation:none!important;transition:none!important}}
+.rx-node-wrap .rx-connector{transform:none;left:50%;top:-28px;width:1px;height:28px;border:0;border-left:1px dashed #34465a60;border-radius:0}.rx-node-wrap:nth-child(even) .rx-connector{left:-40px;top:30%;width:40px;height:28px;border-left:0;border-top:1px dashed #34465a60;border-right:1px dashed #34465a60;border-radius:0 16px 0 0}
+@media(max-width:1000px){.rx-node-wrap:nth-child(even) .rx-connector{left:-20px;width:20px}}
+/* Shared fixed study surface: content scrolls without changing the camera fit. */
+.rx-atlas .nt-category{width:1120px!important;height:1000px!important}
+.rx-atlas .rx-contained-entries{position:absolute;left:0;right:0;top:320px;height:660px;overflow:auto;display:grid;grid-template-columns:370px 370px;align-content:start;column-gap:170px;row-gap:100px;padding:20px 40px 80px;overscroll-behavior:contain;scrollbar-width:thin}
+.rx-atlas .rx-contained-entries .nt-entry{position:relative!important;left:auto!important;top:auto!important;min-height:190px}
+.rx-atlas .nt-category[data-expanded=false] .rx-contained-entries{visibility:hidden;pointer-events:none}
+.rx-dialog-shell .rx-conversation-layer{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity 300ms var(--edition-ease)}
+.rx-dialog-shell .rx-conversation-layer.is-open{opacity:1}
+.rx-conversation-scrim{position:absolute;inset:0;background:#fdf9eebd;backdrop-filter:blur(4px)}
+.rx-conversation{position:relative;display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;width:min(1120px,94vw);height:min(800px,90dvh);padding:28px;border:2px solid #34465a50;border-radius:28px;background:var(--edition-paper);transform:translateY(16px) scale(.98);transition:transform 300ms var(--edition-ease);box-sizing:border-box}
+.is-open .rx-conversation{transform:none}
+.rx-conversation-index{background:#eae4d9;border-radius:18px;padding:25px 20px;overflow:auto;min-height:0}
+.rx-conversation small{font:12px/1.6 var(--sans);letter-spacing:.06em;opacity:.7}
+.rx-conversation h2{font:400 30px/1.5 var(--body);margin:7px 0 0}.rx-conversation-index>p{font:17px/1.5 var(--sans);margin:0 0 25px}
+.rx-conversation-index nav{display:flex;flex-direction:column;gap:7px}.rx-conversation button{color:inherit;cursor:pointer;font:14px/1.7 var(--body);border:0;background:none}.rx-conversation-index nav button{text-align:left;padding:9px 10px;border-radius:8px}.rx-conversation-index button[aria-current=step]{background:#cdb9ad}.rx-conversation-index nav button:hover{background:#d9cfc5}
+.rx-conversation-index h3{font:15px var(--body);margin:30px 0 18px}.rx-conversation-members{display:flex;flex-wrap:wrap;gap:12px}.rx-conversation-members>div{display:flex;flex-direction:column;align-items:center;gap:7px;font:10px var(--body)}.rx-conversation-members img{width:44px;height:50px;border-radius:10px;object-fit:cover}
+.rx-conversation-main{display:flex;flex-direction:column;min-width:0;min-height:0}.rx-conversation-main>header{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:24px 0}.rx-conversation-main>header button{font-size:11px;white-space:nowrap;padding:6px 12px;border:1px solid #34465a30;border-radius:16px}
+.rx-conversation-log{overflow:auto;min-height:0;flex:1;padding:5px 12px 30px 0;overscroll-behavior:contain}.rx-dialogue{display:grid;grid-template-columns:58px minmax(0,1fr);gap:15px;margin:10px 0 27px}.rx-avatar img{display:block;width:58px;height:58px;aspect-ratio:1;border-radius:12px;object-fit:contain}.rx-dialogue-copy h3{font:15px var(--body);margin:0 0 9px}.rx-bubble{padding:17px 20px;background:#dfe7dd;border-radius:5px 17px 17px 17px}.rx-dialogue:nth-child(even) .rx-bubble{background:#ecd9ca}.rx-bubble .nt-article-body p{margin:0}.rx-conversation-log .nt-article-body{font:16px/1.9 var(--body)}.rx-conversation-log figure{margin:25px 0 25px 73px}.rx-conversation-log figure img{max-width:100%;max-height:340px;object-fit:contain}.rx-conversation-log figcaption{font:12px/1.8 var(--body);text-align:center;margin-top:12px}
+@media(max-width:900px){.rx-conversation{grid-template-columns:230px minmax(0,1fr);gap:20px;padding:20px}.rx-conversation-index{padding:20px 12px}.rx-conversation h2{font-size:24px}.rx-dialogue{grid-template-columns:44px minmax(0,1fr);gap:10px}.rx-avatar img{width:44px;height:44px}.rx-conversation-log figure{margin-left:0}}
+/* Flat production pigments; ornaments occupy the existing header/edge whitespace. */
+.rx-conversation{--rx-paper:var(--edition-paper);--rx-white:var(--edition-white);--rx-ink:var(--edition-ink);--rx-pink:var(--edition-rose);--rx-peach:var(--edition-peach);--rx-mint:var(--edition-mint);--rx-yellow:var(--edition-yellow);background:var(--rx-paper);border-color:var(--edition-line);color:var(--rx-ink);box-shadow:none}
+.rx-conversation-index{background:var(--wash-peach);scrollbar-color:var(--rx-peach) var(--wash-peach);box-shadow:inset 0 5px 0 var(--rx-peach)}
+.rx-conversation-index>small,.rx-conversation-index h3{color:var(--rx-ink);opacity:1}
+.rx-conversation-index button[aria-current=step]{background:var(--wash-rose);box-shadow:inset 3px 0 0 var(--rx-pink);color:var(--rx-ink)}
+.rx-conversation-index nav button:hover{background:var(--wash-yellow)}
+.rx-conversation-index button[aria-current=step]:hover{background:var(--wash-rose)}
+.rx-conversation-main>header{position:relative}
+.rx-conversation-main>header::after{content:'';position:absolute;bottom:9px;left:0;width:100px;border-bottom:3px dotted var(--rx-pink);pointer-events:none}
+.rx-conversation-main>header small{color:var(--rx-ink);opacity:1}
+.rx-conversation-main>header button{background:var(--wash-yellow);border-color:var(--edition-line)}
+.rx-conversation-main>header button:hover{background:var(--wash-rose)}
+.rx-conversation::before{content:'FIELD NOTES / GENESIS';position:absolute;bottom:8px;right:32px;color:var(--rx-ink);font:8px/1 var(--sans);letter-spacing:.14em;pointer-events:none}
+.rx-conversation::after{content:'';position:absolute;top:9px;right:38px;width:46px;height:5px;background:var(--rx-mint);border-left:22px solid var(--rx-yellow);border-right:22px solid var(--rx-pink);pointer-events:none}
+.rx-dialogue-copy h3{color:var(--rx-ink)}
+.rx-conversation-log .rx-bubble,.rx-conversation-log .rx-dialogue:nth-child(even) .rx-bubble{background:var(--edition-white);border:0;outline:1px solid var(--rx-speaker-border,var(--edition-mint));outline-offset:-1px;box-shadow:none}
+
+.rx-conversation-log .rx-note{background:var(--wash-yellow);border-color:var(--rx-pink)}
+.rx-conversation-log{scrollbar-color:var(--rx-mint) var(--rx-paper)}
+.rx-conversation-log a{color:var(--rx-ink)}
+/* Research topics remain in the production camera's world, not a screen overlay. */
+.rx-atlas[data-study-open] .rx-contained-entries{visibility:hidden!important;pointer-events:none!important}
+.rx-atlas[data-study-open] .rx-contained-entries .nt-entry{visibility:hidden!important;pointer-events:none!important}
+.rx-atlas[data-study-open] .nt-category-title{pointer-events:none}
+.rx-atlas[data-study-open] .nt-category-title h2,.rx-atlas[data-study-open] .nt-category-intro,.rx-atlas[data-study-open] .nt-category-number,.rx-atlas[data-study-open] .ht-landmark{visibility:hidden}
+.rx-study-map{position:absolute;width:0;height:0;z-index:4;--study-color:var(--edition-mint)}
+.rx-study-links{position:absolute;overflow:visible;pointer-events:none}
+.rx-study-links path{fill:none;stroke:var(--study-color);stroke-width:2;stroke-dasharray:7 5;opacity:.65;transition:opacity var(--nt-duration) var(--nt-easing),stroke-width var(--nt-duration) var(--nt-easing)}
+.rx-study-links path.is-hovered{opacity:1;stroke-width:3;stroke-dasharray:none}
+.rx-atlas .rx-study-center.nt-entry{position:absolute!important;left:-185px!important;top:-95px!important;width:370px;min-height:190px;animation:none!important;background:#FFFEF8EB;pointer-events:auto;visibility:visible!important;border-radius:0 40px 0 0;box-shadow:5px 6px 0 #34465A0A;padding:18px 14px}
+.rx-study-center .nt-read{display:block!important;opacity:.7}
+.rx-study-node{position:absolute;width:270px;min-height:104px;padding:17px 20px;background:var(--edition-white);color:var(--edition-ink);outline:1px solid var(--study-color);outline-offset:-1px;border-radius:0 26px 0 16px;text-align:left;animation:rx-study-unfold 700ms var(--nt-easing) both;animation-delay:calc(100ms + var(--node-order)*65ms);transition:scale var(--nt-duration) var(--nt-easing);transform-origin:center;cursor:pointer}
+.rx-study-node small{font:11px/1.6 var(--sans);letter-spacing:.08em;display:block;opacity:.7}.rx-study-node small span{float:right;font-size:17px}.rx-study-node strong{display:block;font:400 23px/1.5 var(--body);margin-top:10px}
+.rx-study-node:hover,.rx-study-node:focus-visible{scale:1.04;outline-width:2px}
+.rx-study-node:active{scale:.98}
+.rx-study-label,.rx-study-caption{position:absolute;left:-185px;width:370px;white-space:normal;font:11px/1.7 var(--sans);letter-spacing:.1em;pointer-events:none;color:var(--edition-ink);opacity:.7}.rx-study-label{top:-145px}.rx-study-caption{top:130px}
+@keyframes rx-study-unfold{from{opacity:0;transform:translate(var(--from-x),var(--from-y)) scale(.9)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.rx-study-node{animation:none!important;transition:none!important}.rx-study-links path{transition:none!important}}
+/* Reversible transitions retain current progress when entrance is interrupted. */
+.rx-study-node{animation:none;opacity:.6;transform:translate(calc(var(--from-x) + var(--origin-x)),calc(var(--from-y) + var(--origin-y))) scale(.94);transition:transform 440ms var(--nt-easing),opacity 360ms var(--nt-easing),scale 200ms var(--nt-easing),outline-color 200ms var(--nt-easing),outline-width 200ms var(--nt-easing);transition-delay:var(--node-delay),var(--node-delay),0ms,0ms,0ms}
+.rx-study-map[data-expanded=true] .rx-study-node{opacity:1;transform:translate(0,0) scale(1)}
+.rx-study-map[data-expanded=false]{pointer-events:none}
+.rx-study-map[data-expanded=false] .rx-study-node{opacity:.55;transition-duration:360ms,300ms,200ms,200ms,200ms;transition-delay:calc(var(--node-delay)*.6),calc(var(--node-delay)*.6),0ms,0ms,0ms}
+.rx-atlas .rx-study-center.nt-entry{transform:translate(var(--origin-x),var(--origin-y));transition:transform 420ms var(--nt-easing)}
+.rx-study-map[data-expanded=true] .rx-study-center.nt-entry{transform:translate(0,0)}
+.rx-study-links path{transform-origin:0 0;transform:translate(var(--origin-x),var(--origin-y)) scale(.02);opacity:0;transition:transform 440ms var(--nt-easing),opacity 300ms var(--nt-easing),stroke-width 200ms var(--nt-easing);transition-delay:var(--node-delay),var(--node-delay),0ms}
+.rx-study-map[data-expanded=true] .rx-study-links path{transform:translate(0,0) scale(1);opacity:.65}
+.rx-study-map[data-expanded=true] .rx-study-links path.is-hovered{opacity:1;stroke-width:3}
+.rx-study-links path.is-hovered{stroke-dasharray:7 5}
+.rx-study-label,.rx-study-caption{opacity:0;transition:opacity 300ms var(--nt-easing)}
+.rx-study-map[data-expanded=true] .rx-study-label,.rx-study-map[data-expanded=true] .rx-study-caption{opacity:.7}
+@media(prefers-reduced-motion:reduce){.rx-study-map *, .rx-atlas .rx-study-center.nt-entry{transition:none!important}}
+
+.rx-study-map[data-exiting=true] .rx-study-node{opacity:0}
+.rx-study-center .nt-entry-copy>strong{font-size:32px;transition:font-size 420ms var(--nt-easing)}
+.rx-study-map[data-expanded=true] .rx-study-center .nt-entry-copy>strong{font-size:40px}
+.rx-study-center .nt-entry-description{font-size:16px;transition:font-size 420ms var(--nt-easing)}
+.rx-study-map[data-expanded=true] .rx-study-center .nt-entry-description{font-size:20px}
+.rx-study-center .nt-title-en{font-size:14px;transition:font-size 420ms var(--nt-easing)}
+.rx-study-map[data-expanded=true] .rx-study-center .nt-title-en{font-size:16px}
+/* Fold first, then hand the scene back while the shared camera settles. */
+.rx-study-map[data-exiting=true] .rx-study-node{transform:translate(var(--from-x),var(--from-y)) scale(.94);opacity:0;transition-duration:260ms,240ms,200ms,200ms,200ms;transition-delay:calc(var(--node-delay)*.35),calc(var(--node-delay)*.35),0ms,0ms,0ms}
+.rx-study-map[data-exiting=true] .rx-study-links path{transform:scale(.02);opacity:0;transition-duration:260ms,240ms,200ms;transition-delay:calc(var(--node-delay)*.35),calc(var(--node-delay)*.35),0ms}
+.rx-atlas .rx-study-map[data-exit-stage=fold] .rx-study-center.nt-entry{transform:var(--exit-center-transform);transition:none}
+.rx-atlas .rx-study-map[data-exiting=true] .rx-study-center.nt-entry{transition-duration:400ms;opacity:1}
+.rx-atlas .rx-study-map[data-exit-stage=handoff] .rx-study-center.nt-entry{opacity:0;transition:opacity 180ms var(--nt-easing)}
+.rx-atlas[data-study-open] .rx-contained-entries{opacity:0;transition:opacity 180ms var(--nt-easing)}
+.rx-atlas[data-study-returning] .nt-category[data-expanded=true] .rx-contained-entries{visibility:visible!important;opacity:1;pointer-events:none!important}
+body .rx-atlas[data-study-returning] .nt-category[data-expanded=true] .rx-contained-entries .nt-entry{visibility:visible!important;animation:none!important;pointer-events:none!important}
+.rx-atlas[data-study-open] .nt-category-title h2,.rx-atlas[data-study-open] .nt-category-intro,.rx-atlas[data-study-open] .nt-category-number,.rx-atlas[data-study-open] .ht-landmark{opacity:0;transition:opacity 180ms var(--nt-easing)}
+.rx-atlas[data-study-returning] .nt-category[data-expanded=true] :is(.nt-category-title h2,.nt-category-intro,.nt-category-number,.ht-landmark){visibility:visible;opacity:1}
+/* The original cards have already arrived during the handoff; do not replay
+   their category entrance when the temporary map is finally unmounted. */
+body .rx-atlas[data-study-restored] .nt-category[data-expanded=true] .rx-contained-entries .nt-entry{animation:none!important}
+/* Reading details, scoped to the conversation notebook. */
+.rx-conversation{border-radius:0 36px 0 36px}
+.rx-conversation-log .rx-bubble{width:fit-content;max-width:min(100%,58ch);box-sizing:border-box;overflow-wrap:anywhere}
+.rx-conversation-index nav[aria-label="研究章節"]{position:relative;padding-left:16px;gap:8px}
+.rx-conversation-index nav[aria-label="研究章節"]::before{content:'';position:absolute;left:3px;top:22px;bottom:22px;width:1px;background:var(--edition-line);pointer-events:none}
+.rx-conversation-index nav[aria-label="研究章節"] button{position:relative;display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;align-items:baseline;padding:10px 9px;border-radius:0 14px 0 10px;transition:background-color 220ms var(--edition-ease),color 220ms var(--edition-ease),box-shadow 220ms var(--edition-ease)}
+.rx-conversation-index nav[aria-label="研究章節"] button::before{content:'';position:absolute;left:-16px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--edition-peach);outline:2px solid var(--wash-peach);transition:background-color 220ms var(--edition-ease),scale 220ms var(--edition-ease);pointer-events:none}
+.rx-conversation-index nav[aria-label="研究章節"] button[aria-current=step]{box-shadow:inset 3px 0 0 var(--edition-rose);background:var(--wash-rose)}
+.rx-conversation-index nav[aria-label="研究章節"] button[aria-current=step]::before,.rx-conversation-index nav[aria-label="研究章節"] button:hover::before{background:var(--edition-rose);scale:1.15}
+.rx-directory-number{font:11px/1.7 var(--sans);letter-spacing:.08em;opacity:.65}.rx-directory-title{line-height:1.7}.rx-conversation-index button[aria-current=step] .rx-directory-number{opacity:1}
+.rx-conversation-index .rx-members-heading{position:relative;border-top:1px solid var(--edition-line);padding-top:20px;margin:26px 0 16px;display:flex;flex-direction:column;gap:7px}
+.rx-members-heading::before{content:'';position:absolute;top:-2px;left:0;width:38px;height:3px;background:var(--edition-mint)}
+.rx-conversation-index .rx-members-heading small{font-size:9px;letter-spacing:.12em;opacity:.7}
+.rx-conversation-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.rx-conversation-members>div{display:block;aspect-ratio:1;min-width:0;overflow:hidden;border-radius:12px;background:var(--edition-white);outline:1px solid var(--edition-line);outline-offset:-1px}
+.rx-conversation-members img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:1;border-radius:inherit}
+.rx-conversation-main>header::before{content:'';position:absolute;right:110px;top:16px;width:22px;height:22px;border:1px solid var(--edition-mint);transform:rotate(12deg);pointer-events:none}
+.rx-reading-pagination{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:35px;padding-top:22px;border-top:1px solid var(--edition-line)}
+.rx-reading-pagination button{display:flex;flex-direction:column;gap:8px;text-align:left;padding:12px 14px;border-radius:0 16px 0 12px;background:var(--edition-white);outline:1px solid var(--edition-line);outline-offset:-1px;transition:background-color 220ms var(--edition-ease)}
+.rx-reading-pagination button:hover{background:var(--wash-peach)}.rx-reading-pagination small{font-size:10px;letter-spacing:.08em}.rx-reading-pagination span{font:14px/1.8 var(--body)}
+.rx-reading-pagination .rx-next-chapter{grid-column:2;text-align:right;align-items:flex-end}
+@media(prefers-reduced-motion:reduce){.rx-conversation-index nav[aria-label="研究章節"] button,.rx-conversation-index nav[aria-label="研究章節"] button::before,.rx-reading-pagination button{transition:none!important}}
+.rx-conversation-index nav[aria-label="研究章節"]{gap:4px}
+.rx-conversation-index nav[aria-label="研究章節"] button{padding-block:7px}
+.rx-conversation-index nav[aria-label="研究章節"] button::before{top:17px}
+.rx-conversation-index .rx-members-heading{margin-top:22px;margin-bottom:14px;padding-top:16px}
+/* Members are a compact accessory to the chapter directory. */
+.rx-conversation-members{grid-template-columns:repeat(2,68px);gap:12px;width:fit-content}
+.rx-conversation-members .rx-member-avatar{display:block;width:68px;aspect-ratio:1;padding:0;border:0;border-radius:11px;overflow:hidden;background:var(--edition-white);outline:none;cursor:pointer;transition:transform 220ms var(--edition-ease)}
+.rx-conversation-members .rx-member-avatar:hover,.rx-conversation-members .rx-member-avatar:focus-visible{transform:translateY(-3px);outline-color:var(--edition-rose)}
+.rx-conversation-members .rx-member-avatar:active{transform:scale(.97)}
+.rx-member-profile{box-sizing:border-box;width:min(540px,88vw);max-height:76dvh;padding:24px;border:1px solid var(--edition-line);border-radius:0 26px 0 26px;background:var(--edition-paper);color:var(--edition-ink);overflow:auto;animation:rx-member-enter 180ms var(--edition-ease) both}
+.rx-member-profile::backdrop{background:#FDF9EE99}
+.rx-member-profile.is-closing{animation:rx-member-leave 180ms var(--edition-ease) both}
+.rx-member-profile header{display:flex;align-items:center;justify-content:space-between;gap:12px;font:9px var(--sans)}
+.rx-member-profile header button{font:10px var(--sans);color:inherit;border:1px solid var(--edition-line);border-radius:14px;background:var(--wash-peach);padding:8px 12px;cursor:pointer}
+.rx-member-summary{display:grid;grid-template-columns:92px minmax(0,1fr);gap:22px;align-items:start;margin:25px 0 20px}
+.rx-member-summary img{width:92px;height:92px;object-fit:contain;border-radius:12px;background:var(--edition-white)}
+.rx-member-summary h2{font:400 25px/1.4 var(--body);margin:0 0 8px}.rx-member-summary p{font:12px/1.8 var(--body);margin:6px 0}
+.rx-member-biography{border-top:1px solid var(--edition-line);padding-top:12px}.rx-member-biography .nt-article-body{font:14px/2 var(--body)}
+@keyframes rx-member-enter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rx-member-leave{from{opacity:1;transform:none}to{opacity:0;transform:translateY(5px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.rx-member-profile,.rx-member-profile.is-closing{animation:none}.rx-conversation-members .rx-member-avatar{transition:none}}
+/* Fixed notebook footers; only the chapter directory and reading body scroll. */
+.rx-conversation-index{display:flex;flex-direction:column;overflow:hidden}
+.rx-conversation-index>small,.rx-conversation-index>h2,.rx-conversation-index>p{flex-shrink:0}
+.rx-conversation-index nav[aria-label="研究章節"]{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:2px;padding-bottom:8px}
+.rx-members-footer{flex:0 0 auto;margin-top:auto;padding-top:18px}
+.rx-conversation-index .rx-members-footer .rx-members-heading{margin-top:0}
+.rx-conversation-main>header{flex-shrink:0}
+.rx-conversation-main>.rx-conversation-log{flex:1;min-height:0}
+.rx-conversation-main>.rx-reading-pagination{flex:0 0 100px;box-sizing:border-box;margin-top:18px;padding-top:16px;align-content:start;min-height:100px}
+/* Sources share the fixed footer, below chapter navigation. */
+.rx-reading-footer{flex:0 0 auto;margin-top:18px;min-height:128px}
+.rx-reading-footer>.rx-reading-pagination{box-sizing:border-box;margin:0;min-height:100px;padding-top:16px;align-content:start}
+.rx-fixed-sources{margin-top:8px;font:11px/1.7 var(--body)}
+.rx-fixed-sources summary{cursor:pointer;width:fit-content}
+.rx-fixed-sources>div{max-height:110px;overflow-y:auto;overscroll-behavior:contain;padding-top:6px}
+.rx-fixed-sources .nt-article-body{font:12px/1.8 var(--body)}
+/* Original incremental-reading arrival. */
+.rx-reveal-block{animation:rx-reading-arrive 250ms ease-out both}
+@keyframes rx-reading-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.rx-show-all .rx-reveal-block{animation:none}
+.rx-conversation-log .rx-continue-hint{display:block;margin:24px auto 8px;padding:8px 12px;color:var(--edition-ink);background:none;font:11px/1.8 var(--body);letter-spacing:.04em;opacity:.65;cursor:pointer}
+.rx-conversation-log .rx-continue-hint:disabled{cursor:default}
+.rx-playback-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;font:10px/1.6 var(--sans);color:var(--edition-ink)}
+.rx-playback-controls button{font:11px/1.6 var(--body);background:var(--wash-peach);border:1px solid var(--edition-line);border-radius:12px;padding:4px 12px}
+.rx-playback-controls button:disabled{opacity:.4;cursor:default}
+@media(prefers-reduced-motion:reduce){.rx-reveal-block{animation:none}}
+/* The hint occupies the existing fixed playback row, outside the scrolling log. */
+.rx-playback-controls .rx-continue-hint{flex:1;min-width:0;text-align:center;white-space:nowrap;margin:0;padding:4px 8px;border:0;background:none;border-radius:0;font:11px/1.6 var(--body);letter-spacing:.02em;opacity:.65;cursor:pointer}
+.rx-playback-controls .rx-continue-hint:disabled{opacity:.65;cursor:default}
+.rx-playback-controls>span,.rx-playback-controls>button:last-child{flex-shrink:0}
+.rx-playback-controls{display:grid;grid-template-columns:90px minmax(0,1fr) 84px}
+.rx-playback-controls .rx-continue-hint{width:100%;box-sizing:border-box}
+.rx-conversation-log .rx-narration{margin:24px 0 30px;text-align:center}
+.rx-conversation-log .rx-narration .nt-article-body{color:#687582;font-size:calc(16px * .8)}
+.rx-conversation-log .rx-narration .nt-article-body p{margin:0;font-size:inherit}
+
+/* Every topic is visible after category focus; pack within, rather than scroll
+   or let cards escape the fixed surface. */
+.rx-atlas .rx-contained-entries{display:block;overflow:hidden;padding:0;scrollbar-width:none}
+.rx-fit-topic-grid{position:absolute;top:20px;display:grid;column-gap:48px;row-gap:36px;align-items:start;transform-origin:top left}
+body .rx-atlas .nt-category[data-expanded=true] .rx-fit-topic-grid>.nt-entry{visibility:visible;pointer-events:auto;animation:nt-arrive 1100ms var(--nt-easing) both;animation-delay:calc(250ms + var(--nt-entry-order)*110ms)}
+body .rx-atlas .nt-category[data-expanded=false] .rx-fit-topic-grid>.nt-entry{visibility:hidden;pointer-events:none;animation:none}
+body .rx-atlas[data-study-returning] .nt-category[data-expanded=true] .rx-fit-topic-grid>.nt-entry,body .rx-atlas[data-study-restored] .nt-category[data-expanded=true] .rx-fit-topic-grid>.nt-entry{animation:none!important}
+@media(prefers-reduced-motion:reduce){body .rx-atlas .nt-category[data-expanded=true] .rx-fit-topic-grid>.nt-entry{animation:none!important}}
+/* Keep header ornaments out of the packed topic surface. All interactive cards
+   share one foreground layer, independent of their internal scaling. */
+.rx-atlas .nt-category[data-expanded=true] .rx-contained-entries{z-index:3}
+.rx-atlas .nt-category[data-expanded=true] .nt-category-title{z-index:1}
+.rx-atlas .nt-category[data-expanded=true] .nt-title-decoration-art{scale:.38;transform-origin:100% 0}
+.rx-atlas .nt-category[data-expanded=true] .nt-title-decoration{right:0;top:10px;opacity:.65}
+.rx-atlas.human-test .nt-category[data-expanded=true] .ht-diagram{left:auto;right:0;top:12px;bottom:auto;width:180px;height:180px;opacity:.45;z-index:0}
+.rx-atlas.human-test .nt-category[data-expanded=true] .ht-pattern{left:-20px;top:70px;width:130px;height:170px;opacity:.16;z-index:0}
+.rx-atlas .nt-category :is(.nt-title-decoration,.nt-category-circle,.ht-diagram,.ht-pattern,.ht-landmark),
+.rx-atlas .nt-category :is(.nt-title-decoration,.nt-category-circle,.ht-diagram,.ht-pattern,.ht-landmark) *{pointer-events:none}
+
+/* Position-only correction after restoring the pre-icon-adjustment layout. */
+.rx-atlas .nt-category[data-expanded=true] .nt-title-decoration{right:12px;top:0}
+.rx-atlas.human-test .nt-category[data-expanded=true] .ht-diagram{right:12px;top:0}
+/* Icon-only adjustment: no changes to headings, containers or topic layout. */
+.rx-atlas .nt-category[data-expanded=true] .nt-title-decoration{right:140px;top:8px;opacity:1}
+.rx-atlas .nt-category[data-expanded=true] .nt-title-decoration-art{scale:.44;opacity:1}
+.rx-atlas.human-test .nt-category[data-expanded=true] .ht-diagram{left:460px;right:auto;top:110px;width:210px;height:210px;opacity:1}
+.rx-atlas.human-test .nt-category[data-expanded=true] .ht-diagram svg{opacity:1}
+
+/* Social Issues: fixed three-column, two-row member grid. */
+.rx-conversation-members[data-research-record="social-issues"]{display:grid;grid-template-columns:repeat(3,68px);width:max-content;max-width:none}
+
+/* One continuous, non-scrolling roleplay area within the existing reading log. */
+.rx-conversation-log .rx-roleplay{box-sizing:border-box;width:100%;min-width:0;padding:20px 16px;margin:20px 0;background:color-mix(in srgb,var(--edition-paper) 95%,var(--edition-ink));border:0;border-radius:0;box-shadow:none}
+.rx-conversation-log .rx-source-credit{margin:28px 0 8px}
+.rx-conversation-log .rx-source-credit .nt-article-body,.rx-conversation-log .rx-source-credit .nt-article-body p{font-size:12.8px}

@@ -1,6 +1,7 @@
 import React, { forwardRef, useLayoutEffect, useImperativeHandle, useRef } from 'react'
 import { HISTORY as C } from './config'
 import { avoidTitle, squareLayout, squarePose } from './squareLayout'
+import { PORTRAIT_GATE } from '../../lib/portraitGate'
 import './historySquares.css'
 
 const sources = Object.values(import.meta.glob('../../../Art/IntroScreen/square/*.PNG', { eager: true, query: '?url', import: 'default' }))
@@ -10,7 +11,7 @@ export default forwardRef(function HistorySquares({ particles = defaultParticles
   useImperativeHandle(ref, () => ({ update: geometry => { lastGeometry.current = geometry; engine.current?.update(geometry) } }), [])
   // Synchronous cleanup prevents a last RAF painting detached image refs.
   useLayoutEffect(() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)'), portrait = matchMedia(PORTRAIT_GATE)
     let geometry = lastGeometry.current, frame = 0, previous = 0, elapsed = 0, disposed = false
     const baseline = C.squares.referenceViewportHeight / C.height
     // Reserve the original title area, controls and subtitle; no square over text.
@@ -37,18 +38,19 @@ export default forwardRef(function HistorySquares({ particles = defaultParticles
     }
     function tick(now) {
       frame=0
-      if(disposed||document.hidden||reduced.matches||!geometry) return
+      if(disposed||document.hidden||portrait.matches||reduced.matches||!geometry) return
       const dt=previous?Math.min(now-previous,32):0
       previous=now; elapsed+=dt*(geometry.speedMultiplier ?? 1); paint(); start()
     }
-    function start() { if(!disposed&&!frame&&!document.hidden&&!reduced.matches&&geometry) frame=requestAnimationFrame(tick) }
-    function visibility() { previous=0; if(document.hidden){cancelAnimationFrame(frame);frame=0}else start() }
+    function start() { if(!disposed&&!frame&&!document.hidden&&!portrait.matches&&!reduced.matches&&geometry) frame=requestAnimationFrame(tick) }
+    function visibility() { previous=0; if(document.hidden||portrait.matches){cancelAnimationFrame(frame);frame=0}else start() }
     function preference() { cancelAnimationFrame(frame);frame=0;previous=0;paint();start() }
     engine.current={update(next){geometry=next;paint();start()}}
     paint(); start()
+    portrait.addEventListener('change',visibility)
     document.addEventListener('visibilitychange',visibility)
     reduced.addEventListener('change',preference)
-    return()=>{disposed=true;cancelAnimationFrame(frame);engine.current=null;document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference)}
+    return()=>{disposed=true;cancelAnimationFrame(frame);engine.current=null;portrait.removeEventListener('change',visibility);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference)}
   },[particles])
   return <div className="history-floating-squares" aria-hidden="true" style={{opacity:C.squares.opacity}}>
     {particles.map(p=><img key={p.id} ref={node=>{nodes.current[p.id]=node}} data-square={p.id} src={sources[p.src]} alt="" decoding="async" fetchPriority="low" draggable="false"/>)}

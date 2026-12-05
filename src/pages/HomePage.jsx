@@ -4,6 +4,7 @@ import HomeCharacters from '../components/main/HomeCharacters'
 import HomePuzzleGallery from '../components/main/HomePuzzleGallery'
 import HomeWishbox from '../components/main/HomeWishbox'
 import HomeAuthor from '../components/main/HomeAuthor'
+import HomeCredits from '../components/main/HomeCredits'
 import HomeHistory from '../components/main/HomeHistory'
 import Header from '../components/Header'
 import HeroSection from '../components/HeroSection'
@@ -27,6 +28,7 @@ export default function HomePage({ onMounted, onNavigate, onTool, onHome, onInde
           <HomePuzzleGallery selectedId={puzzleArtwork} onSelect={onPuzzleSelect} onEnter={onPuzzleEnter} />
           <HomeWishbox />
           <HomeAuthor />
+          <HomeCredits />
         </main>
         <Footer textEditable={true} />
   </>

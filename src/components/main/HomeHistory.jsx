@@ -1,3 +1,4 @@
+import HomeChapter from './HomeChapter'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HISTORY_RECORDS } from './historyArchive/data'
 import { makeStripLayout, maskHit, nearestRecord } from './historyArchive/layout'
@@ -216,5 +217,5 @@ export default function HomeHistory() {
       </div>
     </dialog>
     {notice&&<p className="hh-load-error" role="alert">{notice}</p>}
-  </section>
+  <HomeChapter chapter="chronicles" edge /></section>
 }

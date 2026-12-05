@@ -75,10 +75,10 @@ export default function useResearchCamera(bounds, minimumScale = CAMERA.minScale
   const locate = useCallback((point, scale, fraction = .5, options) => { intent.current = { type: 'point', point, scale, fraction }; center(point, scale, fraction, true, options) }, [center])
   const interrupt = useCallback(() => { stop(); intent.current = { type: 'free' } }, [stop])
   const snapshot = useCallback(() => { const v = target.current; return { x: (size.current.width / 2 - v.x) / v.scale, y: (size.current.height / 2 - v.y) / v.scale, scale: v.scale, intent: intent.current } }, [])
-  const restore = useCallback(saved => {
+  const restore = useCallback((saved, options) => {
     intent.current = saved.intent
-    if (saved.intent.type === 'fit') { const fitted = fittedView(saved.intent.bounds, size.current, 30, CAMERA.categoryScale); center(fitted.point, fitted.scale) }
-    else center(saved, saved.scale)
+    if (saved.intent.type === 'fit') { const fitted = fittedView(saved.intent.bounds, size.current, 30, CAMERA.categoryScale); center(fitted.point, fitted.scale, .5, true, options) }
+    else center(saved, saved.scale, .5, true, options)
   }, [center])
   const zoom = useCallback((factor, anchor) => {
     intent.current = { type: 'free' }

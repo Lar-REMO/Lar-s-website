@@ -1,3 +1,4 @@
+import HomeChapter from './HomeChapter'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import wishImage from '../../../Art/Main-art/wish-REMO.png'
@@ -71,5 +72,5 @@ export default function HomeWishbox() {
       <p className="wish-postmark">FROM EARTH, WITH A LITTLE HOPE.</p>
     </motion.div>
     <span className="wish-end-mark" aria-hidden="true">✦</span>
-  </section>
+  <HomeChapter chapter="wishbox" edge /></section>
 }

@@ -9,3 +9,268 @@
      for its opening text in a short viewport. Enlarged viewing is unchanged. */
   .pg-art-scroll:not(.is-enlarged) .pg-collected-art > img { max-height:26svh; }
 }
+
+/* The story circle follows the contained artboard, not the viewport width.
+   Keep its type in the same coordinate space without the desktop 18px floor. */
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  body .comic-intro .story-copy.story-copy--foreground .story-narration {
+    font-size: clamp(13px, calc(var(--story-circle-size) * .04), 17px) !important;
+    line-height: 1.9 !important;
+  }
+  .comic-intro .story-copy-content { gap: calc(var(--story-circle-size) * .028); }
+  .comic-intro .story-copy .edition-story-page-label > span {
+    font-size: clamp(8px, calc(var(--story-circle-size) * .024), 10px) !important;
+    line-height: 1.2;
+  }
+}
+
+/* Reading and controls have screen-space sizes. The illustration/model worlds
+   keep the existing reference geometry, fonts, and animation transforms. */
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  /* Shared research drawer and its fixed launcher. */
+  .edition-navigation { right:10px; bottom:10px; gap:8px; }
+  .edition-navigation > button { min-height:36px; padding:7px 12px; font-size:13px; }
+  .edition-navigation > span { font-size:11px; }
+  .edition-index { width:min(420px,92vw); padding:18px 22px; }
+  .edition-index header button,.edition-index footer button { min-height:36px; font-size:13px; }
+  .edition-index h2 { font-size:26px; margin:18px 0 12px; }
+  .edition-index h2 em { font-size:22px; }
+  .edition-index > p { font-size:14px; line-height:1.8; }
+  .edition-index .edition-index-tool { gap:14px; min-height:60px; padding:12px 0; }
+  .edition-index .edition-index-tool img { width:44px; height:44px; }
+  .edition-index .edition-index-tool strong { font-size:17px; margin:4px 0; }
+  .edition-index .edition-index-tool small { font-size:10px; }
+  .edition-index .edition-index-tool p { font-size:13px; line-height:1.6; }
+  .edition-index footer { padding:12px 0; gap:8px 18px; }
+
+  /* Research desk: the original title/art stays in place; only the list scrolls. */
+  .edition-lab-index nav button { min-height:44px; gap:8px; padding:6px; }
+  .edition-lab-index nav strong { font-size:14px; margin-top:3px; }
+  .edition-lab-index nav small { font-size:10px; line-height:1.3; }
+  .edition-lab-documents > button,.edition-object-list button { min-height:36px; font-size:13px; }
+  .edition-object-list summary { min-height:36px; font-size:12px; padding:8px; }
+  .big-test-navigation button,.big-test-title-bar button { min-height:36px; min-width:44px; font-size:13px; }
+  .big-test-letter-body,.big-test-letter-list,.big-test-document-copy { font-size:15px; line-height:1.8; }
+  .big-test-letter-body p,.big-test-document-copy p { font-size:15px; line-height:1.8; }
+  .big-test-letter-pagination button,.big-test-document-panel button { min-height:36px; font-size:13px; }
+
+  /* Atlases: reserve real space for the header/footer, and let prose scroll. */
+  .natural-test .nt-header { height:72px; min-height:72px; padding:8px 14px; gap:12px; }
+  .natural-test .nt-heading h1 { font-size:clamp(20px,2.8vw,28px); }
+  .natural-test .nt-heading p { font-size:11px; margin-top:4px; }
+  .natural-test .nt-back,.natural-test .nt-category-navigation > button { min-height:36px; padding:7px 10px; font-size:13px; }
+  .natural-test .nt-viewport { top:72px; bottom:52px; }
+  .natural-test .nt-controls { height:52px; padding:6px 154px 6px 14px; gap:10px; }
+  .natural-test .nt-controls > p { font-size:11px; line-height:1.4; }
+  .natural-test .nt-controls button { min-height:36px; padding:6px 9px; font-size:12px; white-space:nowrap; }
+  .natural-test .nt-category-menu { top:calc(100% + 8px); width:min(320px,calc(100vw - 28px)); max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain; padding:8px; }
+  .natural-test .nt-category-menu button { min-height:44px; padding:9px; font-size:14px; }
+  .natural-test .nt-category-menu .nt-title-en { font-size:11px; }
+  .natural-test .nt-reading { top:72px; bottom:52px; width:clamp(320px,42vw,620px); }
+  .natural-test .nt-reading-top { padding:8px 14px; font-size:11px; }
+  .natural-test .nt-reading-top button { min-height:36px; padding:6px 10px; font-size:12px; }
+  .natural-test .nt-reading-scroll { padding:10px 18px 24px; }
+  .natural-test .nt-reading h2 { font-size:26px; margin:14px 0 8px; }
+  .natural-test .nt-reading .nt-subtitle { font-size:12px; margin-bottom:18px; }
+  .natural-test .nt-article-body { font-size:16px; line-height:1.9; }
+  .natural-test .nt-article-body :is(h2,h3) { font-size:21px; line-height:1.5; }
+  .natural-test .nt-article-body :is(h4,h5,h6) { font-size:17px; line-height:1.6; }
+  .natural-test .nt-article-body :is(p,li) { font-size:inherit; }
+  .natural-test .nt-sources { font-size:13px; line-height:1.8; }
+  .natural-test .research-photo-info { width:28px; height:28px; font-size:18px; }
+
+  /* Celestial notes and story dialogs, independent of the model canvas. */
+  .gt-page .gt-header button,.gt-page .gt-body-picker :is(button,select) { min-height:36px; padding:6px 10px; font-size:13px; }
+  .gt-page .gt-body-picker { gap:6px; font-size:12px; }
+  .gt-page .gt-body-picker select { max-width:145px; }
+  .gt-page .gt-notes { top:76px; bottom:56px; width:clamp(270px,38vw,530px) !important; min-width:0; padding:16px; }
+  .gt-page .gt-notes p { font-size:15px; line-height:1.8; }
+  .gt-page .gt-notes h2 { font-size:26px; }
+  .gt-page .gt-notes h3 { font-size:18px; }
+  .gt-page .gt-science-facts { font-size:14px; line-height:1.7; }
+  .gt-page .gt-science-sources,.gt-page .gt-science-sources-list { font-size:13px; line-height:1.7; }
+  .gt-page .gt-continent-list button,.gt-page .gt-chapters button { min-height:36px; padding:7px 10px; font-size:13px; }
+  .gt-page .gt-story-dialog { padding:14px 20px; }
+  .gt-page .gt-story-dialog header,.gt-page .gt-story-dialog button { min-height:36px; font-size:13px; }
+  .gt-page .gt-story-dialog h2 { font-size:24px; }
+  .gt-page .gt-story-dialog .gt-bubble { font-size:16px; line-height:1.75; padding:10px 14px; }
+  .gt-page .gt-dialogue h3 { font-size:14px; }
+
+  /* Telescope: readable dialogue/log without enlarging the Live2D artwork. */
+  body .telescope-test .tt-header { top:0 !important; }
+  .telescope-test .tt-header button { min-height:36px; padding:7px 10px; font-size:13px; }
+  .telescope-test .tt-header h1 { font-size:clamp(20px,2.8vw,28px); }
+  .telescope-test .tt-modes { gap:12px; }
+  .telescope-test .tt-modes button { min-width:76px; min-height:36px; padding:6px 12px; font-size:13px; }
+  .telescope-test .tt-map-status { font-size:12px; }
+  .telescope-test .tt-attribution { font-size:10px; }
+  .telescope-test .tt-mentor-stage .tt-observation-tools .tt-observation-dot { width:36px; height:36px; font-size:20px; }
+  .telescope-test .tt-observation-dot small { top:calc(100% + 5px); font-size:11px; }
+  body .telescope-test .tt-layout .tt-mentor { gap:8px; padding-bottom:0; }
+  body .telescope-test .tt-layout .tt-mentor::after { display:none !important; }
+  body .telescope-test .tt-mentor .tt-dialogue-bubble { flex:1 1 auto; min-height:64px; max-height:none; padding:12px 16px 26px; overflow-y:auto; touch-action:pan-y; font-size:15px; line-height:1.8; }
+  .telescope-test .tt-dialogue-next { font-size:11px; }
+  body .telescope-test .tt-compass { flex:none; font-size:12px; }
+  body .telescope-test .tt-compass > span:last-child { font-size:11px; }
+  .telescope-test .tt-drawer { width:min(480px,94vw); padding:16px 20px; }
+  .telescope-test .tt-drawer h2 { font-size:24px; }
+  .telescope-test .tt-drawer button { min-height:36px; padding:7px 10px; font-size:13px; }
+  .telescope-test .tt-tabs { gap:8px; margin:18px 0; }
+  .telescope-test .tt-drawer input { font-size:16px; min-height:40px; }
+  .telescope-test .tt-drawer p,.telescope-test .tt-drawer .tt-recommendation-intro { font-size:15px; line-height:1.8; }
+  .telescope-test .tt-drawer .tt-recommendation-character,.telescope-test .tt-drawer .tt-recommendation-english { font-size:12px; }
+  .telescope-test .tt-drawer .tt-recommendation-heading h4 { font-size:19px; }
+  .telescope-test .tt-recommendation-quote { font-size:15px; }
+  .telescope-test .tt-recommendation-visit > div { font-size:13px; grid-template-columns:64px minmax(0,1fr); }
+  .telescope-test .tt-recommendation-actions { flex-wrap:wrap; }
+  .telescope-test .tt-drawer .tt-recommendation-actions button,.telescope-test .tt-recommendation-actions > a { min-height:36px; font-size:13px; display:inline-flex; align-items:center; }
+
+  /* Favorites: a two-row toolbar leaves the cards/dialogue their own space. */
+  .ball-test .ball-header { height:96px; padding:8px 16px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 14px; }
+  .ball-test .ball-header h1 { font-size:clamp(20px,3vw,28px); }
+  .ball-test .ball-header-tools { grid-column:1 / -1; display:flex; gap:8px; min-width:0; }
+  .ball-test .ball-header nav { display:flex; gap:4px; overflow-x:auto; min-width:0; }
+  .ball-test .ball-header button { min-width:36px; min-height:36px; padding:6px 9px; font-size:12px; flex-shrink:0; }
+  .ball-test .ball-stage { top:96px; }
+  .ball-test .ball-arrow { min-height:32px; padding:5px 10px; font-size:12px; }
+  .ball-test .ball-dialogue { min-height:96px; padding:10px 14px; }
+  body .ball-test .ball-character-dialogue .ball-character-dialogue-text { font-size:15px; line-height:1.65; }
+  .ball-test .ball-speaker { font-size:17px; }
+  .ball-test .ball-dialogue-next { font-size:11px; }
+  .ball-test .ball-work-dialog { max-height:calc(100dvh - 20px); }
+  .ball-test .ball-work-dialog button { min-height:36px; font-size:13px; }
+  .ball-test .ball-work-scroll { font-size:15px; padding:16px; gap:16px; }
+  .ball-test .ball-work-markdown { font-size:16px; line-height:1.8; }
+  .ball-test .ball-work-markdown-title { font-size:26px; }
+  .ball-test .ball-work-markdown h3 { font-size:21px; }
+  .ball-test .ball-work-facts,.ball-test .ball-music-facts { font-size:14px; }
+  .ball-test .ball-work-release-year,.ball-test .ball-poster-rights { font-size:12px; }
+  .ball-test .ball-index-filters :is(input,select) { min-height:40px; font-size:16px; }
+  .ball-test .ball-index-filters label,.ball-test .ball-index-result-count { font-size:13px; }
+  .ball-test .ball-index-list button { min-height:42px; font-size:15px; }
+  .ball-test .ball-index-list button small { font-size:12px; }
+
+  /* Personnel files: preserve the portrait column; the prose owns its scroll. */
+  .cw-page .cw-header-actions button { min-height:36px; padding:6px 12px; font-size:13px; }
+  .cw-file { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); }
+  .cw-file .cw-file-paper { max-height:calc(100dvh - 26px); }
+  .cw-file .cw-file-header,.cw-file .cw-file-footer { padding:6px 16px; }
+  .cw-file .cw-file-header > span { font-size:10px; }
+  .cw-file .cw-close { min-height:36px; font-size:13px !important; }
+  .cw-file .cw-file-footer button { min-height:36px; padding:6px 8px; font-size:13px; }
+  .cw-file .cw-file-copy { padding:12px 18px; }
+  .cw-file .cw-file-copy h2 { font-size:26px; }
+  .cw-file .cw-file-visual { min-height:0; padding:32px 16px 12px; }
+  .cw-file .cw-file-visual figure { width:min(100%,calc(100dvh - 160px)); }
+  .cw-file .cw-facts dt,.cw-file .cw-file-section h3,.cw-file .cw-biography h3 { font-size:14px; }
+  .cw-file .cw-facts dd,.cw-file .cw-file-section p,.cw-file .cw-biography-text p { font-size:15px; line-height:1.8; }
+  .cw-file .cw-file-section { grid-template-columns:86px minmax(0,1fr); }
+  .cw-file .cw-file-section small,.cw-file .cw-facts dt small { font-size:10px; }
+
+  /* Puzzle: scroll the toolbar rather than stealing the short canvas's height. */
+  body .pg-game { padding:10px 14px; }
+  .pg-game .pg-game-header { gap:10px; }
+  .pg-game .pg-back { min-height:36px; padding:6px 10px; font-size:13px; }
+  .pg-game .pg-game-identity h1 { font-size:24px; }
+  .pg-game .pg-game-identity p,.pg-game .pg-game-progress small { font-size:12px; }
+  .pg-game .pg-toolbar { flex-wrap:nowrap; overflow-x:auto; touch-action:pan-x; padding:8px 0; gap:8px; scrollbar-width:thin; }
+  .pg-game .pg-tool-cluster { flex-shrink:0; gap:8px; }
+  .pg-game .pg-toolbar :is(button,select) { min-height:36px; padding:6px 8px; font-size:12px; }
+  .pg-game .pg-difficulty > span { font-size:11px; }
+  .pg-game .pg-table-wrap { min-height:80px; }
+  .pg-game .pg-game-footer { min-height:36px; gap:10px; }
+  .pg-game .pg-game-footer > p,.pg-game .pg-save,.pg-game .pg-help { font-size:12px; line-height:1.5; }
+  .pg-game .pg-help summary { min-height:32px; display:flex; align-items:center; }
+  .pg-preview button { min-width:32px; min-height:32px; font-size:18px; }
+  .pg-dialog-paper :is(p,li) { font-size:15px; line-height:1.8; }
+  .pg-dialog-paper button { min-height:36px; font-size:13px; }
+
+  /* Weather has a native scrolling page; keep every potion and canvas intact. */
+  .wp-page .wp-back-nav > button { min-width:44px; min-height:36px; padding:6px 10px; font-size:13px; }
+  .wp-page .wp-lead,.wp-page .wp-description { font-size:14px; line-height:1.85; }
+  .wp-page .wp-margin-note p,.wp-page .wp-chapter span { font-size:12px; line-height:1.8; }
+  .wp-page .wp-letter-reopen,.wp-page .wp-lower-controls button { min-height:36px; padding:7px; font-size:13px; }
+  .wp-page .wp-potions button { min-height:44px; font-size:13px; }
+  .wp-page .wp-potions button > span { font-size:13px; }
+  .wp-page .wp-brush-size { font-size:12px; flex-wrap:wrap; }
+  .wp-page .wp-brush-size button { min-width:32px; min-height:36px; font-size:13px; }
+  .wp-page .wp-world-plate figcaption { font-size:12px; flex-wrap:wrap; }
+  .wp-page .wp-world-readings > span { flex-wrap:wrap; gap:4px; }
+  .wp-page .wp-world-readings small { font-size:12px; }
+  .wp-letter-overlay .wp-letter-scroll p,.wp-ending-paper p { font-size:15px; line-height:1.8; }
+  .wp-letter-overlay button,.wp-ending-paper button { min-height:36px; min-width:36px; font-size:16px; }
+
+  /* Homepage prose is flow content; increase it without changing the artboard. */
+  .site-header.edition-header nav { gap:8px; }
+  .site-header.edition-header nav button { min-height:36px; padding:6px; font-size:13px !important; }
+  .home-content .edition-cover-description { font-size:15px !important; line-height:1.8 !important; }
+  .home-content .edition-cover-copy h1 > em { font-size:17px !important; }
+  .home-content .edition-enter { min-height:36px; padding:8px 12px; }
+  .home-content .edition-enter span { font-size:14px !important; }
+  .home-wishbox :is(.wish-intro,.wish-form textarea,.wish-form input) { font-size:16px; line-height:1.8; }
+  .home-wishbox :is(.wish-email-hint,.wish-privacy,.wish-error) { font-size:13px; line-height:1.8; }
+  .home-wishbox button,.hc-controls button,.pg-gallery button { min-height:36px; font-size:13px; }
+  .home-author :is(.ha-intro,.ha-invitation p) { font-size:15px; line-height:1.85; }
+  .home-author .ha-social { min-height:40px; font-size:13px; }
+  .home-author .ha-socials { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-author .ha-contact { font-size:14px; }
+  .hh-detail-panel :is(.hh-summary,.hh-explanation),.hh-reflection-panel p { font-size:16px; line-height:1.85; }
+  .hh-detail-panel :is(.hh-date,.hh-region,.hh-sources) { font-size:13px; }
+  .hh-detail-panel button,.hh-navigation button { min-width:36px; min-height:36px; font-size:13px; }
+
+  /* Comic artwork/text keeps its authored coordinates; chrome is screen-space. */
+  .edition-comic-controls button,.portal-comic > .portal-comic__continue { min-height:36px; padding:7px 12px; font-size:13px; }
+  .edition-comic-title h1 { font-size:20px; }
+  .edition-comic-title p { font-size:12px; }
+  .edition-story-tools button { min-height:36px; padding:7px 12px; font-size:13px; }
+}
+
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  /* Dialogue groups have two nested artboard scales. Compensate only the type,
+     leaving the bubble artwork, placement and sequence animations untouched. */
+  .field-comic-page .field-comic-dialogue,
+  .t-comic-page .t-comic-dialogue-text,
+  .b-comic-page .b-comic-dialogue-text {
+    font-size:max(var(--dialogue-authored-font-size),calc(12px / var(--dialogue-render-scale,1))) !important;
+    overflow:auto;
+    pointer-events:auto;
+    touch-action:pan-x pan-y;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+  }
+}
+
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  .t-comic-page .t-comic-dialogue-text,.b-comic-page .b-comic-dialogue-text {
+    max-width:calc(100% - max(0px,var(--dialogue-text-x)) - 12px) !important;
+    max-height:calc(100% - max(0px,var(--dialogue-text-y)) - 24px) !important;
+  }
+}
+
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  .ball-test .ball-header h1 { grid-column:2; grid-row:1; }
+  .ball-test .ball-header-tools { grid-column:1 / -1; grid-row:2; justify-self:stretch; }
+  .ball-test .ball-header nav { flex:1; margin-left:0; }
+  .ball-test .ball-character-dialogue-slot { height:104px; bottom:6px; }
+  body .ball-test { overflow-y:auto; }
+  .ball-test .ball-page { position:relative; inset:auto; min-height:max(100dvh,460px); }
+  .ball-test .ball-portrait { top:8px; bottom:116px; }
+  .ball-test .ball-selector { bottom:116px; }
+  body .ball-test button.ball-character-dialogue { padding:8px 12px; gap:4px; }
+  .ball-test .ball-character-dialogue-heading strong { font-size:15px; }
+  .ball-test .ball-character-dialogue-footer { min-height:12px; font-size:10px; }
+  .gt-page .research-photo-info,.tt-drawer .research-photo-info,.ball-work-art > .research-photo-info { min-width:28px; min-height:28px; font-size:18px; }
+}
+
+@media (orientation:landscape) and (max-width:1440px) and (pointer:coarse) {
+  /* Attribution and scale notes are reading dialogs, not part of the artwork. */
+  .research-photo-license { font-size:15px; line-height:1.8; max-width:min(520px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); }
+  .research-photo-license h2 { font-size:24px; }
+  .research-photo-license dt { font-size:12px; }
+  .research-photo-license .research-photo-license-close { min-width:36px; min-height:36px; font-size:26px; }
+  .gt-scale-card .gt-scale-close { min-height:36px; font-size:13px; }
+  .gt-scale-card .gt-scale-description { font-size:15px; line-height:1.8; }
+  .gt-scale-card .gt-scale-tab { font-size:12px; }
+  .pg-gallery .pg-gallery-intro p { font-size:15px; }
+  .pg-gallery .pg-gallery-intro small,.pg-gallery .pg-artwork-label { font-size:13px; line-height:1.7; }
+}

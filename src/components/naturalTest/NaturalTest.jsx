@@ -9,8 +9,9 @@ import ReadingPanel from './ReadingPanel'
 import Text from './Text'
 import BilingualTitle from '../research/BilingualTitle'
 import './NaturalTest.css'
-export default function NaturalTest({ onBack, onNavigate, categories = CATEGORIES, TextComponent = Text, CanvasComponent = ResearchCanvas, PanelComponent = ReadingPanel, pageId = 'natural-test', title = 'NATURAL WORLD', tagline = 'A student atlas of curious things', className = '', minimumScale = CAMERA.minScale, entranceReady = true, revealOnMount = true }) {
+export default function NaturalTest({ onBack, onNavigate, categories = CATEGORIES, TextComponent = Text, CanvasComponent = ResearchCanvas, PanelComponent = ReadingPanel, pageId = 'natural-test', title = 'NATURAL WORLD', tagline = 'A student atlas of curious things', className = '', minimumScale = CAMERA.minScale, entranceReady = true, revealOnMount = true, categoryBounds = measureCategoryBounds }) {
   const Text = TextComponent, ResearchCanvas = CanvasComponent, ReadingPanel = PanelComponent
+  const showWorldSwitch = Boolean(onNavigate) && ['natural-test','human-test'].includes(pageId)
   const [menu, setMenu] = useState(false), [active, setActive] = useState(null), [lastEntry, setLastEntry] = useState(null)
   const [revealing, setRevealing] = useState(() => revealOnMount && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [backgroundSelection, setBackgroundSelection] = useState(null)
@@ -31,9 +32,9 @@ export default function NaturalTest({ onBack, onNavigate, categories = CATEGORIE
     setActive(null)
     setMenu(false)
     const viewport = camera.viewportRef.current
-    camera.fit(measureCategoryBounds(viewport, category), options)
-  }, [activateBackground, camera.fit, camera.viewportRef])
-  const entrance = useResearchEntrance(camera, categories[0], entranceReady && !revealing, goCategory)
+    camera.fit(categoryBounds(viewport, category), options)
+  }, [activateBackground, camera.fit, camera.viewportRef, categoryBounds])
+  const entrance = useResearchEntrance(camera, null, entranceReady && !revealing, goCategory)
   useEffect(() => enablePageTextPersistence(pageId, `${pageId}-`), [pageId])
   const focusEntry = useCallback(selection => {
     const viewport = camera.viewportRef.current
@@ -79,10 +80,11 @@ export default function NaturalTest({ onBack, onNavigate, categories = CATEGORIE
     if (event.target.closest('button,a,input,textarea,select,[role="button"],.nt-category-intro,.ht-landmark')) return
     overview()
   }
-  return <main ref={pageRef} data-selected-category={backgroundSelection?.category.id} inert={revealing || undefined} onAnimationEnd={event => { if (event.target === event.currentTarget && event.animationName === 'nt-page-reveal') setRevealing(false) }} data-research-reveal={revealing ? 'revealing' : 'idle'} data-research-entrance={entrance.phase} onPointerDownCapture={entrance.cancel} onWheelCapture={entrance.cancel} onKeyDownCapture={entrance.cancel} className={`natural-test ${className} ${active ? 'has-reading' : ''} ${revealing ? 'nt-is-revealing' : ''}`} style={{ '--nt-cream': STYLE.cream, '--nt-panel': STYLE.panel, '--nt-ink': STYLE.ink, '--nt-teal': STYLE.teal, '--nt-pink': STYLE.pink, '--nt-blue': STYLE.blue, '--nt-yellow': STYLE.yellow, '--nt-mint': STYLE.mint, '--nt-duration': `${STYLE.motion.duration}ms`, '--nt-easing': STYLE.motion.easing, '--nt-dots-delay': `${STYLE.motion.dotsDelay}ms`, '--nt-text-delay': `${STYLE.motion.textDelay}ms` }}>
+  return <main ref={pageRef} data-selected-category={backgroundSelection?.category.id} inert={revealing || undefined} onAnimationEnd={event => { if (event.target === event.currentTarget && event.animationName === 'nt-page-reveal') setRevealing(false) }} data-research-reveal={revealing ? 'revealing' : 'idle'} data-research-entrance={entrance.phase} onPointerDownCapture={entrance.cancel} onWheelCapture={entrance.cancel} onKeyDownCapture={entrance.cancel} className={`natural-test ${showWorldSwitch ? 'has-world-switch' : ''} ${className} ${active ? 'has-reading' : ''} ${revealing ? 'nt-is-revealing' : ''}`} style={{ '--nt-cream': STYLE.cream, '--nt-panel': STYLE.panel, '--nt-ink': STYLE.ink, '--nt-teal': STYLE.teal, '--nt-pink': STYLE.pink, '--nt-blue': STYLE.blue, '--nt-yellow': STYLE.yellow, '--nt-mint': STYLE.mint, '--nt-duration': `${STYLE.motion.duration}ms`, '--nt-easing': STYLE.motion.easing, '--nt-dots-delay': `${STYLE.motion.dotsDelay}ms`, '--nt-text-delay': `${STYLE.motion.textDelay}ms` }}>
     <header className="nt-header"><button className="nt-back" onClick={onBack}><Text id="back">← BACK</Text></button><div className="nt-heading"><Text as="h1" id="title">{title}</Text><Text as="p" id="tagline">{tagline}</Text></div><div className="nt-category-navigation"><button ref={menuButton} aria-expanded={menu} aria-controls="nt-category-menu" onClick={() => setMenu(!menu)}><Text id="categories">CATEGORIES</Text><span aria-hidden="true"> {menu ? '−' : '+'}</span></button><nav id="nt-category-menu" className="nt-category-menu" hidden={!menu} aria-label="Research categories" onKeyDown={event => { if (event.key === 'Escape') { setMenu(false); menuButton.current?.focus() } }}>{categories.map(category => <button key={category.id} aria-pressed={backgroundSelection?.category.id === category.id} style={{ '--nt-category-color': category.color }} onClick={() => goCategory(category)}><BilingualTitle chinese={category.chineseName} english={category.name}/></button>)}</nav></div></header>
     <ResearchCanvas camera={camera} onOpen={openEntry} backgroundSelection={backgroundSelection} onCategoryActivate={goCategory} onBlankClick={handleCanvasBlankClick} detailCategory={backgroundSelection?.category.id} readingEntryId={active?.entry.id}/>
     <footer className="nt-controls"><Text as="p" id="instructions">Drag to explore · Scroll to zoom</Text><div><button onClick={() => camera.zoom(1.25)}><Text id="zoom-in">+ ZOOM IN</Text></button><button onClick={() => camera.zoom(.8)}><Text id="zoom-out">− ZOOM OUT</Text></button><button onClick={overview}><Text id="overview">OVERVIEW</Text></button></div></footer>
+    {showWorldSwitch && <nav className="nt-world-switch" aria-label="自然與人文頁面切換"><button aria-pressed={pageId==='natural-test'} onClick={()=>onNavigate('natural-test')}>自然</button><button aria-pressed={pageId==='human-test'} onClick={()=>onNavigate('human-test')}>人文</button></nav>}
     {active && <div className="nt-reading-outside" aria-hidden="true" onPointerDown={event => { event.preventDefault(); event.stopPropagation() }} onClick={event => { event.stopPropagation(); close() }}/>}
     <ReadingPanel entry={lastEntry} open={Boolean(active)} onClose={close} categoryColor={active?.category.color} backgroundKey={backgroundSelection?.revision} onNavigate={onNavigate}/>
   </main>

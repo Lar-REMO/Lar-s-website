@@ -100,7 +100,8 @@ body .big-test-decoration-squares {opacity:.55}
 .edition-lab-index {position:fixed;left:5vw;top:105px;bottom:85px;z-index:101;pointer-events:none;width:240px;color:var(--edition-ink);display:flex;flex-direction:column}
 .edition-lab-index h2 {font:400 clamp(32px,3.4vw,52px)/1.16 var(--body);margin:12px 0 18px;letter-spacing:-.02em}.edition-lab-index h2 em {font-style:normal;color:#719489}
 .edition-lab-description {font:12px/1.85 var(--body);margin:0 0 24px}
-.edition-lab-index nav {display:grid;gap:5px;pointer-events:auto}
+.edition-lab-index > :not(nav) {flex-shrink:0}
+.edition-lab-index nav {display:grid;gap:5px;pointer-events:auto;flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 .edition-lab-index nav button {display:flex;align-items:center;gap:12px;padding:9px 6px;border:0;border-bottom:1px solid #34465A20;background:transparent;color:inherit;text-align:left;transition:transform .35s var(--edition-ease),background .35s;border-radius:2px 15px 2px 15px}
 .edition-lab-index nav button:hover {transform:translateX(7px);background:#FFFEF880}
 .edition-lab-index nav img {width:42px;height:42px;object-fit:contain;background:var(--tool-color);border-radius:50%}
@@ -274,3 +275,13 @@ body .comic-intro .story-narration {left:var(--story-render-left,9vw);width:var(
   body .ball-test .ball-selector { bottom:133px; }
   body .ball-test .ball-dialogue { bottom:8px; }
 }
+
+/* Slide only the shared index launcher; its expanded geometry is unchanged. */
+.edition-navigation {transition:transform 280ms var(--edition-ease),right 280ms var(--edition-ease)}
+.edition-navigation.is-collapsed {right:0!important;transform:translateX(100%)}
+.edition-navigation>.edition-index-collapse {position:absolute;left:-22px;top:50%;right:auto;width:20px;height:28px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--edition-ink);font:13px/1 var(--body);box-shadow:none;transform:translateY(-50%);transition:color 180ms ease}
+.edition-navigation>.edition-index-collapse:hover {background:transparent;color:var(--edition-rose);transform:translateY(-50%)}
+@media(prefers-reduced-motion:reduce){.edition-navigation{transition:none}}
+
+/* Only keyboard dialogue activation suppresses the ring; Tab clears the marker. */
+[data-dialogue-advance-focus]:focus {outline:none!important}

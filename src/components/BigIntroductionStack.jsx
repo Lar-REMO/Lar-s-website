@@ -56,6 +56,8 @@ function NoteCopyContent({ copy, position, editorProps = {} }) {
     {...editorProps}
     className="big-introduction-stack__copy"
     style={{
+      // Published text scale must not depend on the DEV-only editor hook.
+      '--note-copy-scale': String((position.fontScale ?? DEFAULT_NOTE_COPY_POSITION.fontScale) / 100),
       ...editorProps.style,
       left: `${position.x}%`,
       top: `${position.y}%`,

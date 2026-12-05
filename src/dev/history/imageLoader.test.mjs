@@ -70,3 +70,23 @@ test('opening defers background requests while allowing priority viewport loads,
   for (let round=0;round<5;round++){ f.controls.forEach(c=>c?.resolve()); await flush() }
   assert.deepEqual(loader.state,Array(5).fill('ready'))
 })
+
+test('rotation pauses queued decodes and reversal replaces priorities without duplicate requests', async () => {
+  const f = fixture(), loader = createImageLoader(f.assets, f.images, () => {})
+  loader.setBackgroundPaused(true)
+  loader.setSuspended(true)
+  loader.prioritize([2,3,4],450,[2])
+  assert.equal(f.started.length,0)
+  loader.setSuspended(false)
+  assert.deepEqual(f.started.map(([i])=>i),[2,4])
+  loader.setSuspended(true)
+  loader.prioritize([0,1],0,[1])
+  f.controls[2].resolve();f.controls[4].resolve();await flush()
+  assert.equal(f.started.length,2)
+  loader.setSuspended(false)
+  assert.deepEqual(f.started.map(([i])=>i),[2,4,1,0])
+  f.controls[0].resolve();f.controls[1].resolve();await flush()
+  assert.equal(loader.state[3],'queued')
+  assert.equal(new Set(f.started.map(([i])=>i)).size,f.started.length)
+  loader.dispose()
+})

@@ -118,7 +118,7 @@ function DialogueText({ number }) {
   })
 
   return (
-    <div id={id} ref={editable.ref} {...editable.props} style={{ ...buildTextStyle({ sourceDefaultKeys: Object.keys(DIALOGUE_TEXT_DEFAULTS[number]), defaults: DIALOGUE_TEXT_DEFAULTS[number], values: DIALOGUE_TEXT_DEFAULTS[number] }), ...editable.props.style, whiteSpace: 'pre-wrap' }} className="t-comic-dialogue-text">
+    <div id={id} ref={editable.ref} {...editable.props} style={{ ...buildTextStyle({ sourceDefaultKeys: Object.keys(DIALOGUE_TEXT_DEFAULTS[number]), defaults: DIALOGUE_TEXT_DEFAULTS[number], values: DIALOGUE_TEXT_DEFAULTS[number] }), ...editable.props.style, '--dialogue-authored-font-size': editable.props.style?.fontSize ?? `${DIALOGUE_TEXT_DEFAULTS[number].fontSize}px`, '--dialogue-text-x': `${DIALOGUE_TEXT_DEFAULTS[number].x ?? 0}px`, '--dialogue-text-y': `${DIALOGUE_TEXT_DEFAULTS[number].y ?? 0}px`, whiteSpace: 'pre-wrap' }} className="t-comic-dialogue-text">
       {editable.text ?? editable.defaultText ?? DIALOGUE_TEXT_DEFAULTS[number].text}
     </div>
   )

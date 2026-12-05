@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Text from '../main/Text'
 import LayoutEditor from '../../dev/LayoutEditor'
 import { useDevEditorState } from '../../dev/devEditorStore'
-import { enablePageTextPersistence } from '../../dev/textEditorStore'
+import { buildTextStyle, enablePageTextPersistence } from '../../dev/textEditorStore'
 import { usePersistedEditableText } from '../../dev/useEditableText'
 import { PORTAL_COMICS } from './config'
 import BallComicPage from './BallComicPage'
@@ -105,7 +105,14 @@ function FieldComicDialogue({ id, label, pageId }) {
     sourceRevisionStrategy: 'preserve-edits',
     sourceDefaultKeys: dialogue.sourceDefaultKeys,
   })
-  return <p id={id} ref={editable.ref} {...editable.props} className="field-comic-dialogue">
+  // Authored geometry must also apply on a fresh production visit, where
+  // the development text registry and saved browser overrides do not exist.
+  const authoredStyle = buildTextStyle({
+    type: 'registered', coordinateSpace: dialogue.coordinateSpace,
+    defaults: dialogue.defaultValues, values: dialogue.defaultValues,
+    sourceDefaultKeys: dialogue.sourceDefaultKeys,
+  })
+  return <p id={id} ref={editable.ref} {...editable.props} style={{ ...authoredStyle, ...editable.props.style, '--dialogue-authored-font-size': editable.props.style?.fontSize ?? `${dialogue.defaultValues.fontSize}px` }} className="field-comic-dialogue">
     {editable.text ?? editable.defaultText ?? dialogue.defaultValues.text}
   </p>
 }

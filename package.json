@@ -12,6 +12,8 @@
     "images:check": "python3 scripts/optimize-images.py --check",
     "fonts:prepare": "python3 scripts/prepare-fonts.py",
     "fonts:check": "python3 scripts/prepare-fonts.py --check",
+    "fonts:slices": "python3 scripts/prepare-font-slices.py",
+    "fonts:slices:check": "python3 scripts/prepare-font-slices.py --check",
     "models:check": "node scripts/check-models.mjs"
   },
   "dependencies": {

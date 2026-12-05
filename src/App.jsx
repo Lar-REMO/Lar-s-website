@@ -526,7 +526,7 @@ function App() {
     if (destination === 'characters') return <CharactersPage onBack={() => editionNavigate('home')} />
     if (destination === PORTAL_DESTINATIONS.potion) return <WeatherPage onReady={handleWeatherReady} onBack={() => returnFromPortal('potion')} onHome={() => editionNavigate('home')} />
     if (destination === 'ball-test') return <BallTest onBack={() => returnFromPortal('ball')} />
-    if (destination === 'human-test') return <HumanTest revealOnMount={!portalReveal && !portalCurve && comicHomePhase === 'idle'} entranceReady={comicHomePhase === 'idle' && !portalCurve && (!portalReveal || screenState === portalReveal.destination)} onBack={() => returnFromPortal('book-close1')} />
+    if (destination === 'human-test') return <HumanTest onNavigate={editionNavigate} revealOnMount={!portalReveal && !portalCurve && comicHomePhase === 'idle'} entranceReady={comicHomePhase === 'idle' && !portalCurve && (!portalReveal || screenState === portalReveal.destination)} onBack={() => returnFromPortal('book-close1')} />
     if (destination === 'natural-test') return <NaturalTest onNavigate={editionNavigate} revealOnMount={!portalReveal && !portalCurve && comicHomePhase === 'idle'} entranceReady={comicHomePhase === 'idle' && !portalCurve && (!portalReveal || screenState === portalReveal.destination)} onBack={() => returnFromPortal('book-open1')} />
     const ComicPage = COMIC_PAGES[destination]
     if (ComicPage) {
@@ -629,18 +629,6 @@ function App() {
         onPuzzleEnter={id => {setPuzzleArtwork(id);editionNavigate('puzzle')}}
         onAnimationEnd={handleHomeAnimationEnd}
       /></DestinationBoundary></Suspense>}
-      </div>
-      <div className="orientation-prompt" role="status" aria-live="polite">
-        <div className="orientation-prompt__content">
-          <div className="orientation-prompt__icon" aria-hidden="true">
-            <span className="orientation-prompt__phone" />
-            <span className="orientation-prompt__arrow">&#8635;</span>
-          </div>
-          <div className="orientation-prompt__copy">
-            <p className="orientation-prompt__title">請將裝置橫向旋轉</p>
-            <p>為了獲得完整的觀測體驗，請使用橫向畫面瀏覽。</p>
-          </div>
-        </div>
       </div>
       {isSceneVisible && (
         <BigIntroductionStack

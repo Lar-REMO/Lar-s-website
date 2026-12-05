@@ -316,7 +316,7 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
               const designWidth = sourceItem.width * 19.2
               const scale = item.width / sourceItem.width * (stage ? stage.width : viewportWidth) / 1920
               return <div key={item.id} className="layout-editor-dialogue-group" data-dialogue-group={item.groupId} data-sequence-item-id={item.id} data-sequence-fading={item.sequenceFading ? 'true' : undefined} style={{ ...itemPosition(item), position: stage ? 'absolute' : undefined, aspectRatio: item.ratio, zIndex: item.zIndex, opacity: item.opacity ?? 1, transform: `rotate(${item.rotation}deg)` }}>
-                <div className="layout-editor-dialogue-design-space" style={{ width: `${designWidth}px`, height: `${designWidth / item.ratio}px`, transform: `scale(${scale})` }}>{image}{renderGroupContent?.(item)}</div>
+                <div className="layout-editor-dialogue-design-space" style={{ width: `${designWidth}px`, height: `${designWidth / item.ratio}px`, transform: `scale(${scale})`, '--dialogue-render-scale': scale * stageScale }}>{image}{renderGroupContent?.(item)}</div>
               </div>
             })()
             : image

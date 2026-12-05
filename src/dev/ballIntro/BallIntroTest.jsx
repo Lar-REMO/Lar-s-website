@@ -9,7 +9,7 @@ export default function BallIntroTest() {
   useParallax()
   const host=useRef(null),active=useRef(null)
   const [take,setTake]=useState(0),[phase,setPhase]=useState('preparing'),[error,setError]=useState('')
-  const formalUrl=`${import.meta.env.BASE_URL}?edition=favorites`
+  const formalUrl=`${import.meta.env.BASE_URL}#/favorites`
   useLayoutEffect(()=>{
     const controller=new AbortController()
     let alive=true

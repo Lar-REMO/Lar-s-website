@@ -1,7 +1,7 @@
 import './ArticleContent.css'
 
 // Shared only by the two research atlases; existing panels own scrolling/layout.
-const inlinePattern = /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|\*\*(.+?)\*\*|(https?:\/\/[^\s<]+)/
+const inlinePattern = /\[([^\]]+)\]\(((?:https?:\/\/|\/licenses\/)(?:[^\s()]|\([^\s()]*\))+)\)|\*\*(.+?)\*\*|(https?:\/\/[^\s<]+)|`([^`]+)`/
 const trailingUrlPunctuation = /[.,!?;:，。！？、）】」』]+$/
 
 function renderInline(text, keyPrefix) {
@@ -20,9 +20,12 @@ function renderInline(text, keyPrefix) {
 
     if (match.index > cursor) nodes.push(text.slice(cursor, match.index))
     if (match[1]) {
-      nodes.push(<a key={`${keyPrefix}-${index++}`} href={match[2]} target="_blank" rel="noopener noreferrer">{renderInline(match[1], `${keyPrefix}-link`)}</a>)
+      const href = match[2].startsWith('/licenses/') ? `${import.meta.env.BASE_URL}${match[2].slice(1)}` : match[2]
+      nodes.push(<a key={`${keyPrefix}-${index++}`} href={href} target="_blank" rel="noopener noreferrer">{renderInline(match[1], `${keyPrefix}-link`)}</a>)
     } else if (match[3]) {
       nodes.push(<strong key={`${keyPrefix}-${index++}`}>{renderInline(match[3], `${keyPrefix}-bold`)}</strong>)
+    } else if (match[5]) {
+      nodes.push(<code key={`${keyPrefix}-${index++}`}>{match[5]}</code>)
     } else if (urlText) {
       const url = urlText.slice(0, end - match.index)
       nodes.push(<a key={`${keyPrefix}-${index++}`} href={url} target="_blank" rel="noopener noreferrer">{url}</a>)
@@ -35,7 +38,7 @@ function renderInline(text, keyPrefix) {
   return nodes
 }
 
-function renderMarkdownBlock(text, key) {
+export function renderMarkdownBlock(text, key) {
   const lines = text.split(/\r?\n/)
   const elements = []
   let paragraph = [], listItems = [], listType = null, quote = []

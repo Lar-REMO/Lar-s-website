@@ -1,3 +1,4 @@
+import HomeChapter from './HomeChapter'
 import {useEffect,useState} from 'react'
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion'
 import {ARTWORKS,findCollection} from '../puzzle/artworks'
@@ -19,5 +20,5 @@ export default function HomePuzzleGallery({selectedId,onSelect,onEnter}) {
       <button className="pg-arrow" disabled={ARTWORKS.length<2} onClick={()=>turn(1)} aria-label="下一幅作品"><span className="pg-arrow-icon pg-arrow-icon--right" aria-hidden="true"/></button></motion.div>
     <div className="pg-caption" aria-live="polite"><div className="pg-work-label"><span className="pg-work-number">{art.number}<small> / {String(ARTWORKS.length).padStart(2,'0')}</small></span><div><h3>{art.officialTitle||art.title}</h3><span className="pg-collection-tag"><i/>{art.items?`已完成 ${art.items.filter(unlocked).length} / ${art.items.length} · 點擊選擇拼圖`:done?'已收藏 · 點擊畫框查看作品':'尚未解鎖 · 完成拼圖後展示'}</span></div></div><button className="pg-button pg-button--peach" onClick={enter}>{art.items?'選擇拼圖':done?'再次拼圖':'進入拼圖'} ↗︎</button></div>
     <AnimatePresence>{details&&art.items&&<CollectionDialog key={art.id} art={art} onClose={()=>setDetails(false)} onPlay={id=>{setDetails(false);onEnter(id)}}/>}{details&&!art.items&&<ArtworkDialog key="details" art={art} onClose={()=>setDetails(false)} onPlay={()=>{setDetails(false);onEnter(art.id)}}/>}</AnimatePresence>
-  </section>
+  <HomeChapter chapter="gallery" edge /></section>
 }

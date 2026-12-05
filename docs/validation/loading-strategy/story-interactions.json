@@ -1,0 +1,86 @@
+{
+  "prefetchAcrossNarration": [
+    {
+      "ms": 3198,
+      "url": "http://127.0.0.1:4187/assets/book-anime-Br77glTo.PNG"
+    }
+  ],
+  "states": [
+    {
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "2",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "3",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "3",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "3",
+      "storyPhase": "ready",
+      "storyRevealed": "3",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "1",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "2",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "3",
+      "dialogueAdvanceFocus": ""
+    },
+    {
+      "storyPage": "4",
+      "storyPhase": "finished",
+      "storyRevealed": "1",
+      "storyEntranceRevealed": "6",
+      "storySentence": "4",
+      "dialogueAdvanceFocus": ""
+    }
+  ],
+  "broken": [],
+  "heavy": [],
+  "screen": "comic",
+  "errors": []
+}

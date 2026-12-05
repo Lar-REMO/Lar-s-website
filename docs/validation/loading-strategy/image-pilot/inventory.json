@@ -1,0 +1,1157 @@
+[
+  {
+    "id": "layer-1",
+    "source": "Art/IntroScreen/history/layer-1.PNG",
+    "format": "png",
+    "width": 11166,
+    "height": 2620,
+    "alpha": true,
+    "originalBytes": 6321181,
+    "current": "generated/images/lossless/Art/IntroScreen/history/layer-1.webp",
+    "currentBytes": 2914446,
+    "display": {
+      "1440x900": {
+        "width": 3835.66,
+        "height": 900
+      },
+      "1920x1080": {
+        "width": 4602.79,
+        "height": 1080
+      },
+      "844x390": {
+        "width": 1662.12,
+        "height": 390
+      },
+      "568x320": {
+        "width": 1363.79,
+        "height": 320
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "layer-2",
+    "source": "Art/IntroScreen/history/layer-2.PNG",
+    "format": "png",
+    "width": 11166,
+    "height": 2620,
+    "alpha": true,
+    "originalBytes": 4414717,
+    "current": "generated/images/lossless/Art/IntroScreen/history/layer-2.webp",
+    "currentBytes": 1951634,
+    "display": {
+      "1440x900": {
+        "width": 3835.65,
+        "height": 900
+      },
+      "1920x1080": {
+        "width": 4602.78,
+        "height": 1080
+      },
+      "844x390": {
+        "width": 1662.11,
+        "height": 390
+      },
+      "568x320": {
+        "width": 1363.79,
+        "height": 320
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "layer-3",
+    "source": "Art/IntroScreen/history/layer-3.PNG",
+    "format": "png",
+    "width": 11166,
+    "height": 2620,
+    "alpha": true,
+    "originalBytes": 2762314,
+    "current": "generated/images/lossless/Art/IntroScreen/history/layer-3.webp",
+    "currentBytes": 1196500,
+    "display": {
+      "1440x900": {
+        "width": 3835.64,
+        "height": 900
+      },
+      "1920x1080": {
+        "width": 4602.77,
+        "height": 1080
+      },
+      "844x390": {
+        "width": 1662.11,
+        "height": 390
+      },
+      "568x320": {
+        "width": 1363.78,
+        "height": 320
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-1",
+    "source": "Art/IntroScreen/history/map-1.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3822419,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-1.webp",
+    "currentBytes": 1825978,
+    "display": {
+      "1440x900": {
+        "width": 326.8,
+        "height": 326.8
+      },
+      "1920x1080": {
+        "width": 392.16,
+        "height": 392.16
+      },
+      "844x390": {
+        "width": 141.61,
+        "height": 141.61
+      },
+      "568x320": {
+        "width": 116.19,
+        "height": 116.19
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-10",
+    "source": "Art/IntroScreen/history/map-10.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3863059,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-10.webp",
+    "currentBytes": 1810192,
+    "display": {
+      "1440x900": {
+        "width": 330.04,
+        "height": 330.04
+      },
+      "1920x1080": {
+        "width": 396.04,
+        "height": 396.04
+      },
+      "844x390": {
+        "width": 143.02,
+        "height": 143.02
+      },
+      "568x320": {
+        "width": 117.35,
+        "height": 117.35
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-11",
+    "source": "Art/IntroScreen/history/map-11.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 4069301,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-11.webp",
+    "currentBytes": 2003370,
+    "display": {
+      "1440x900": {
+        "width": 330.64,
+        "height": 330.64
+      },
+      "1920x1080": {
+        "width": 396.77,
+        "height": 396.77
+      },
+      "844x390": {
+        "width": 143.28,
+        "height": 143.28
+      },
+      "568x320": {
+        "width": 117.56,
+        "height": 117.56
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-12",
+    "source": "Art/IntroScreen/history/map-12.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 4145050,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-12.webp",
+    "currentBytes": 2047056,
+    "display": {
+      "1440x900": {
+        "width": 330.04,
+        "height": 330.04
+      },
+      "1920x1080": {
+        "width": 396.05,
+        "height": 396.05
+      },
+      "844x390": {
+        "width": 143.02,
+        "height": 143.02
+      },
+      "568x320": {
+        "width": 117.35,
+        "height": 117.35
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-13",
+    "source": "Art/IntroScreen/history/map-13.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 4242875,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-13.webp",
+    "currentBytes": 2097936,
+    "display": {
+      "1440x900": {
+        "width": 336.32,
+        "height": 336.32
+      },
+      "1920x1080": {
+        "width": 403.59,
+        "height": 403.59
+      },
+      "844x390": {
+        "width": 145.74,
+        "height": 145.74
+      },
+      "568x320": {
+        "width": 119.58,
+        "height": 119.58
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-14",
+    "source": "Art/IntroScreen/history/map-14.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 4158875,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-14.webp",
+    "currentBytes": 2044342,
+    "display": {
+      "1440x900": {
+        "width": 333.43,
+        "height": 333.43
+      },
+      "1920x1080": {
+        "width": 400.11,
+        "height": 400.11
+      },
+      "844x390": {
+        "width": 144.48,
+        "height": 144.48
+      },
+      "568x320": {
+        "width": 118.55,
+        "height": 118.55
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-2",
+    "source": "Art/IntroScreen/history/map-2.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3638443,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-2.webp",
+    "currentBytes": 1733106,
+    "display": {
+      "1440x900": {
+        "width": 334.02,
+        "height": 334.02
+      },
+      "1920x1080": {
+        "width": 400.82,
+        "height": 400.82
+      },
+      "844x390": {
+        "width": 144.74,
+        "height": 144.74
+      },
+      "568x320": {
+        "width": 118.76,
+        "height": 118.76
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-3",
+    "source": "Art/IntroScreen/history/map-3.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3677043,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-3.webp",
+    "currentBytes": 1711722,
+    "display": {
+      "1440x900": {
+        "width": 334.09,
+        "height": 334.09
+      },
+      "1920x1080": {
+        "width": 400.91,
+        "height": 400.91
+      },
+      "844x390": {
+        "width": 144.77,
+        "height": 144.77
+      },
+      "568x320": {
+        "width": 118.79,
+        "height": 118.79
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-4",
+    "source": "Art/IntroScreen/history/map-4.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3638800,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-4.webp",
+    "currentBytes": 1694784,
+    "display": {
+      "1440x900": {
+        "width": 334.07,
+        "height": 334.07
+      },
+      "1920x1080": {
+        "width": 400.88,
+        "height": 400.88
+      },
+      "844x390": {
+        "width": 144.76,
+        "height": 144.76
+      },
+      "568x320": {
+        "width": 118.78,
+        "height": 118.78
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-5",
+    "source": "Art/IntroScreen/history/map-5.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3431763,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-5.webp",
+    "currentBytes": 1566030,
+    "display": {
+      "1440x900": {
+        "width": 334.04,
+        "height": 334.04
+      },
+      "1920x1080": {
+        "width": 400.85,
+        "height": 400.85
+      },
+      "844x390": {
+        "width": 144.75,
+        "height": 144.75
+      },
+      "568x320": {
+        "width": 118.77,
+        "height": 118.77
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-6",
+    "source": "Art/IntroScreen/history/map-6.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3309489,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-6.webp",
+    "currentBytes": 1514616,
+    "display": {
+      "1440x900": {
+        "width": 330,
+        "height": 330
+      },
+      "1920x1080": {
+        "width": 396.01,
+        "height": 396.01
+      },
+      "844x390": {
+        "width": 143,
+        "height": 143
+      },
+      "568x320": {
+        "width": 117.33,
+        "height": 117.33
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-7",
+    "source": "Art/IntroScreen/history/map-7.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3045614,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-7.webp",
+    "currentBytes": 1375604,
+    "display": {
+      "1440x900": {
+        "width": 329.95,
+        "height": 329.95
+      },
+      "1920x1080": {
+        "width": 395.94,
+        "height": 395.94
+      },
+      "844x390": {
+        "width": 142.98,
+        "height": 142.98
+      },
+      "568x320": {
+        "width": 117.32,
+        "height": 117.32
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-8",
+    "source": "Art/IntroScreen/history/map-8.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3279413,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-8.webp",
+    "currentBytes": 1498774,
+    "display": {
+      "1440x900": {
+        "width": 329.95,
+        "height": 329.95
+      },
+      "1920x1080": {
+        "width": 395.94,
+        "height": 395.94
+      },
+      "844x390": {
+        "width": 142.98,
+        "height": 142.98
+      },
+      "568x320": {
+        "width": 117.32,
+        "height": 117.32
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "map-9",
+    "source": "Art/IntroScreen/history/map-9.PNG",
+    "format": "png",
+    "width": 3255,
+    "height": 3255,
+    "alpha": true,
+    "originalBytes": 3616388,
+    "current": "generated/images/lossless/Art/IntroScreen/history/map-9.webp",
+    "currentBytes": 1682258,
+    "display": {
+      "1440x900": {
+        "width": 326.47,
+        "height": 326.47
+      },
+      "1920x1080": {
+        "width": 391.77,
+        "height": 391.77
+      },
+      "844x390": {
+        "width": 141.47,
+        "height": 141.47
+      },
+      "568x320": {
+        "width": 116.08,
+        "height": 116.08
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-1",
+    "source": "Art/IntroScreen/history/people-1.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 950275,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-1.webp",
+    "currentBytes": 397812,
+    "display": {
+      "1440x900": {
+        "width": 241.4,
+        "height": 341.55
+      },
+      "1920x1080": {
+        "width": 289.67,
+        "height": 409.86
+      },
+      "844x390": {
+        "width": 104.6,
+        "height": 148
+      },
+      "568x320": {
+        "width": 85.83,
+        "height": 121.44
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-10",
+    "source": "Art/IntroScreen/history/people-10.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1462541,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-10.webp",
+    "currentBytes": 650568,
+    "display": {
+      "1440x900": {
+        "width": 258.34,
+        "height": 365.52
+      },
+      "1920x1080": {
+        "width": 310.01,
+        "height": 438.62
+      },
+      "844x390": {
+        "width": 111.95,
+        "height": 158.39
+      },
+      "568x320": {
+        "width": 91.85,
+        "height": 129.96
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-11",
+    "source": "Art/IntroScreen/history/people-11.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1524249,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-11.webp",
+    "currentBytes": 700098,
+    "display": {
+      "1440x900": {
+        "width": 266.19,
+        "height": 376.63
+      },
+      "1920x1080": {
+        "width": 319.43,
+        "height": 451.96
+      },
+      "844x390": {
+        "width": 115.35,
+        "height": 163.21
+      },
+      "568x320": {
+        "width": 94.65,
+        "height": 133.91
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-12",
+    "source": "Art/IntroScreen/history/people-12.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1522379,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-12.webp",
+    "currentBytes": 703554,
+    "display": {
+      "1440x900": {
+        "width": 269.94,
+        "height": 381.94
+      },
+      "1920x1080": {
+        "width": 323.93,
+        "height": 458.33
+      },
+      "844x390": {
+        "width": 116.97,
+        "height": 165.51
+      },
+      "568x320": {
+        "width": 95.98,
+        "height": 135.8
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-13",
+    "source": "Art/IntroScreen/history/people-13.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1385603,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-13.webp",
+    "currentBytes": 622584,
+    "display": {
+      "1440x900": {
+        "width": 284.57,
+        "height": 402.63
+      },
+      "1920x1080": {
+        "width": 341.48,
+        "height": 483.16
+      },
+      "844x390": {
+        "width": 123.31,
+        "height": 174.47
+      },
+      "568x320": {
+        "width": 101.18,
+        "height": 143.16
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-14",
+    "source": "Art/IntroScreen/history/people-14.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1158340,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-14.webp",
+    "currentBytes": 502690,
+    "display": {
+      "1440x900": {
+        "width": 282.04,
+        "height": 399.06
+      },
+      "1920x1080": {
+        "width": 338.45,
+        "height": 478.87
+      },
+      "844x390": {
+        "width": 122.22,
+        "height": 172.93
+      },
+      "568x320": {
+        "width": 100.28,
+        "height": 141.89
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-15",
+    "source": "Art/IntroScreen/history/people-15.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1344789,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-15.webp",
+    "currentBytes": 600288,
+    "display": {
+      "1440x900": {
+        "width": 287.55,
+        "height": 406.86
+      },
+      "1920x1080": {
+        "width": 345.06,
+        "height": 488.23
+      },
+      "844x390": {
+        "width": 124.61,
+        "height": 176.31
+      },
+      "568x320": {
+        "width": 102.24,
+        "height": 144.66
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-16",
+    "source": "Art/IntroScreen/history/people-16.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1436586,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-16.webp",
+    "currentBytes": 647530,
+    "display": {
+      "1440x900": {
+        "width": 291.18,
+        "height": 411.99
+      },
+      "1920x1080": {
+        "width": 349.42,
+        "height": 494.39
+      },
+      "844x390": {
+        "width": 126.18,
+        "height": 178.53
+      },
+      "568x320": {
+        "width": 103.53,
+        "height": 146.49
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-17",
+    "source": "Art/IntroScreen/history/people-17.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1301999,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-17.webp",
+    "currentBytes": 556138,
+    "display": {
+      "1440x900": {
+        "width": 284.31,
+        "height": 402.27
+      },
+      "1920x1080": {
+        "width": 341.18,
+        "height": 482.73
+      },
+      "844x390": {
+        "width": 123.2,
+        "height": 174.32
+      },
+      "568x320": {
+        "width": 101.09,
+        "height": 143.03
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-18",
+    "source": "Art/IntroScreen/history/people-18.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1291829,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-18.webp",
+    "currentBytes": 583328,
+    "display": {
+      "1440x900": {
+        "width": 303.13,
+        "height": 428.9
+      },
+      "1920x1080": {
+        "width": 363.76,
+        "height": 514.68
+      },
+      "844x390": {
+        "width": 131.36,
+        "height": 185.86
+      },
+      "568x320": {
+        "width": 107.78,
+        "height": 152.5
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-2",
+    "source": "Art/IntroScreen/history/people-2.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1452393,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-2.webp",
+    "currentBytes": 659174,
+    "display": {
+      "1440x900": {
+        "width": 256.88,
+        "height": 363.46
+      },
+      "1920x1080": {
+        "width": 308.26,
+        "height": 436.15
+      },
+      "844x390": {
+        "width": 111.32,
+        "height": 157.5
+      },
+      "568x320": {
+        "width": 91.34,
+        "height": 129.23
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-3",
+    "source": "Art/IntroScreen/history/people-3.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1339250,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-3.webp",
+    "currentBytes": 592768,
+    "display": {
+      "1440x900": {
+        "width": 259.36,
+        "height": 366.97
+      },
+      "1920x1080": {
+        "width": 311.24,
+        "height": 440.37
+      },
+      "844x390": {
+        "width": 112.39,
+        "height": 159.02
+      },
+      "568x320": {
+        "width": 92.22,
+        "height": 130.48
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-4",
+    "source": "Art/IntroScreen/history/people-4.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1471766,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-4.webp",
+    "currentBytes": 648644,
+    "display": {
+      "1440x900": {
+        "width": 247.92,
+        "height": 350.78
+      },
+      "1920x1080": {
+        "width": 297.5,
+        "height": 420.93
+      },
+      "844x390": {
+        "width": 107.43,
+        "height": 152
+      },
+      "568x320": {
+        "width": 88.15,
+        "height": 124.72
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-5",
+    "source": "Art/IntroScreen/history/people-5.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 927897,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-5.webp",
+    "currentBytes": 391030,
+    "display": {
+      "1440x900": {
+        "width": 250.19,
+        "height": 353.99
+      },
+      "1920x1080": {
+        "width": 300.23,
+        "height": 424.79
+      },
+      "844x390": {
+        "width": 108.42,
+        "height": 153.4
+      },
+      "568x320": {
+        "width": 88.96,
+        "height": 125.86
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-6",
+    "source": "Art/IntroScreen/history/people-6.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1110610,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-6.webp",
+    "currentBytes": 461798,
+    "display": {
+      "1440x900": {
+        "width": 253.6,
+        "height": 358.81
+      },
+      "1920x1080": {
+        "width": 304.32,
+        "height": 430.58
+      },
+      "844x390": {
+        "width": 109.89,
+        "height": 155.49
+      },
+      "568x320": {
+        "width": 90.17,
+        "height": 127.58
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-7",
+    "source": "Art/IntroScreen/history/people-7.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1244175,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-7.webp",
+    "currentBytes": 549852,
+    "display": {
+      "1440x900": {
+        "width": 258.87,
+        "height": 366.27
+      },
+      "1920x1080": {
+        "width": 310.64,
+        "height": 439.52
+      },
+      "844x390": {
+        "width": 112.18,
+        "height": 158.72
+      },
+      "568x320": {
+        "width": 92.04,
+        "height": 130.23
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-8",
+    "source": "Art/IntroScreen/history/people-8.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1251046,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-8.webp",
+    "currentBytes": 557134,
+    "display": {
+      "1440x900": {
+        "width": 255.57,
+        "height": 361.6
+      },
+      "1920x1080": {
+        "width": 306.69,
+        "height": 433.93
+      },
+      "844x390": {
+        "width": 110.75,
+        "height": 156.7
+      },
+      "568x320": {
+        "width": 90.87,
+        "height": 128.57
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  },
+  {
+    "id": "people-9",
+    "source": "Art/IntroScreen/history/people-9.PNG",
+    "format": "png",
+    "width": 2109,
+    "height": 2984,
+    "alpha": true,
+    "originalBytes": 1190812,
+    "current": "generated/images/lossless/Art/IntroScreen/history/people-9.webp",
+    "currentBytes": 532336,
+    "display": {
+      "1440x900": {
+        "width": 268.78,
+        "height": 380.3
+      },
+      "1920x1080": {
+        "width": 322.54,
+        "height": 456.36
+      },
+      "844x390": {
+        "width": 116.47,
+        "height": 164.8
+      },
+      "568x320": {
+        "width": 95.57,
+        "height": 135.22
+      }
+    },
+    "alphaRange": {
+      "min": 0,
+      "max": 255
+    }
+  }
+]

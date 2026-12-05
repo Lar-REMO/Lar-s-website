@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
     <meta name="theme-color" content="#e7e0d3" />
     <meta name="application-name" content="The Wizard’s GENESIS" />
     <meta name="apple-mobile-web-app-title" content="The Wizard’s GENESIS" />
@@ -32,9 +33,32 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/genesis-5f5721a8f3-180.png" />
     <link rel="manifest" href="/site-5f5721a8f3.webmanifest" />
     <title>The Wizard’s GENESIS  魔法師們的創世紀</title>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://thewizardsgenesis.com/#website", "url": "https://thewizardsgenesis.com/", "name": "The Wizard’s GENESIS", "description": "其實地球⋯是魔法師們創造出來的？！結合故事、科普與互動，一起來探索這顆他們創造的「世界」吧！", "inLanguage": "zh-Hant", "image": "https://thewizardsgenesis.com/social/website-post-56e59ae4fe.jpg"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://thewizardsgenesis.com/#website", "url": "https://thewizardsgenesis.com/", "name": "The Wizard’s GENESIS", "alternateName": "魔法師們的創世紀", "description": "其實地球⋯是魔法師們創造出來的？！結合故事、科普與互動，一起來探索這顆他們創造的「世界」吧！", "inLanguage": "zh-Hant", "image": "https://thewizardsgenesis.com/social/website-post-56e59ae4fe.jpg"}</script>
   </head>
   <body>
+    <section class="orientation-prompt" aria-labelledby="orientation-name">
+      <div class="orientation-prompt__content">
+        <div class="orientation-prompt__introduction">
+          <picture style="display: contents">
+            <source media="(orientation: portrait) and (max-width: 1024px) and (hover: none) and (pointer: coarse)" srcset="/generated/images/lossless/Art/Big/Big-icon/icon-globe.webp" />
+            <img class="orientation-prompt__globe" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+          </picture>
+          <h1 id="orientation-name">The Wizard’s GENESIS</h1>
+          <p class="orientation-prompt__chinese-name" lang="zh-Hant">魔法師們的創世紀</p>
+          <p class="orientation-prompt__description">其實地球⋯是魔法師們創造出來的？！結合故事、科普與互動，一起來探索這顆他們創造的「世界」吧！</p>
+        </div>
+        <div class="orientation-prompt__rotation">
+          <div class="orientation-prompt__icon" aria-hidden="true">
+            <span class="orientation-prompt__phone"></span>
+            <span class="orientation-prompt__arrow">&#8635;</span>
+          </div>
+          <div class="orientation-prompt__copy">
+            <p class="orientation-prompt__title">請將裝置橫向旋轉</p>
+            <p>為了獲得完整的觀測體驗，請使用橫向畫面瀏覽。</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

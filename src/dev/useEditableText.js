@@ -23,9 +23,18 @@ function useEditableTextDev({ id, label, coordinateSpace, defaultValues, sourceR
 export const useEditableText = import.meta.env.DEV ? useEditableTextDev : () => PROD_RESULT
 
 // Opt-in read-only production rendering; leaves other pages' text behavior unchanged.
-function usePersistedText({ id, defaultValues, sourceRevision, sourceRevisionStrategy, sourceDefaultKeys, forceDefaultKeys }) {
+function usePersistedText({ id, coordinateSpace, defaultValues, sourceRevision, sourceRevisionStrategy, sourceDefaultKeys, forceDefaultKeys }) {
   const entry = useTextEditorState().data[id]
-  if (!entry) return PROD_RESULT
+  if (!entry) {
+    // Publish explicitly authored style defaults without requiring editor storage.
+    // Text-only callers keep their existing CSS and forwarded inline styles.
+    if (!defaultValues) return PROD_RESULT
+    const keys = (sourceDefaultKeys ?? Object.keys(defaultValues ?? {}).filter(key => defaultValues[key] !== null)).filter(key => key !== 'text')
+    if (!keys.length) return PROD_RESULT
+    return { ref: null, props: { style: buildTextStyle({
+      coordinateSpace, defaults: defaultValues, values: defaultValues, sourceDefaultKeys: keys,
+    }) }, text: undefined, defaultText: defaultValues?.text }
+  }
   if (sourceRevision && entry.sourceRevision !== sourceRevision) {
     let values
     if (sourceRevisionStrategy === 'replace') {

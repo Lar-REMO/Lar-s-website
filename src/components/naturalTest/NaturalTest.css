@@ -56,10 +56,10 @@ body .natural-test .nt-title-decoration--overview .nt-decoration{translate:50% 0
 
 /* Topic contents belong to selection, not camera tier. Their opacity never
    consumes --nt-circle-visibility, and zooming does not restart the animation. */
-body .natural-test .nt-category[data-expanded="true"]>.nt-entry{visibility:visible;pointer-events:auto;animation:nt-arrive 1100ms var(--nt-easing) both;animation-delay:calc(250ms + var(--nt-entry-order) * 110ms)}
-body .natural-test .nt-category[data-expanded="false"]>.nt-entry{visibility:hidden;pointer-events:none;animation:none}
+body .natural-test .nt-category[data-expanded="true"]>.nt-entry,body .natural-test .nt-category[data-expanded="true"]>.rx-contained-entries>.nt-entry{visibility:visible;pointer-events:auto;animation:nt-arrive 1100ms var(--nt-easing) both;animation-delay:calc(250ms + var(--nt-entry-order) * 110ms)}
+body .natural-test .nt-category[data-expanded="false"]>.nt-entry,body .natural-test .nt-category[data-expanded="false"]>.rx-contained-entries>.nt-entry{visibility:hidden;pointer-events:none;animation:none}
 body .natural-test .nt-category[data-expanded="true"]>.nt-category-intro{opacity:1}
-@media(prefers-reduced-motion:reduce){body .natural-test .nt-category[data-expanded="true"]>.nt-entry{animation:none!important}}
+@media(prefers-reduced-motion:reduce){body .natural-test .nt-category[data-expanded="true"]>.nt-entry,body .natural-test .nt-category[data-expanded="true"]>.rx-contained-entries>.nt-entry{animation:none!important}}
 /* Compact world-space groups retain the atlas's offset columns. */
 .natural-test .nt-category-intro{width:85%;margin:18px 0;font-size:23px;line-height:1.5}
 .natural-test .nt-category-circle{width:1200px;height:1200px;left:45px;top:20px}
@@ -114,3 +114,9 @@ body .natural-test .nt-category[data-expanded="true"]>.nt-category-intro{opacity
   .natural-test .nt-heading p { margin:4px 0 0; font-size:9px; line-height:1.5; overflow-wrap:anywhere; }
   .natural-test .nt-reading,.natural-test .nt-viewport { top:var(--nt-mobile-header); }
 }
+/* Permanent cross-atlas navigation; uses the application's normal page history. */
+.natural-test.has-world-switch .nt-controls>p{visibility:hidden}
+.nt-world-switch{position:absolute;z-index:5;bottom:24px;left:5vw;display:flex;align-items:center;gap:10px;color:var(--edition-ink);font:11px var(--body)}
+.natural-test .nt-world-switch button{border:1px solid var(--edition-line);border-radius:16px;background:var(--edition-paper);padding:7px 13px;color:inherit;font:inherit}
+.natural-test .nt-world-switch button[aria-pressed=true]{background:var(--edition-mint)}
+@media(max-width:1000px){.nt-world-switch{left:18px}}

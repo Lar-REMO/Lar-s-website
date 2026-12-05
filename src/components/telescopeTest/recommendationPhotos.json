@@ -16,18 +16,18 @@
     }
   },
   "il": {
-    "image": "/images/telescope/recommendations/il-keelung.jpg",
-    "imageAlt": "台灣・基隆港：基隆市",
+    "image": "/images/telescope/recommendations/il-disneyland.jpg",
+    "imageAlt": "在湛藍的天空下，巴黎迪士尼樂園色彩繽紛，標誌性建築林立，遊客熙熙攘攘。",
     "photoCredit": {
-      "title": "基隆市",
-      "author": "Alix Lee",
-      "sourceUrl": "https://www.pexels.com/zh-tw/photo/26065891/",
+      "title": "日光下的巴黎迪士尼樂園活力四射",
+      "author": "Vinícius Vieira ft",
+      "sourceUrl": "https://www.pexels.com/zh-tw/photo/35176022/",
       "sourceLabel": "Pexels 原始照片頁 ↗",
       "license": "Pexels License",
       "licenseVersion": null,
       "licenseUrl": "https://www.pexels.com/license/",
       "modifications": "使用 Pexels 官方 1200px 等比例壓縮 JPEG（auto=compress、cs=tinysrgb、fit=max）；未指定裁切，本站未拉伸、調色或再次轉檔。網頁以 object-fit: cover 置中等比例填滿圖框，超出部分僅於顯示時裁切；本地圖檔未變更。",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-04",
       "width": 1200,
       "height": 800
     }

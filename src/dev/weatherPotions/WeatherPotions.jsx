@@ -229,9 +229,9 @@ export default function WeatherPotions({ onBack, onHome, onReady } = {}) {
     <header className="edition-header wp-header">
       {onBack
         ? <nav className="wp-back-nav" aria-label="天氣研究頁導覽"><button type="button" onClick={() => {release();onBack()}}>BACK</button></nav>
-        : <a className="edition-wordmark" href="/?edition=main" onClick={event => { if(onHome){event.preventDefault();release();onHome()} }}><span>✧</span><span data-dev-text-dynamic>The Wizard’s<br /><b>GENESIS</b></span></a>}
+        : <a className="edition-wordmark" href={`${import.meta.env.BASE_URL}#/main`} onClick={event => { if(onHome){event.preventDefault();release();onHome()} }}><span>✧</span><span data-dev-text-dynamic>The Wizard’s<br /><b>GENESIS</b></span></a>}
       <p>The Wizard’s GENESIS <i>／</i> 研究手冊</p>
-      {!onBack && <nav aria-label="天氣研究頁導覽"><span>06 / 魔法天氣藥水</span><a href="/?edition=main">世界封面 ↗︎</a></nav>}
+      {!onBack && <nav aria-label="天氣研究頁導覽"><span>06 / 魔法天氣藥水</span><a href={`${import.meta.env.BASE_URL}#/main`}>世界封面 ↗︎</a></nav>}
     </header>
     <section className="wp-layout">
       <aside className="wp-introduction">

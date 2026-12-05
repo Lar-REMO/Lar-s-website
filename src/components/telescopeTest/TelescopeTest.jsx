@@ -7,7 +7,7 @@ import RecommendationPhoto from './RecommendationPhoto'
 import YutaLive2D from './YutaLive2D'
 import { useLargeFrameTools, useTelescopeSquarePlacement, useLargeFrameDots, useCoordinateClearance } from './telescopePlacement'
 import { ANIMATION, COLLECTION_KEY, COLORS } from './data'
-import { RANDOM_LOCATIONS, RECOMMENDATIONS, sameObservation, readObservations } from './observations'
+import { RANDOM_LOCATIONS, RECOMMENDATIONS, RECOMMENDATION_ERRORS, sameObservation, readObservations } from './observations'
 import { charactersWithProfiles, findCharacterProfile } from '../../dev/characters/characters'
 import CharacterFile from '../../dev/characters/CharacterFile'
 import '../../dev/characters/characters.css'
@@ -276,6 +276,7 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
         <section className="tt-recommendations-panel" hidden={tab !== 'recommendations'} aria-label="角色推薦地點">
           <h3>大家推薦</h3>
           <p className="tt-recommendations-intro">{RECOMMENDATIONS.length} 位角色分享各自感興趣的地方。選擇「前往觀測」可先定位，再放大查看地點標記。</p>
+          {RECOMMENDATION_ERRORS.length > 0 && <p className="tt-recommendations-error" role="status">部分推薦資料暫時無法顯示：{RECOMMENDATION_ERRORS.map(error => error.name).join('、')}。其他推薦仍可正常使用。</p>}
           <div className="tt-recommendation-list">
             {RECOMMENDATIONS.map(place => <RecommendationCard
               key={place.id}

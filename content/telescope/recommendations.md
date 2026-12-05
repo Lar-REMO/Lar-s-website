@@ -27,18 +27,18 @@
 ## il
 - characterId: il
 - characterName: 伊爾
-- locationName: 台灣・基隆港
-- englishName: Port of Keelung
-- country: 台灣
-- quote: 雖然我不喜歡吃海鮮⋯⋯但這種有年代感的港口我非常喜歡。
-- introduction: 位於台灣北部，是台灣重要的國際商港之一。港口周圍環繞著山丘與城市街道，見證了台灣北部的海運貿易與城市發展。
-- visitInfo: 可沿港區周邊欣賞港景，部分碼頭屬管制區域。
-- latitude: 25.1528
-- longitude: 121.7563
-- zoom: 14
-- website: https://www.twport.com.tw/
+- locationName: 美國・加州迪士尼樂園
+- englishName: Disneyland Park
+- country: 美國
+- quote: 明明沒有魔法還能造出那麼奇幻的世界...！好想見到死侍喔
+- introduction: 位於美國加州安那罕，是全球第一座迪士尼樂園。園內以睡美人城堡為地標，從美國小鎮大街走進幻想世界，可以看見童話故事裡的場景化為街道、建築與遊樂設施。
+- visitInfo: 入園需購票，購票前可上官網確認開園時間與當日的入園預約規定。
+- latitude: 33.8121
+- longitude: -117.9190
+- zoom: 16
+- website: [https://disneyland.disney.go.com/destinations/disneyland/](https://disneyland.disney.go.com/destinations/disneyland/)
 - avatarPath: Art/avatar/伊爾.jpg
-- photoPath: /images/telescope/recommendations/il-keelung.jpg
+- photoPath: /images/telescope/recommendations/il-disneyland.jpg
 
 ## ost
 - characterId: ost
@@ -129,7 +129,7 @@
 - country: 美國
 - quote: 地熱、地形、水文……光是這一個地方，就有好多值得記錄的東西！我還想看看西頓動物故事集裡的場景呢。
 - introduction: 位於美國亞利桑那州，由科羅拉多河及長期侵蝕作用塑造而成。峽谷岩壁呈現不同地質年代的岩層，是研究地球歷史與河流侵蝕的重要場所。
-- visitInfo: 南緣全年開放，北緣部分道路與設施受季節影響。
+- visitInfo: 南緣為全年開放，北緣部分道路與設施則受季節影響。
 - latitude: 36.0602
 - longitude: -112.1068
 - coordinateNote: 馬瑟觀景點代表座標

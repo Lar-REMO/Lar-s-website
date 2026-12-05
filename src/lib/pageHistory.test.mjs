@@ -32,13 +32,17 @@ test('all durable routes round-trip, while transient phases and unknown routes a
   assert.equal(screenFromUrl('https://example.test/?edition=unknown'), 'intro')
 })
 
-test('URL writes preserve the base, hash, unrelated queries; legacy dev routes normalize', () => {
+test('Hash routes preserve deployment subpaths and unrelated queries; dev entries remain intact', () => {
   const url = new URL(pageUrl('https://example.test/Lar-s-website/?dev=big-test&editor=text#notes', 'big-test'))
   assert.equal(url.pathname, '/Lar-s-website/')
   assert.equal(url.hash, '#notes')
   assert.equal(url.searchParams.get('editor'), 'text')
-  assert.equal(url.searchParams.get('edition'), 'lab')
-  assert.equal(url.searchParams.has('dev'), false)
+  assert.equal(url.searchParams.has('edition'), false)
+  assert.equal(url.searchParams.get('dev'), 'big-test')
+  const formal = new URL(pageUrl('https://example.test/Lar-s-website/?edition=human&editor=text', 'human-test'))
+  assert.equal(formal.pathname, '/Lar-s-website/')
+  assert.equal(formal.hash, '#/human')
+  assert.equal(formal.search, '?editor=text')
   assert.equal(screenFromUrl('https://example.test/?dev=globe-test', true), 'globe')
   assert.equal(screenFromUrl('https://example.test/?dev=globe-test', false), 'intro')
   assert.equal(canonicalScreen('telescope-test'), 'telescope')
@@ -124,6 +128,17 @@ test('StrictMode setup replay and resource retries never add history; intro has 
   history.commit('comic'); screen = 'comic'; history.save()
   history.commit('comic')
   assert.equal(view.length, 2)
-  assert.equal(new URL(view.location.href).searchParams.get('edition'), 'story')
+  assert.equal(new URL(view.location.href).hash, '#/story')
   stop()
 })
+
+test('Legacy URLs normalize without adding a history entry and hash routes win', () => {
+  const view = browser('https://example.test/project/?edition=natural');
+  const history = createPageHistory(view, readPageEntry(view));
+  const stop = history.start({capture:()=>({screen:'natural-test'}),onPending(){}});
+  assert.equal(view.location.href, 'https://example.test/project/#/natural');
+  assert.equal(view.length, 1);
+  assert.equal(screenFromUrl('https://example.test/project/?edition=human#/natural'), 'natural-test');
+  assert.equal(pageUrl('https://example.test/project/#/human', 'intro'), 'https://example.test/project/');
+  stop();
+});

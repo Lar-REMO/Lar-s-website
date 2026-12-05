@@ -18,6 +18,9 @@ import HistoryLabel from './HistoryLabel'
 import ExtraSquares from './ui/ExtraSquares'
 import HistoryProgress from './ui/HistoryProgress'
 import { personAnchor, personContour } from './labelPosition'
+import { scheduleStagePreload } from '../../lib/stagePreload'
+import { warmScreen } from '../../pages/pageModules'
+import { PORTRAIT_GATE, createPresentationClock } from '../../lib/portraitGate'
 import './history.css'
 import './ui/entry-detail.css'
 import './ui/reading-progress.css'
@@ -43,6 +46,10 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     let titleGeometry = null
     let lastCamera = NaN, lastScale = NaN, priorityKey = '', lastPointer = null
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const touchDevice = matchMedia('(pointer: coarse)').matches
+    const portrait = matchMedia(PORTRAIT_GATE), clock = createPresentationClock()
+    let visible = !portrait.matches
+    if (!visible) clock.pause()
     const profile = createDiagnostics(host)
     const traceOpening = new URLSearchParams(location.search).get('profile') === '1'
     const openingTrace = []
@@ -54,12 +61,12 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     const poses = ASSETS.map(() => null)
     const gesture = createEntryGesture(C.entryGesture)
     let openingStart = null, openingSet = new Set(), warming = null, warmCamera = null
-    const openingAnimations = new Set(), openingActors = new Map()
-    let hovered = -1, pointerIntent = false, touchMode = false, touchSelected = -1, ignoreMouseUntil = 0, touchTransition = null
+    const openingAnimations = new Set(), openingActors = new Map(), pausedAnimations = new Set()
+    let hovered = -1, pointerIntent = false, touchMode = false, touchSelected = -1, ignoreMouseUntil = 0, touchTransition = null, preparedTouch = null
     const stops = eraStops(ASSETS, HISTORY_LABELS)
     let mouse = null, pointerDX = 0, pointerDY = 0, lastHoverHit = 0, lastWheel = -Infinity, hoverTimer = 0
     let arrowDismissed = false, entryRequested = false
-    let initialHint = null
+    let initialHint = null, cancelNextStage = null, nextStageScheduled = false
     const openingDuration = Math.max(...ASSETS.map(a => { const g=openingSettings(a,C.entrance);return g.delay+g.duration }))
     const parallax = { position: 0, velocity: 0, scrollVelocity: 0 }
     const rendered = ASSETS.map(() => false)
@@ -87,15 +94,23 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       })
     }
     const loader = createImageLoader(ASSETS, nodes, () => { if (alive) request() })
-    loader.setBackgroundPaused(!reduced.matches)
+    loader.setBackgroundPaused(true)
+    loader.setSuspended(!visible)
     function prioritize() {
-      const staging = !reduced.matches && (openingStart === null || performance.now() - openingStart < openingDuration)
+      const staging = !reduced.matches && (openingStart === null || clock.now() - openingStart < openingDuration)
       const touchMargin = touchTransition ? Math.abs(camera-target)*max+40 : 0
-      const indices = required(target, staging ? 40 : Math.max(240, width * .5, touchMargin))
-      const key = indices.join(',')
+      // Mobile decodes only the current/swept viewport and a small lookahead.
+      // Preserve a finger-down prefetch until release instead of overwriting it
+      // with the stationary camera's priority on the next animation frame.
+      const destination = touchDevice && preparedTouch !== null ? preparedTouch : target
+      const indices = touchDevice
+        ? required((camera + destination) / 2, Math.abs(camera - destination) * max / 2 + (staging ? 40 : Math.max(40, width * .15)))
+        : [...new Set([...required(camera, staging ? 40 : Math.max(240, width * .5)), ...required(target, staging ? 40 : Math.max(240, width * .5, touchMargin))])]
+      const immediate = required(camera, 40)
+      const key = `${indices.join(',')}:${immediate.join(',')}`
       if (key !== priorityKey) {
         priorityKey = key
-        loader.prioritize(indices, (target * max + width / 2) / scale)
+        loader.prioritize(indices, (camera * max + width / 2) / scale, immediate)
       }
     }
     function pickPerson(x, y) {
@@ -125,7 +140,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     }
     function requestEntry() {
       if (entryRequested || disabledRef.current || !ready || camera !== 0 ||
-        (!reduced.matches && performance.now()-openingStart < openingDuration)) return
+        (!reduced.matches && clock.now()-openingStart < openingDuration)) return
       entryRequested = true
       entryHint.current.disabled = true
       host.dataset.entryState = 'requested'
@@ -137,7 +152,8 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     }
     function render(time) {
       frame = 0
-      if (!alive) return
+      if (!alive || !visible) return
+      time = clock.now(time)
       if (layoutDirty) { resize(); layoutDirty = false }
       const start = performance.now(), continuing = previous !== 0
       const dt = Math.min((time - (previous || time - 16)) / 1000, .032)
@@ -145,7 +161,10 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       prioritize()
       // Never move into a cold, undecoded viewport. Loads trigger another frame;
       // there is no retry loop or continuous RAF while waiting for I/O.
-      const canPresent = required(target, touchTransition ? Math.abs(camera-target)*max+40 : 40).every(i => ['ready', 'failed'].includes(loader.state[i]))
+      const presentationIndices = touchDevice && touchTransition
+        ? required((camera + target) / 2, Math.abs(camera - target) * max / 2 + 40)
+        : [...new Set([...required(camera, 40), ...required(ready ? followWheelCamera(camera,target,dt,max,reduced.matches) : target, 40)])]
+      const canPresent = presentationIndices.every(i => ['ready', 'failed'].includes(loader.state[i]))
       if (canPresent) {
         if (touchTransition) {
           touchTransition.at ??= time
@@ -202,7 +221,11 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       const opening = !reduced.matches && elapsed < openingDuration
       moving ||= opening || Boolean(touchTransition && canPresent) || Boolean(canPresent && camera !== target)
       host.dataset.opening = opening ? 'playing' : 'complete'
-      loader.setBackgroundPaused(opening)
+      loader.setBackgroundPaused(true)
+      if (!opening && !nextStageScheduled) {
+        nextStageScheduled = true
+        cancelNextStage = scheduleStagePreload(() => warmScreen('comic'))
+      }
       if (travel !== 0 && !arrowDismissed) { arrowDismissed = true; arrow.current.dataset.dismissed = 'true' }
       const atEnd = camera === 0 && !opening && ready
       entryHint.current.dataset.visible = String(atEnd)
@@ -308,9 +331,9 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       if (moving) request()
       else previous = 0
     }
-    function request() { if (!frame && alive) frame = requestAnimationFrame(render) }
+    function request() { if (!frame && alive && visible) frame = requestAnimationFrame(render) }
     function resize() {
-      pointerIntent = false; hovered = touchSelected = -1; touchTransition = null
+      pointerIntent = false; hovered = touchSelected = -1; touchTransition = null; preparedTouch = null
       const area = readElementFrame(host)
       width = area.width; height = area.height
       scale = Math.max(height / C.height, width / C.width)
@@ -340,7 +363,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       const unit = e.deltaMode === 1 ? C.scroll.linePixels : e.deltaMode === 2 ? height : 1
       const dx = e.deltaX * unit, dy = e.deltaY * unit
       const travel = Math.abs(dx) > Math.abs(dy) ? dx : -dy
-      const now = performance.now()
+      const now = clock.now()
       if(touchTransition)target=camera
       touchMode = false; touchSelected = -1; touchTransition = null
       lastWheel = now; hovered = -1; pointerIntent = false
@@ -353,16 +376,16 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       request()
     }
     function pointer(e) {
-      if(touch.move(e)){touchSelected=hovered=-1;request()}
+      if(touch.move(e) && (touchSelected !== -1 || hovered !== -1)){touchSelected=hovered=-1;request()}
       if(e.pointerType !== 'mouse')return
-      if(performance.now()<ignoreMouseUntil)return
+      if(clock.now()<ignoreMouseUntil)return
       touchMode=false;touchSelected=-1
       if (e.pointerType === 'mouse') {
         mouse = [e.clientX, e.clientY]; pointerIntent = true
         pointerDX = lastPointer ? e.clientX - lastPointer[0] : 0
         pointerDY = lastPointer ? e.clientY - lastPointer[1] : 0
         clearTimeout(hoverTimer)
-        if (performance.now() - lastWheel < C.hover.scrollQuietMs) hoverTimer = setTimeout(request, C.hover.scrollQuietMs)
+        if (clock.now() - lastWheel < C.hover.scrollQuietMs) hoverTimer = setTimeout(request, C.hover.scrollQuietMs)
       }
       if (lastPointer) {
         inputX += clamp(e.clientX - lastPointer[0], -80, 80) * C.motion.pointerGain
@@ -379,19 +402,22 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
         // Start decoding the next stop while the finger is still down. The
         // camera remains unchanged until release, preserving one-era gestures.
         const destination=nextEra(stops,target,forward)
-        const margin=Math.abs(camera-destination)*max+40
-        loader.prioritize(required(destination,margin),(destination*max+width/2)/scale)
+        preparedTouch=destination
+        const indices=touchDevice
+          ? required((camera+destination)/2,Math.abs(camera-destination)*max/2+Math.max(40,width*.15))
+          : required(destination,Math.abs(camera-destination)*max+40)
+        loader.prioritize(indices,(destination*max+width/2)/scale)
       },
       tap(x,y) {
         if(disabledRef.current || !ready)return
-        touchMode=true;ignoreMouseUntil=performance.now()+500
+        touchMode=true;ignoreMouseUntil=clock.now()+500
         touchSelected=pickPerson(x,y);hovered=touchSelected
         pointerIntent=false;mouse=null
         request()
       },
       swipe(forward,pixels) {
         if(disabledRef.current || !ready)return
-        const now=performance.now()
+        const now=clock.now()
         touchMode=true;touchSelected=hovered=-1;pointerIntent=false;mouse=null
         ignoreMouseUntil=now+500
         const destination=nextEra(stops,target,forward)
@@ -410,10 +436,10 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       if(e.target.closest('button, a, input, select, textarea, [role=button]')){touch.cancel(e);touch.clearClickSuppression();return}
       if(disabledRef.current)return
       touch.start(e)
-      if(e.pointerType!=='mouse'){touchMode=true;ignoreMouseUntil=performance.now()+500;lastPointer=null;pointerIntent=false}
+      if(e.pointerType!=='mouse'){touchMode=true;ignoreMouseUntil=clock.now()+500;lastPointer=null;pointerIntent=false}
     }
-    function touchEnd(e) { touch.end(e) }
-    function touchCancel(e) { touch.cancel(e) }
+    function touchEnd(e) { touch.end(e); preparedTouch=null }
+    function touchCancel(e) { touch.cancel(e); preparedTouch=null }
     function preference() {
       if (reduced.matches) {
         warming=[]
@@ -422,6 +448,25 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       }
       lastScale = NaN; request()
     }
+    function orientation() {
+      const next = !portrait.matches
+      if (next === visible) return
+      visible = next
+      loader.setSuspended(!visible)
+      if (!visible) {
+        clock.pause(); cancelAnimationFrame(frame); frame = 0; previous = 0
+        clearTimeout(hoverTimer)
+        host.getAnimations({ subtree: true }).forEach(animation => {
+          if (animation.playState === 'running') { pausedAnimations.add(animation); animation.pause() }
+        })
+      } else {
+        clock.resume()
+        pausedAnimations.forEach(animation => { if (animation.playState === 'paused') animation.play() })
+        pausedAnimations.clear()
+        layoutDirty = true; priorityKey = ''; request()
+      }
+    }
+    portrait.addEventListener('change', orientation)
     const observer = new ResizeObserver(() => { layoutDirty = true; request() })
     observer.observe(host)
     entryHint.current.addEventListener('click', requestEntry)
@@ -437,7 +482,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     request()
     return () => {
       if (disposed) return
-      disposed = true; alive = false; openingAnimations.forEach(a=>a.cancel());openingAnimations.clear();openingActors.clear(); clearTimeout(hoverTimer); cancelAnimationFrame(frame); observer.disconnect(); loader.dispose(); profile.dispose()
+      disposed = true; alive = false; cancelNextStage?.(); openingAnimations.forEach(a=>a.cancel());openingAnimations.clear();openingActors.clear(); clearTimeout(hoverTimer); cancelAnimationFrame(frame); observer.disconnect(); loader.dispose(); profile.dispose()
       entryHint.current?.removeEventListener('click', requestEntry)
       host.removeEventListener('wheel', wheel)
       host.removeEventListener('pointerdown', touchStart)
@@ -448,6 +493,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       host.removeEventListener('lostpointercapture', touchCancel)
       host.removeEventListener('click', touch.click, true)
       reduced.removeEventListener('change', preference)
+      portrait.removeEventListener('change', orientation)
     }
   }, [])
   return <main ref={viewport} data-leaving={String(leaving)} aria-busy={disabled} data-entry-state="idle" className="history-viewport" aria-label="人類發展史橫向長圖" style={{ background: C.background, '--arrow-left': `${C.arrow.left}px`, '--arrow-top': C.arrow.top, '--arrow-size': `${C.arrow.size}px`, '--arrow-travel': `${C.arrow.travel}px`, '--arrow-cycle': `${C.arrow.cycleMs}ms`, '--arrow-fade': `${C.arrow.fadeMs}ms`, '--hint-fade': `${C.entryHint.fadeMs}ms` }}>

@@ -138,7 +138,7 @@ function DialogueText({ number }) {
       ref={editable.ref}
       {...editable.props}
       data-text-editor-resizable=""
-      style={{ ...initialStyle, ...editableStyle, ...(editableStyle?.height != null ? { maxHeight: 'none' } : {}) }}
+      style={{ ...initialStyle, ...editableStyle, '--dialogue-authored-font-size': editableStyle?.fontSize ?? initialStyle.fontSize, '--dialogue-text-x': `${defaultValues.x ?? 0}px`, '--dialogue-text-y': `${defaultValues.y ?? 0}px`, ...(editableStyle?.height != null ? { maxHeight: 'none' } : {}) }}
       className="b-comic-dialogue-text"
     >
       {editable.text ?? editable.defaultText ?? defaultValues.text}
