@@ -3,7 +3,7 @@ import { MOTION } from '../bigTest/config'
 import posterSources from './posterSources.json'
 import characterManifest from '../../../Art/ball/web/characters.json'
 import { buildDialogueCatalog, parseChatMarkdown } from './dialogueMarkdown'
-const workMarkdownFiles = import.meta.glob('/content/ball/*.md', { eager: true, query: '?raw', import: 'default' })
+const workMarkdownFiles = import.meta.glob(['/content/ball/*.md', '!/content/ball/earth-recommendations-info.md'], { eager: true, query: '?raw', import: 'default' })
 export const WORK_MARKDOWN = Object.fromEntries(Object.entries(workMarkdownFiles).map(([path, markdown]) => {
   const id = path.match(/\/([^/]+)\.md$/)?.[1]
   if (!id) throw new Error(`Invalid Ball work Markdown path: ${path}`)

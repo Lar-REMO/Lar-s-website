@@ -1,0 +1,66 @@
+/* The page owns header/stage sizing. Legacy edition and compact rules must not
+   independently choose a header height, stage offset or dialogue reservation. */
+body .ball-test {
+  --ball-edge:clamp(24px,5vw,96px);
+  --ball-dialogue-height:clamp(132px,calc(15dvh + 10px),172px);
+  --ball-bottom:clamp(8px,1.5dvh,16px);
+  --ball-stage-gap:clamp(12px,2dvh,25px);
+  --ball-reserved:calc(var(--ball-dialogue-height) + var(--ball-bottom) + 16px);
+  overflow:hidden;
+}
+body .ball-test .ball-page {
+  position:absolute; inset:0; width:min(100%,1920px); min-height:0;
+  margin-inline:auto; display:grid; grid-template-rows:auto minmax(0,1fr);
+}
+body .ball-test .ball-header {
+  position:relative; inset:auto; height:auto; min-height:0;
+  display:flex; flex-wrap:wrap; align-items:center; align-content:normal;
+  gap:12px 24px; padding:clamp(12px,2dvh,20px) var(--ball-edge);
+}
+.ball-heading { flex:1 0 auto; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+body .ball-test .ball-header h1 { margin:0; font-size:clamp(28px,3.3vw,50px); line-height:1.15; }
+body .ball-test .ball-header-tools { flex:0 1 auto; width:auto; min-width:0; max-width:100%; gap:8px; }
+body .ball-test .ball-header::before { content:""; position:absolute; inset:0 auto 0 50%; width:100vw; transform:translateX(-50%); background:inherit; border-bottom:inherit; z-index:-1; pointer-events:none; }
+body .ball-test .ball-header nav { flex:1 1 auto; width:auto; margin:0; min-width:0; justify-content:flex-end; }
+body .ball-test .ball-header nav button { white-space:nowrap; min-height:36px; padding:8px 14px; font:11px/1.4 var(--body); }
+body .ball-test .ball-mode-button { width:88px; min-width:88px; min-height:36px; }
+body .ball-test .ball-mode-help { width:28px; min-width:28px; height:28px; min-height:28px; padding:0; }
+body .ball-test .ball-index-trigger { min-height:36px; }
+body .ball-test .ball-stage { position:relative; inset:auto; min-height:0; }
+body .ball-test .ball-selector {
+  top:var(--ball-stage-gap); bottom:var(--ball-reserved);
+  left:50%; width:min(34%,640px); min-width:280px;
+  transform:translateX(-50%); gap:clamp(7px,1.1dvh,12px); min-height:0;
+}
+body .ball-test .ball-arrow { min-height:32px; padding:7px 15px; flex-shrink:0; }
+body .ball-test .ball-portrait {
+  top:calc(var(--ball-stage-gap) + 36px); bottom:var(--ball-reserved);
+  width:min(23%,400px);
+}
+body .ball-test .ball-portrait-left { left:5%; }
+body .ball-test .ball-portrait-right { right:5%; }
+body .ball-test .ball-character-dialogue-slot {
+  height:var(--ball-dialogue-height); bottom:var(--ball-bottom); width:44%;
+}
+body .ball-test button.ball-character-dialogue { padding:clamp(9px,1.4dvh,13px) clamp(14px,1.5vw,22px) 8px; }
+body .ball-test .ball-character-dialogue-text { font-size:clamp(13px,1.12vw,17px); line-height:1.6; }
+body .ball-test .ball-submission-entry { left:var(--ball-edge); top:calc(100% + 12px); }
+body .ball-test .ball-modal { padding:clamp(16px,2dvh,24px); }
+body .ball-test .ball-work-dialog:not(.ball-index-dialog) {
+  width:min(1000px,calc(100vw - 48px)); height:min(760px,calc(100dvh - 48px));
+  max-height:calc(100dvh - 32px); min-height:0;
+}
+body .ball-test .ball-work-dialog > header { padding:clamp(12px,2dvh,18px) 24px; }
+body .ball-test .ball-work-scroll {
+  flex:1; min-height:0; height:auto; overflow:hidden;
+  grid-template-columns:minmax(0,.7fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr); gap:clamp(16px,2vw,28px);
+  padding:clamp(16px,2dvh,24px);
+}
+body .ball-test .ball-work-art { min-width:0; min-height:0; height:100%; aspect-ratio:auto; }
+body .ball-test .ball-work-art .ball-cover-image--detail { object-fit:contain; width:100%; height:100%; }
+body .ball-test .ball-work-scroll > :last-child { min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+body .ball-test .ball-work-dialog--music .ball-work-scroll { grid-template-columns:minmax(0,1fr); }
+body .ball-test .ball-work-markdown-title { overflow-wrap:anywhere; }
+body .ball-test .ball-info-panel { max-height:calc(100dvh - 36px); }
+body .ball-test .ball-info-heading { position:relative; flex-shrink:0; }

@@ -40,7 +40,7 @@ function ReadingBlocks({chapter,shown,active,world}){
 }
 export default function Dialogue({record,world,index,onClose}){
  const dialog=useRef(null),timer=useRef(null),[visible,setVisible]=useState(false),[last,setLast]=useState(0)
- useEffect(()=>{if(index===null)return;clearTimeout(timer.current);setLast(index);dialog.current?.showModal();requestAnimationFrame(()=>setVisible(true));return()=>clearTimeout(timer.current)},[index])
+ useEffect(()=>{if(index===null)return;clearTimeout(timer.current);setLast(index);dialog.current?.showModal();const frame=requestAnimationFrame(()=>setVisible(true));return()=>{cancelAnimationFrame(frame);clearTimeout(timer.current)}},[index])
  useEffect(()=>()=>clearTimeout(timer.current),[])
  const dismiss=()=>{setVisible(false);timer.current=setTimeout(()=>{dialog.current?.close();onClose()},300)}
  const [active,setActive]=useState(0),[member,setMember]=useState(null)

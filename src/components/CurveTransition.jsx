@@ -37,27 +37,27 @@ const curve = (initialPath, targetPath) => ({
 
 const translationFor = height => ({
   idle: {
-    top: `${height}px`,
+    transform: `translateY(${height}px)`,
   },
   covering: {
-    top: '-300px',
+    transform: 'translateY(-300px)',
     transition: {
       duration: MOTION.travel,
       ease: [0.76, 0, 0.24, 1],
     },
   },
   covered: {
-    top: '-300px',
+    transform: 'translateY(-300px)',
   },
   revealing: {
-    top: `${-height}px`,
+    transform: `translateY(${-height}px)`,
     transition: {
       duration: MOTION.travel,
       delay: MOTION.travelRevealDelay,
       ease: [0.76, 0, 0.24, 1],
     },
     transitionEnd: {
-      top: `${height}px`,
+      transform: `translateY(${height}px)`,
     },
   },
 })
@@ -87,45 +87,48 @@ export default function CurveTransition({ phase, onAnimationComplete, theme }) {
       style={{ pointerEvents: phase === 'idle' ? 'none' : 'auto', '--curve-overscan': '600px', '--curve-background': theme?.background || '#FDF9EE', backgroundColor: phase === 'covered' && theme ? theme.background : undefined }}
     >
       {width != null && (
-        <motion.svg
+        <motion.div className="curve-transition-track"
           variants={reduced?{...translate,covering:{...translate.covering,transition:{duration:.01}},revealing:{...translate.revealing,transition:{duration:.01}}}:translate}
           initial="idle"
           animate={phase}
           onAnimationComplete={onAnimationComplete}
-          width={width}
-          height={height + 600}
-          viewBox={`0 0 ${width} ${height + 600}`}
-          preserveAspectRatio="xMidYMid meet"
         >
-          <motion.path
-            className="curve-transition-shape"
-            variants={reduced?{idle:{d:targetPath},covering:{d:initialPath,transition:{duration:.01}},covered:{d:initialPath},revealing:{d:targetPath,transition:{duration:.01}}}:curve(initialPath, targetPath)}
-            initial="idle"
-            animate={phase}
-          />
-          {theme && <g>
-            {[1,2,3].map(ring => {
-              const radius = size * (.57 + ring * .16)
-              return <motion.g key={ring} initial={false} animate={{scale:phase==='revealing'?1.18:1,opacity:phase==='idle'?0:.55,rotate:phase==='revealing'?12:0}} transition={{duration:reduced?0:.5,delay:reduced?0:ring*.035}} style={{transformOrigin:`${width/2}px ${300+height/2}px`}}>
-                <g transform={`translate(${width/2} ${300+height/2})`}>
-                  <g>
-                    {ring === 1 && !reduced && phase !== 'idle' && <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.5s" repeatCount="indefinite" />}
-                    <circle r={radius} fill="none" stroke={theme.squareColor} strokeWidth={ring===1?2:1} strokeDasharray={ring===2?'4 9':undefined}/>
-                    {ring === 1 && [{angle:-38,extent:8},{angle:153,extent:5}].map(({angle,extent}) => {
-                      const radians = angle * Math.PI / 180
-                      const x = Math.cos(radians) * (radius + extent * .55)
-                      const y = Math.sin(radians) * (radius + extent * .55)
-                      const waist = extent * .24
-                      return <path key={angle} transform={`translate(${x} ${y})`} d={`M0 ${-extent} Q${waist} ${-waist} ${extent} 0 Q${waist} ${waist} 0 ${extent} Q${-waist} ${waist} ${-extent} 0 Q${-waist} ${-waist} 0 ${-extent}Z`} fill={theme.squareColor}/>
-                    })}
+          <svg
+            width={width}
+            height={height + 600}
+            viewBox={`0 0 ${width} ${height + 600}`}
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <motion.path
+              className="curve-transition-shape"
+              variants={reduced?{idle:{d:targetPath},covering:{d:initialPath,transition:{duration:.01}},covered:{d:initialPath},revealing:{d:targetPath,transition:{duration:.01}}}:curve(initialPath, targetPath)}
+              initial="idle"
+              animate={phase}
+            />
+            {theme && <g>
+              {[1,2,3].map(ring => {
+                const radius = size * (.57 + ring * .16)
+                return <motion.g key={ring} initial={false} animate={{scale:phase==='revealing'?1.18:1,opacity:phase==='idle'?0:.55,rotate:phase==='revealing'?12:0}} transition={{duration:reduced?0:.5,delay:reduced?0:ring*.035}} style={{transformOrigin:`${width/2}px ${300+height/2}px`}}>
+                  <g transform={`translate(${width/2} ${300+height/2})`}>
+                    <g>
+                      {ring === 1 && !reduced && phase !== 'idle' && <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.5s" repeatCount="indefinite" />}
+                      <circle r={radius} fill="none" stroke={theme.squareColor} strokeWidth={ring===1?2:1} strokeDasharray={ring===2?'4 9':undefined}/>
+                      {ring === 1 && [{angle:-38,extent:8},{angle:153,extent:5}].map(({angle,extent}) => {
+                        const radians = angle * Math.PI / 180
+                        const x = Math.cos(radians) * (radius + extent * .55)
+                        const y = Math.sin(radians) * (radius + extent * .55)
+                        const waist = extent * .24
+                        return <path key={angle} transform={`translate(${x} ${y})`} d={`M0 ${-extent} Q${waist} ${-waist} ${extent} 0 Q${waist} ${waist} 0 ${extent} Q${-waist} ${waist} ${-extent} 0 Q${-waist} ${-waist} 0 ${-extent}Z`} fill={theme.squareColor}/>
+                      })}
+                    </g>
                   </g>
-                </g>
-              </motion.g>
-            })}
-            <rect x={(width - size) / 2} y={300 + (height - size) / 2} width={size} height={size} rx={layout.radius} fill={theme.squareColor} />
-            <image href={theme.icon} x={(width - iconSize) / 2} y={300 + (height - iconSize) / 2} width={iconSize} height={iconSize} preserveAspectRatio="xMidYMid meet" />
-          </g>}
-        </motion.svg>
+                </motion.g>
+              })}
+              <rect x={(width - size) / 2} y={300 + (height - size) / 2} width={size} height={size} rx={layout.radius} fill={theme.squareColor} />
+              <image href={theme.icon} x={(width - iconSize) / 2} y={300 + (height - iconSize) / 2} width={iconSize} height={iconSize} preserveAspectRatio="xMidYMid meet" />
+            </g>}
+          </svg>
+        </motion.div>
       )}
     </div>,
     document.body,

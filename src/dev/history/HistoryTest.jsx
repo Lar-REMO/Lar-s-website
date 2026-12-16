@@ -103,9 +103,16 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       // Preserve a finger-down prefetch until release instead of overwriting it
       // with the stationary camera's priority on the next animation frame.
       const destination = touchDevice && preparedTouch !== null ? preparedTouch : target
-      const indices = touchDevice
+      let indices = touchDevice
         ? required((camera + destination) / 2, Math.abs(camera - destination) * max / 2 + (staging ? 40 : Math.max(40, width * .15)))
         : [...new Set([...required(camera, staging ? 40 : Math.max(240, width * .5)), ...required(target, staging ? 40 : Math.max(240, width * .5, touchMargin))])]
+      // Warm only the adjacent era views after settling. This avoids a cold
+      // decode wait on every swipe without resuming the full panorama queue.
+      if (touchDevice && ready && !staging && !touchTransition && preparedTouch === null && camera === target) {
+        indices = [...new Set([...indices,
+          ...required(nextEra(stops, camera, true), Math.max(40, width * .15)),
+          ...required(nextEra(stops, camera, false), Math.max(40, width * .15))])]
+      }
       const immediate = required(camera, 40)
       const key = `${indices.join(',')}:${immediate.join(',')}`
       if (key !== priorityKey) {
@@ -170,7 +177,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
           touchTransition.at ??= time
           const p = reduced.matches ? 1 : Math.min(1,(time-touchTransition.at)/C.entrance.layer.duration)
           camera = touchTransition.from + (target-touchTransition.from)*(1-(1-p)**3)
-          if(p===1) { camera=target;touchTransition=null }
+          if(p===1) { camera=target;touchTransition=null;prioritize() }
         } else camera = ready ? followWheelCamera(camera,target,dt,max,reduced.matches) : target
         if (!ready) {
           if (warmCamera !== camera) {

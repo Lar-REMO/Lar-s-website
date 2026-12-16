@@ -95,7 +95,7 @@ test('actual page touch callbacks reuse hover selection, close on blank, reset o
   assert.ok(source.includes('const travel = Math.abs(dx) > Math.abs(dy) ? dx : -dy'),'desktop wheel mapping remains intact')
 })
 
-test('mobile keeps decoded loads local and preserves a next-era prefetch across stationary frames',async()=>{
+test('mobile warms only adjacent eras and preserves finger-down priority without draining the panorama',async()=>{
   const {createImageLoader}=await import('./imageLoader.js')
   const started=[],finish=[]
   const assets=Array.from({length:5},(_,i)=>({x:i*100,width:20,src:`/${i}.PNG`}))
@@ -104,16 +104,16 @@ test('mobile keeps decoded loads local and preserves a next-era prefetch across 
   const source=fs.readFileSync(new URL('./HistoryTest.jsx',import.meta.url),'utf8')
   const block=source.slice(source.indexOf('    const loader = createImageLoader('),source.indexOf('    function pickPerson('))
   const context={createImageLoader,ASSETS:assets,nodes,alive:true,request(){},touchDevice:true,
-    visible:true,clock:{now:()=>1000},reduced:{matches:false},openingStart:0,openingDuration:0,performance:{now:()=>1000},
+    ready:true,nextEra,stops:[1,.75,.5,.25,0].map(camera=>({camera})),visible:true,clock:{now:()=>1000},reduced:{matches:false},openingStart:0,openingDuration:0,performance:{now:()=>1000},
     camera:1,target:1,preparedTouch:null,touchTransition:null,max:400,width:80,scale:1,priorityKey:'',
     required:(at,margin)=>assets.flatMap((a,i)=>a.x+a.width>=at*400-margin&&a.x<=at*400+80+margin?[i]:[]),
   }
   vm.createContext(context)
   vm.runInContext(block+'\nglobalThis.prefetch=prioritize;globalThis.imageLoader=loader',context)
   context.prefetch()
-  assert.deepEqual(started,[4])
+  assert.deepEqual(started,[4,3],'only the current and adjacent era start')
   finish[4]();await new Promise(resolve=>setImmediate(resolve))
-  assert.deepEqual(started,[4],'idle mobile must not decode the distant scene')
+  assert.deepEqual(started,[4,3],'idle mobile must not decode the distant scene')
   context.preparedTouch=.75
   context.prefetch()
   assert.deepEqual(started,[4,3],'finger-down prefetch loads the next stop')
@@ -122,5 +122,10 @@ test('mobile keeps decoded loads local and preserves a next-era prefetch across 
   assert.deepEqual(started,[4,3],'a stationary frame retains prefetch without draining the whole queue')
   assert.equal(context.imageLoader.state[0],'queued')
   assert.equal(context.camera,1,'preloading must not move the camera before release')
+  context.preparedTouch=null;context.camera=context.target=.75
+  context.prefetch()
+  assert.deepEqual(started,[4,3,2],'settling advances the bounded lookahead by one era')
+  assert.equal(context.imageLoader.state[0],'queued')
+  assert.equal(context.imageLoader.state[1],'queued')
   context.imageLoader.dispose()
 })

@@ -81,7 +81,6 @@ function App() {
   const [portalReveal, setPortalReveal] = useState(null)
   const [portalCurve, setPortalCurve] = useState(null)
   const portalCurveRef = useRef(null)
-  const transitionTimer = useRef(null)
   const comicHomePhaseRef = useRef('idle')
   const comicHomeLocked = useRef(false)
   const portalRevealLocked = useRef(false)
@@ -108,8 +107,6 @@ function App() {
     navigation.current.commit(screen)
     setRenderedScreen(canonicalScreen(screen))
   }
-
-  useEffect(() => () => window.clearTimeout(transitionTimer.current), [])
 
   useEffect(() => {
     const config = Object.values(PORTAL_COMICS).find(item => item.screen === (portalReveal?.destination || screenState) || item.destination === (portalReveal?.destination || screenState))
@@ -139,16 +136,31 @@ function App() {
   }
 
   // Keep the panorama opaque until ComicIntro has decoded its existing artwork.
-  // Reuse the App-owned 900ms entry transition, then release the old screen.
   const handleIntroDestinationReady = useCallback(() => {
-    if (screenState !== 'transitioning') return
-    setIntroDeparting(true)
-    window.clearTimeout(transitionTimer.current)
-    transitionTimer.current = window.setTimeout(() => {
+    if (screenState === 'transitioning') setIntroDeparting(true)
+  }, [screenState])
+
+  // Wait for the actual CSS fade after React commits the departure. A timer
+  // started before commit can unmount the panorama before its last frame.
+  useEffect(() => {
+    if (!introDeparting) return
+    let active = true
+    const finish = () => {
+      if (!active) return
       setScreenState('comic')
       setIntroDeparting(false)
-    }, 900)
-  }, [screenState])
+    }
+    const host = document.querySelector('.history-viewport[data-leaving="true"]')
+    if (host?.getAnimations) {
+      const fade = host.getAnimations().find(animation => animation.transitionProperty === 'opacity')
+      if (fade?.finished) fade.finished.then(finish, finish)
+      else finish()
+    } else {
+      const timer = window.setTimeout(finish, 900)
+      return () => window.clearTimeout(timer)
+    }
+    return () => { active = false }
+  }, [introDeparting])
 
   function beginComicHomeTransition() {
     if (screenState !== 'comic' || comicHomeLocked.current) return

@@ -8571,6 +8571,27 @@
       "adopt": true
     },
     {
+      "source": "Art/genesis-icon.png",
+      "output": "generated/images/lossless/Art/genesis-icon.webp",
+      "kind": "static",
+      "size": null,
+      "encoder": "pillow-11.3.0-webp-method4-v1",
+      "sourceSha256": "5f5721a8f3db7d81f465ed5a8b0730b87072d1593d06f7a4ec467a1eb69ca5b7",
+      "outputSha256": "c8bae443afd1b356550167f79688601c11cbe00dd4b160b94d4b5a19afac86f5",
+      "originalBytes": 139115,
+      "bytes": 80678,
+      "width": 512,
+      "height": 512,
+      "verification": {
+        "rgbaExact": true,
+        "alphaExact": true,
+        "visiblePixelsExact": true,
+        "frames": 1,
+        "durationsMs": []
+      },
+      "adopt": true
+    },
+    {
       "source": "Art/information2/lar-comic.png",
       "output": "generated/images/lossless/Art/information2/lar-comic.webp",
       "kind": "static",
@@ -10866,10 +10887,10 @@
       "kind": "avatar",
       "size": 256,
       "encoder": "pillow-11.3.0-webp-method4-v1",
-      "sourceSha256": "43c2c154a4dc220b4eaa5e69163b781dfa6162aebc2d6b2abc50be640904b46b",
-      "outputSha256": "d9efe391a4dc90ccccc3967ecc75cdb33c0a47b2a5b9f6af0a77a81c8280c9ae",
-      "originalBytes": 558520,
-      "bytes": 20164,
+      "sourceSha256": "e97d1b239f593e4ab19eb00bcb2fddf8e2d132766305695264a66bd91865705f",
+      "outputSha256": "6d00a46d9f85a4d15630051534badffd85fd59bf9e96d2ec4739c301de34cbc9",
+      "originalBytes": 557749,
+      "bytes": 20144,
       "width": 256,
       "height": 256,
       "verification": {
@@ -10884,10 +10905,10 @@
       "kind": "avatar",
       "size": 768,
       "encoder": "pillow-11.3.0-webp-method4-v1",
-      "sourceSha256": "43c2c154a4dc220b4eaa5e69163b781dfa6162aebc2d6b2abc50be640904b46b",
-      "outputSha256": "434faed58d79ef5c0e64027e2b8075100c014f1399ade92bfdeafe657bec5f59",
-      "originalBytes": 558520,
-      "bytes": 92506,
+      "sourceSha256": "e97d1b239f593e4ab19eb00bcb2fddf8e2d132766305695264a66bd91865705f",
+      "outputSha256": "3af556ccf12ee4f0a44ba6f6d07a50a8d8c5d752cb1e0b6c81625252d41fb605",
+      "originalBytes": 557749,
+      "bytes": 92382,
       "width": 768,
       "height": 768,
       "verification": {

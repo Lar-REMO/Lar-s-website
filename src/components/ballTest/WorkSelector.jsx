@@ -34,7 +34,7 @@ const SlidingWorkCard = forwardRef(function SlidingWorkCard({ work, selected, he
   </motion.button>
 })
 
-export default function WorkSelector({ works, start, direction, expandedWorkId, onStep, onSelectWindow, onOpen }) {
+export default function WorkSelector({ works, start, direction, expandedWorkId, onStep, onSelectWindow, onOpen, emptySlots = SELECTOR.visibleCount, reserveProgress = false, emptyPoster = false }) {
   const stepRef = useRef(onStep)
   stepRef.current = onStep
   const touch = useMemo(() => createListTouchGesture({ onStep: direction => stepRef.current(direction) }), [])
@@ -47,20 +47,22 @@ export default function WorkSelector({ works, start, direction, expandedWorkId, 
     return () => observer.disconnect()
   }, [])
   const visible = visibleWorkEntries(works, start, SELECTOR.visibleCount)
-  const count = visible.length
+  const count = visible.length || emptySlots
   const available = Math.max(1, height - SELECTOR.gap * (count - 1))
   const expanded = visible.some(({work}) => work.id === expandedWorkId)
   const firstIndex = wrapWorkIndex(start, works.length)
   return <section className="ball-selector" aria-label="Work selector">
-    <button className="ball-arrow" onClick={() => onStep(-1)}><Text id="previous">↑ PREVIOUS</Text></button>
+    <button className="ball-arrow" disabled={!works.length} onClick={() => onStep(-1)}><Text id="previous">↑ PREVIOUS</Text></button>
     <div className="ball-selector-content">
       <div className="ball-cover-window" {...touch} ref={ref} style={{ gap: SELECTOR.gap }}>
+        {!works.length && Array.from({ length: emptySlots }, (_, index) => <button key={`empty-${index}`} type="button" className={`ball-cover${emptyPoster ? ' ball-cover--poster' : ''}`} disabled aria-hidden="true" tabIndex={-1} style={{ height: available / count, background: 'var(--ball-mint)', pointerEvents: 'none' }}/>) }
         <AnimatePresence initial={false} mode="popLayout" custom={direction}>{visible.map(({work,position}) => {
           const selected = expandedWorkId === work.id
           const cardHeight = expanded ? selected ? available * (count === 1 ? 1 : SELECTOR.expandedRatio) : available * (1 - SELECTOR.expandedRatio) / Math.max(1,count - 1) : available / count
           return <SlidingWorkCard key={position} work={work} selected={selected} height={cardHeight} direction={direction} reduced={reduced} onOpen={onOpen}/>
         })}</AnimatePresence>
       </div>
+      {!works.length && reserveProgress && <aside className="ball-group-progress" aria-hidden="true"/>}
       {works.length > SELECTOR.visibleCount && <aside className="ball-group-progress" aria-label="作品列表位置">
         <span className="ball-group-progress-count" aria-live="polite">{firstIndex + 1} / {works.length}</span>
         <div className="ball-group-progress-track">
@@ -68,7 +70,7 @@ export default function WorkSelector({ works, start, direction, expandedWorkId, 
         </div>
       </aside>}
     </div>
-    <button className="ball-arrow" onClick={() => onStep(1)}><Text id="next-work">↓ NEXT</Text></button>
+    <button className="ball-arrow" disabled={!works.length} onClick={() => onStep(1)}><Text id="next-work">↓ NEXT</Text></button>
   </section>
 }
 

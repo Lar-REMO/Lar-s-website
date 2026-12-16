@@ -1,4 +1,4 @@
-import { ownModelResources } from '../lib/modelResources'
+import { ownModelResources, prepareModelTextures } from '../lib/modelResources'
 import { createResourceGate } from '../lib/asyncReadiness'
 import { createHoverPicking } from '../lib/hoverPicking'
 import { createVisibleFrameLoop } from '../lib/visibleFrameLoop'
@@ -401,7 +401,8 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
         // Initial framing is already captured; Marker bounds must never affect it.
         markers = callbacks.current.onContinentSelect ? createContinentMarkers(root) : null
         updateCosmosBillboard = createCosmosBillboard(root)
-        renderer.compileAsync(scene, camera).then(() => {
+        renderer.compileAsync(scene, camera).then(async () => {
+          if (!disposed && readiness.pending) await prepareModelTextures(renderer, root, loadController.signal)
           if (!disposed && !failed) { renderPrepared = true; rendering.request() }
         }).catch(error => readiness.pending ? readiness.fail(error) : reportFailure(error))
       } catch (error) {

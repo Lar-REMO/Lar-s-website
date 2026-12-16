@@ -5,5 +5,13 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+
+.circular-reveal[data-reveal-phase="revealing"] {
   will-change: clip-path;
+}
+
+.circular-reveal[data-reveal-phase="idle"] {
+  /* Motion retains the final viewport-sized circle after arrival. */
+  clip-path: none !important;
 }

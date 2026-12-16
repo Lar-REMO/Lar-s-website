@@ -28,3 +28,26 @@ export function ownModelResources(root) {
     geometries.clear(); textures.clear(); materials.clear(); images.clear()
   } }
 }
+
+// compileAsync prepares shaders, but the first draw would still upload every map.
+// Only prepare maps retained by the final visible materials.
+export async function prepareModelTextures(renderer, root, signal) {
+  const maps = new Set()
+  root.traverseVisible(node => {
+    for (const material of [].concat(node.material || [])) {
+      if (!material.visible) continue
+      for (const map of Object.values(material)) {
+        if (map?.isTexture && map.image && !map.isRenderTargetTexture) maps.add(map)
+      }
+    }
+  })
+  let start = performance.now()
+  for (const map of maps) {
+    if (signal.aborted) return
+    renderer.initTexture(map)
+    if (performance.now() - start >= 10) {
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      start = performance.now()
+    }
+  }
+}

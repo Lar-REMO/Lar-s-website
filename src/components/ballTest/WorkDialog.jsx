@@ -6,7 +6,7 @@ import { WorkPosterCredit } from './PosterCopyright'
 import Text from './Text'
 import WorkMarkdown from './WorkMarkdown'
 import { getSpotifyEmbed } from './spotifyEmbed'
-export default function WorkDialog({ work, onClose }) {
+export default function WorkDialog({ work, onClose, workMarkdown = WORK_MARKDOWN }) {
   const panel = useRef(null), previous = useRef(null), posterFrame = useRef(null), reduced = useReducedMotion()
   useEffect(() => {
     if (!work) return
@@ -25,13 +25,13 @@ export default function WorkDialog({ work, onClose }) {
   }, [work, onClose])
   const spotifyEmbed = work ? getSpotifyEmbed(work.spotifyEmbedUrl) : null
   const musicMarkdown = work?.category === 'music' && work.markdown
-    ? WORK_MARKDOWN[work.markdown]
+    ? workMarkdown[work.markdown]
     : null
   const musicSectionsStart = musicMarkdown?.search(/^###\s+/m) ?? -1
   const musicOverview = musicSectionsStart < 0 ? musicMarkdown : musicMarkdown.slice(0, musicSectionsStart)
   const musicSections = musicSectionsStart < 0 ? '' : musicMarkdown.slice(musicSectionsStart)
   const workDescription = work?.markdown
-    ? <WorkMarkdown markdown={WORK_MARKDOWN[work.markdown]}/>
+    ? <WorkMarkdown markdown={workMarkdown[work.markdown]}/>
     : <div className="ball-work-basic-content"><small>{CATEGORIES.find(category => category.id === work?.category)?.name}</small><h2 id="ball-work-title" className={`ball-work-markdown-title${work?.releaseYear ? ' ball-work-markdown-title--with-year' : ''}`}>{work?.name}</h2>{work?.releaseYear && <p className="ball-work-release-year">{work.releaseYear}</p>}<p>{work?.originalTitle}</p>{work?.summary && <p>{work.summary}</p>}{work?.description?.map((text, index) => <p key={index}>{text}</p>)}{work?.recommendation && <section className="ball-reason"><Text as="h3" id="reason">WHY WE LOVE IT</Text><p>{work.recommendation}</p></section>}{work?.illustration && <img src={work.illustration} alt={work.name}/>}</div>
   return <div inert={!work} className="edition-work-modal-host" style={{ pointerEvents: work ? 'auto' : 'none' }}>
     <AnimatePresence>
@@ -48,7 +48,7 @@ export default function WorkDialog({ work, onClose }) {
                 {musicSections && <WorkMarkdown markdown={musicSections}/>}
               </> : <>
                 {work.artist && <div className="ball-music-facts"><p><strong>歌手</strong>{work.artist}</p></div>}
-                {work.markdown ? <WorkMarkdown markdown={WORK_MARKDOWN[work.markdown]} releaseYear={work.releaseYear}/> : workDescription}
+                {work.markdown ? <WorkMarkdown markdown={workMarkdown[work.markdown]} releaseYear={work.releaseYear}/> : workDescription}
                 {spotifyEmbed && <iframe key={work.id} className="ball-spotify-embed" src={spotifyEmbed.src} title={`${work.name} Spotify 播放器`} width="100%" height={spotifyEmbed.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/>}
               </>}
             </motion.div>

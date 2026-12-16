@@ -1,4 +1,4 @@
-import { ownModelResources } from '../lib/modelResources'
+import { ownModelResources, prepareModelTextures } from '../lib/modelResources'
 import { createHoverPicking } from '../lib/hoverPicking'
 import { createVisibleFrameLoop } from '../lib/visibleFrameLoop'
 import { readElementFrame, readViewport } from '../lib/viewport'
@@ -986,6 +986,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         })
         scene.updateMatrixWorld(true)
         await renderer.compileAsync(scene, camera)
+        if (!disposed && readiness.pending) await prepareModelTextures(renderer, modelRoot, loadController.signal)
         if (!disposed && readiness.pending) { readyToPresent = true; rendering.request() }
       } catch (error) { if (!disposed) readiness.fail(error) }
     }).catch(error => { if (!disposed) readiness.fail(error) })

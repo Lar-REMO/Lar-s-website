@@ -109,6 +109,9 @@ export default function InfinitePortraits({ characters, paused, onOpen }) {
       requestPaint()
     }
     const end = event => {
+      // Touch implicitly captures the card first. Its capture loss bubbles
+      // when the viewport takes over; that transfer is not the end of a drag.
+      if (event.type === 'lostpointercapture' && event.target !== element) return
       if (!drag || drag.id !== event.pointerId) return
       if (moved) suppressUntil = Date.now() + 350
       drag = null; element.classList.remove('is-dragging')
