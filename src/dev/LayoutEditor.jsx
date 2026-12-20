@@ -39,8 +39,27 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
     const unsubscribe = subscribeViewport(update)
     return () => { observer.disconnect(); unsubscribe() }
   }, [stageBoundsRef])
-  const fitBounds = stageBoundsRef && fitContent && contentBounds ? contentBounds : { x: 0, y: 0, width: stage?.width || 1, height: stage?.height || 1 }
-  const stageFit = stage ? containFrame(stageBounds || viewport, fitBounds) : null
+  const overflowOnly = fitContent === 'overflow'
+  const design = { x: 0, y: 0, width: stage?.width || 1, height: stage?.height || 1 }
+  const fitBounds = stageBoundsRef && fitContent && !overflowOnly && contentBounds ? contentBounds : design
+  let stageFit = stage ? containFrame(stageBounds || viewport, fitBounds) : null
+  // Test the original projection, never the corrected one. Transparent panels
+  // belong to the same composition and must not move as the story advances.
+  if (overflowOnly && stageFit && stageBounds && contentBounds) {
+    const { scale, offsetX, offsetY } = stageFit
+    const { x, y, width, height } = contentBounds
+    const left = offsetX + x * scale, top = offsetY + y * scale
+    if (left < 0 || left + width * scale > viewport.width ||
+        top < 0 || top + height * scale > viewport.height) {
+      const area = insetFrame(viewport, 24)
+      const fitted = Math.min(scale, area.width / width, stageBounds.height / height)
+      stageFit = {
+        scale: fitted,
+        offsetX: area.centerX - (x + width / 2) * fitted,
+        offsetY: stageBounds.centerY - (y + height / 2) * fitted,
+      }
+    }
+  }
   const stageScale = stageFit?.scale ?? 1
   const unitW = stage ? stage.width : 0
   const unitH = stage ? stage.height : 0
@@ -54,24 +73,29 @@ function LayoutEditor({ pageId, externalElements, items, initialItems = items, o
   useLayoutEffect(() => {
     const box = stageBoxRef.current
     if (!stageBoundsRef || !stage || !box || !fitContent) return
+    const selector = overflowOnly
+      ? '.layout-editor-item, .b-comic-dialogue-text, .field-comic-dialogue'
+      : '.layout-editor-item, .t-comic-dialogue-text'
     const measure = () => {
       const base = box.getBoundingClientRect()
       const scale = base.width / stage.width
       if (!scale) return
-      let left = 0, top = 0, right = stage.width, bottom = stage.height
-      for (const element of box.querySelectorAll('.layout-editor-item, .t-comic-dialogue-text')) {
+      let left = overflowOnly ? Infinity : 0, top = left
+      let right = overflowOnly ? -Infinity : stage.width, bottom = overflowOnly ? -Infinity : stage.height
+      for (const element of box.querySelectorAll(selector)) {
         const rect = element.getBoundingClientRect()
         left = Math.min(left, (rect.left - base.left) / scale)
         top = Math.min(top, (rect.top - base.top) / scale)
         right = Math.max(right, (rect.right - base.left) / scale)
         bottom = Math.max(bottom, (rect.bottom - base.top) / scale)
       }
+      if (right <= left || bottom <= top) return
       const next = { x: left, y: top, width: right - left, height: bottom - top }
       setContentBounds(previous => previous && Object.keys(next).every(key => Math.abs(previous[key] - next[key]) < 0.1) ? previous : next)
     }
     measure()
     const resize = new ResizeObserver(measure)
-    box.querySelectorAll('.layout-editor-item, .t-comic-dialogue-text').forEach(element => resize.observe(element))
+    box.querySelectorAll(selector).forEach(element => resize.observe(element))
     const mutations = new MutationObserver(records => {
       if (records.some(record => record.target !== box)) measure()
     })

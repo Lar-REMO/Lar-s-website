@@ -1,3 +1,4 @@
+import { observePixelRatio } from '../lib/observePixelRatio.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AttributionControl, Map, Marker, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -318,6 +319,7 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
     const scheduleResolutionSync = () => {
       if (resolutionFrame === null) resolutionFrame = requestAnimationFrame(syncRenderingResolution)
     }
+    const stopPixelRatio = observePixelRatio(scheduleResolutionSync)
     const observer = new ResizeObserver(scheduleResolutionSync)
     observer.observe(containerRef.current)
     const stageObserver = new MutationObserver(scheduleResolutionSync)
@@ -329,6 +331,7 @@ export function TelescopeMap({ mode, attributionHostRef, onReady, onStatus, onOb
       clearTimeout(styleTimer)
       callbacks.current.onReady?.(null)
       switchModeRef.current = null
+      stopPixelRatio()
       observer.disconnect()
       stageObserver.disconnect()
       window.removeEventListener('resize', scheduleResolutionSync)

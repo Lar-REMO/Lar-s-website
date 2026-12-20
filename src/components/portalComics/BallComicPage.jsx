@@ -334,7 +334,7 @@ export default function BallComicPage({ onContinue, onBack }) {
           referenceItemId="b-comic-reference"
           layoutId="b-comic"
           stage={{ width: 1920, height: 1080 }}
-          fitContent={false}
+          fitContent="overflow"
           scaleHeightWithWidth
           stageBoundsRef={frameRef}
           onSelectionChange={handleSelectionChange}

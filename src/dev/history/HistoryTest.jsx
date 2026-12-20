@@ -71,6 +71,7 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
     const parallax = { position: 0, velocity: 0, scrollVelocity: 0 }
     const rendered = ASSETS.map(() => false)
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+    const setData = (node, key, value) => { if (node.dataset[key] !== value) node.dataset[key] = value }
     const setStyle = (node, key, value) => { if (node.style[key] !== value) node.style[key] = value }
     // Use actual alpha extents only for visibility/priority, never to crop the art.
     const bounds = ASSETS.map(a => {
@@ -186,8 +187,8 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
             warmCamera = camera
             warming = reduced.matches ? [] : [...openingSet]
           }
-          host.dataset.ready='true'
-          host.dataset.opening='preparing'
+          setData(host, 'ready', 'true')
+          setData(host, 'opening', 'preparing')
           world.current.style.transform=`translateX(${-camera*max}px)`
           if (warming.length) {
             const i=warming.shift(),g=openingSettings(ASSETS[i],C.entrance)
@@ -210,9 +211,8 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
             const animation=startOpeningActor(items.current[i],g,distance,time,()=>{request()})
             openingAnimations.add(animation);openingActors.set(i,animation)
           }
-          host.dataset.opening='playing'
+          ready = true
         }
-        ready = true; host.dataset.ready = 'true'
       }
       if (!ready) { previous = 0; return }
       initialTitle.current?.update({ ready: true, camera })
@@ -220,14 +220,14 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       const cameraChanged = camera !== lastCamera || scale !== lastScale
       if (cameraChanged) world.current.style.transform = `translateX(${-camera * max}px)`
       if (titleGeometry) titlePlayback.current?.check({ rect: { ...titleGeometry, x: titleGeometry.x - camera * max }, viewport: { width, height } })
-      if (cameraChanged) squares.current?.update({ scale, cameraPx: camera * max, viewportWidth: width })
+      if (cameraChanged) squares.current?.update({ scale, cameraPx: camera * max, viewportWidth: width, deferToTick: true })
       const near = new Set(required(camera, Math.max(160, width * .25)))
       const travel = Number.isNaN(lastCamera) || scale !== lastScale ? 0 : (lastCamera - camera) * max
       let moving = stepParallax(parallax, travel, dt, C.parallaxDynamics, reduced.matches)
       const elapsed = time - openingStart
       const opening = !reduced.matches && elapsed < openingDuration
       moving ||= opening || Boolean(touchTransition && canPresent) || Boolean(canPresent && camera !== target)
-      host.dataset.opening = opening ? 'playing' : 'complete'
+      setData(host, 'opening', opening ? 'playing' : 'complete')
       loader.setBackgroundPaused(true)
       if (!opening && !nextStageScheduled) {
         nextStageScheduled = true
@@ -235,22 +235,27 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       }
       if (travel !== 0 && !arrowDismissed) { arrowDismissed = true; arrow.current.dataset.dismissed = 'true' }
       const atEnd = camera === 0 && !opening && ready
-      entryHint.current.dataset.visible = String(atEnd)
-      entryHint.current.disabled = !atEnd || disabledRef.current || entryRequested
+      setData(entryHint.current, 'visible', String(atEnd))
+      const disabled = !atEnd || disabledRef.current || entryRequested
+      if (entryHint.current.disabled !== disabled) entryHint.current.disabled = disabled
       if (atEnd) gesture.arrive(time)
       else gesture.leave()
       pickHover(time)
       const hintWeights = initialHint?.update(time)
       if (initialHint) {
-        host.dataset.initialHintState = initialHint.phase
-        host.dataset.initialHintAsset = [...hintWeights.keys()].map(i => ASSETS[i].id).join(',')
-        host.dataset.initialHintPeakOverlap = String(Math.max(Number(host.dataset.initialHintPeakOverlap), hintWeights.size))
+        setData(host, 'initialHintState', initialHint.phase)
+        setData(host, 'initialHintAsset', [...hintWeights.keys()].map(i => ASSETS[i].id).join(','))
+        if (hintWeights.size > Number(host.dataset.initialHintPeakOverlap)) host.dataset.initialHintPeakOverlap = String(hintWeights.size)
         moving ||= initialHint.running
+        if (!initialHint.running) initialHint = null
       }
       ASSETS.forEach((asset, i) => {
         const img = nodes[i], item = items.current[i], visible = near.has(i) && loader.state[i] === 'ready'
         if (rendered[i] !== visible) {
           item.style.visibility = visible ? 'visible' : 'hidden'
+          // Keep decoded artwork on a stable surface through direction changes.
+          motionItems.current[i].style.willChange = visible ? 'transform' : 'auto'
+          if (!visible) motionItems.current[i].style.transform = 'none'
           img.dataset.rendered = String(visible)
           rendered[i] = visible
         }
@@ -259,8 +264,9 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
           animation.cancel();openingActors.delete(i);openingAnimations.delete(animation)
           item.style.willChange='auto'
         }
+        if (!visible && !asset.id.startsWith('people')) return
         const group = asset.id.startsWith('layer') ? 'layer' : asset.id.startsWith('map') ? 'map' : 'people'
-        const entrance = openingSet.has(i) ? entranceProgress(elapsed, openingSettings(asset,C.entrance), reduced.matches) : { progress: 1, offset: 0, opacity: 1 }
+        const entrance = opening && openingSet.has(i) ? entranceProgress(elapsed, openingSettings(asset,C.entrance), reduced.matches) : { progress: 1, offset: 0, opacity: 1 }
         const naturalHeight = group === 'people' ? 2984 : group === 'map' ? 3255 : 2620
         const silhouetteTop = (asset.y + asset.bounds[1] / naturalHeight * asset.height) * scale
         const entryY = group === 'layer' ? 0 : entrance.offset * Math.max(C.entrance[group].fromY, height - silhouetteTop + 24)
@@ -291,7 +297,13 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
         }
         const active = Math.abs(s.angle) + Math.abs(s.velocity) + Math.abs(s.tilt) + Math.abs(s.tiltVelocity) > .003
         if (!active) s.angle = s.velocity = s.tilt = s.tiltVelocity = 0
-        const interaction = local[i], selected = hovered === i && entrance.progress === 1
+        // Preserve the shared scroll impulse for re-entry, but skip settled
+        // offscreen hover springs, pose construction and DOM writes.
+        moving ||= active
+        const interaction = local[i]
+        if (!visible && hovered !== i && interaction.scale.value === 1 && !interaction.scale.velocity
+          && !interaction.angle.value && !interaction.angle.velocity && !interaction.tilt.value && !interaction.tilt.velocity) return
+        const selected = hovered === i && entrance.progress === 1
         const scaleMoving = reduced.matches ? false : spring(interaction.scale, selected ? C.hover.scale : 1, dt, C.hover.scaleStiffness, C.hover.scaleDamping)
         if (reduced.matches) { interaction.scale.value = selected ? C.hover.scale : 1; interaction.scale.velocity = 0 }
         const pushMoving = spring(interaction.angle, 0, dt, C.hover.stiffness, C.hover.damping)
@@ -311,8 +323,6 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
         setStyle(motionItems.current[i], 'transform', visible && transformed ? `perspective(${2600 * scale}px) rotateX(${rotateX}deg) rotateZ(${rotateZ}deg) scale(${hoverScale})` : 'none')
         poses[i] = { x: asset.x * scale - camera * max, y: (height - C.height * scale) / 2 + asset.y * scale, width: asset.width * scale, height: asset.height * scale, origin: asset.origin, entryY, rotateX, rotateZ, scale: hoverScale, perspective: 2600 * scale, entered: entrance.progress === 1 }
         moving ||= scaleMoving || pushMoving || tiltMoving
-
-        moving ||= active
       })
       const labelIndex = disabledRef.current ? -1 : hovered
       if (labelIndex >= 0 && poses[labelIndex]?.entered) {
@@ -332,9 +342,9 @@ export default function HistoryTest({ onEnter, disabled = false, leaving = false
       }
       inputX = inputY = 0
       lastCamera = camera; lastScale = scale
-      host.dataset.camera = String(camera)
+      if (cameraChanged) setData(host, 'camera', String(camera))
       profile.frame(time, performance.now() - start, continuing)
-      host.dataset.hoverAsset = hovered < 0 ? '' : ASSETS[hovered].id
+      setData(host, 'hoverAsset', hovered < 0 ? '' : ASSETS[hovered].id)
       if (moving) request()
       else previous = 0
     }

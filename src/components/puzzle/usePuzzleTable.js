@@ -1,3 +1,4 @@
+import { observePixelRatio } from '../../lib/observePixelRatio.js'
 import {useEffect,useRef,useState} from 'react'
 import {piecePath,groupMembers,moveGroup,isLocked,bringToFront,snapRadius,findSnap,settleGroup,isSolved,scatterLoose} from './engine'
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
@@ -103,10 +104,11 @@ export default function usePuzzleTable({model,image,reduced,onCommit,onMessage,o
     const wheel=e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)changeZoom(zoom*Math.exp(-e.deltaY*.005));else{pan.x-=e.deltaX;pan.y-=e.deltaY;wake()}}
     const cancel=()=>{drop(null);pointers.clear()}
     el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);el.addEventListener('keydown',key);el.addEventListener('wheel',wheel,{passive:false});window.addEventListener('blur',cancel)
+    const stopPixelRatio=observePixelRatio(wake)
     const resize=new ResizeObserver(()=>{cancel();wake()});resize.observe(el)
     api.current={zoom:delta=>changeZoom(zoom+delta),fit:(all=false)=>{mode=all?'all':'board';zoom=1;pan={x:0,y:0};setZoomLabel(100);wake()},next:nextPiece,arrange:()=>{drop(null);const rect=el.getBoundingClientRect(),count=scatterLoose(model,{width:rect.width,height:rect.height});mode='all';zoom=1;pan={x:0,y:0};setZoomLabel(100);say(count?`已展開 ${count} 片散片，已接合群組保持原位`:'沒有可展開的單片');commit()},finish:()=>drop(null)}
     setZoomLabel(100);wake()
-    return()=>{disposed=true;cancelAnimationFrame(raf);resize.disconnect();el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('lostpointercapture',up);el.removeEventListener('keydown',key);el.removeEventListener('wheel',wheel);window.removeEventListener('blur',cancel)}
+    return()=>{disposed=true;cancelAnimationFrame(raf);resize.disconnect();stopPixelRatio();el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('lostpointercapture',up);el.removeEventListener('keydown',key);el.removeEventListener('wheel',wheel);window.removeEventListener('blur',cancel)}
   },[model,image,reduced])
   return {canvas,api,zoomLabel}
 }

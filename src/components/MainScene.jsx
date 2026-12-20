@@ -1,3 +1,4 @@
+import { observePixelRatio } from '../lib/observePixelRatio.js'
 import { ownModelResources, prepareModelTextures } from '../lib/modelResources'
 import { createHoverPicking } from '../lib/hoverPicking'
 import { createVisibleFrameLoop } from '../lib/visibleFrameLoop'
@@ -319,7 +320,6 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       setResourceStatus('error'); console.error('[MainScene] WebGL initialization failed', error)
       return undefined
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO))
     renderer.setClearColor(0xfdf9ee, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.NoToneMapping
@@ -430,8 +430,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
         camera.fov = fitViewport(width, height, viewportAspect).fov
       }
       camera.updateProjectionMatrix()
-      if (pixelRatioChanged) renderer.setPixelRatio(pixelRatio)
-      renderer.setSize(width, height, false)
+      renderer.setDrawingBufferSize(width, height, pixelRatio)
       renderWidth = width
       renderHeight = height
       applyHorizontalFraming(camera, width, height, horizontalFraming)
@@ -903,6 +902,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
     controls.addEventListener('change', invalidate)
     const restoreFrame = () => { if (!document.hidden) rendering.request() }
     document.addEventListener('visibilitychange', restoreFrame)
+    const stopPixelRatio = observePixelRatio(resize)
     const observer = new ResizeObserver(resize)
     observer.observe(host)
     window.addEventListener('resize', resize)
@@ -1000,6 +1000,7 @@ function MainScene({ onResourceStatus, onBack, onPortalSelect, onBigObjectSelect
       canvas.removeEventListener('webglcontextlost', contextLost)
       canvas.removeEventListener('webglcontextrestored', contextRestored)
       rendering.dispose()
+      stopPixelRatio()
       observer.disconnect()
       window.removeEventListener('resize', resize)
       canvas.removeEventListener('pointermove', handlePointerMove)

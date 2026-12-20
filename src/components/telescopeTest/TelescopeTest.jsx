@@ -14,6 +14,7 @@ import '../../dev/characters/characters.css'
 import { HOME_SWATCH_COLORS } from './homeSwatchColors'
 import useYutaDialogue from './dialogue/useYutaDialogue'
 import './TelescopeTest.css'
+export { preloadYuta } from './yutaRuntime'
 
 export function RecommendationCard({ place, selected, canVisit, onVisit, onOpenCharacter, imagesActive = true }) {
   const [avatarAvailable, setAvatarAvailable] = useState(Boolean(place.avatarSrc))
@@ -73,7 +74,7 @@ function TelescopeGeometry() {
   </div>
 }
 
-export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntered }) {
+export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntered, onPrepared, presented = true }) {
   const [mode, setMode] = useState('globe')
   const currentMode = useRef('globe')
   const [status, setStatus] = useState('loading')
@@ -90,7 +91,9 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
   const toolLog = Boolean(functionTrigger.current)
   const [name, setName] = useState('')
   const [storageError, setStorageError] = useState(!initialCollection.readable)
-  const dialogue = useYutaDialogue(initialEntry)
+  const [prepared, setPrepared] = useState(false)
+  const active = prepared && presented
+  const dialogue = useYutaDialogue(initialEntry, active)
   const { introActive, introCompleted } = dialogue
   const yuta = useRef(null), bubble = useRef(null), mentorStage = useRef(null)
   useLargeFrameTools(mentorStage)
@@ -100,6 +103,7 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
   const dialogueStep = dialogue.segmentKey
   const hasNextDialogue = dialogue.hasNext
   function advanceDialogue(event) {
+    if (!active) return
     const control = event?.target instanceof Element && event.target.closest('[data-dialogue-interactive],a,input,select,textarea')
     if (control && event.currentTarget.contains(control)) return
     dialogue.controller.advance()
@@ -122,7 +126,10 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
   }, [dialogueStep])
   const api = useRef(null), attribution = useRef(null), logButton = useRef(null), closeButton = useRef(null), drawer = useRef(null), drawerScrollPosition = useRef(0)
   useEffect(() => enablePageTextPersistence('telescope-test', 'telescope-test-'), [])
-  useEffect(() => { onEntered?.() }, [onEntered])
+  const notifyPrepared = useRef(onPrepared)
+  notifyPrepared.current = onPrepared
+  useEffect(() => { if (prepared) notifyPrepared.current?.() }, [prepared])
+  useEffect(() => { if (active) onEntered?.() }, [active, onEntered])
   useEffect(() => {
     if (!open || !toolLog) return
 
@@ -140,10 +147,10 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
   }, [open, toolLog, tab])
   useEffect(() => {
     setFocusing(true)
-    if (introActive) return
+    if (!active || introActive) return
     const timer = setTimeout(() => setFocusing(false), ANIMATION.focusDuration)
     return () => clearTimeout(timer)
-  }, [mode, introActive])
+  }, [mode, introActive, active])
   useEffect(() => { if (open) closeButton.current?.focus({ preventScroll: true }) }, [open])
   function closeLog() { setOpen(false); (functionTrigger.current || logButton.current)?.focus({ preventScroll: true }); functionTrigger.current = null }
   function openTool(next, event) { dialogue.controller.feature(next === 'collection' ? 'collection' : 'recommendations'); functionTrigger.current = event.currentTarget; setTab(next); setOpen(true) }
@@ -224,12 +231,12 @@ export default function TelescopeTest({ onBack, initialEntry = 'intro', onEntere
       <div className="tt-yuta-scene">
         <div className="tt-yuta-large-backdrop" aria-hidden="true"><span className="tt-color-dots" data-anchor="large-backdrop">{HOME_SWATCH_COLORS.map(color => <span className="tt-color-dot-shell" key={color}><i style={{ background: color }}/></span>)}</span></div>
         <div className="tt-yuta-background" aria-hidden="true"><span className="tt-yuta-dots"/></div>
-        <YutaLive2D ref={yuta} dialogueMotion={dialogue.segmentMotion} dialogueKey={dialogue.segmentKey} dialogueActive={dialogue.active} interactionKey={dialogue.interaction} onTalk={interactWithYuta}/>
+        <YutaLive2D ref={yuta} onPrepared={setPrepared} presented={active} dialogueMotion={dialogue.segmentMotion} dialogueKey={dialogue.segmentKey} dialogueActive={dialogue.active} interactionKey={dialogue.interaction} onTalk={interactWithYuta}/>
         <span className="tt-yuta-name">✦ Yuta ✦</span>
       </div>
       </div>
       <button type="button" ref={bubble} className="tt-dialogue tt-dialogue-bubble" aria-label="尤塔的對話" aria-disabled={!dialogue.active} data-dialogue-group={dialogue.group ?? 'idle'} data-dialogue-index={dialogue.index ?? ''} onClickCapture={advanceDialogue}>
-        <span className="tt-dialogue-copy" aria-live="polite"><span key={dialogue.segment.id} className="tt-dialogue-line" data-segment-id={dialogue.segment.id}>{dialogue.segment.text}</span></span>
+        <span className="tt-dialogue-copy" aria-live={active ? 'polite' : 'off'}><span key={dialogue.segment.id} className="tt-dialogue-line" data-segment-id={dialogue.segment.id}>{dialogue.segment.text}</span></span>
 
         {hasNextDialogue && <span className="tt-dialogue-next" aria-hidden="true">next <span>▹</span></span>}
       </button>

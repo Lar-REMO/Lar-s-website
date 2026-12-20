@@ -251,7 +251,7 @@ function ComicPage({ portalId, onContinue, onBack }) {
             layoutId={data.screen}
             draftKey={LAYOUT_STORAGE_KEYS[portalId].replace('layout-editor:', '')}
             stage={STAGE}
-            fitContent={false}
+            fitContent="overflow"
             stageBoundsRef={frameRef}
             renderGroupContent={item => {
               const dialogueIndex = story.artwork.findIndex(artwork => artwork.id === item.id) - 1

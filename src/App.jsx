@@ -44,7 +44,6 @@ function App() {
   const [initialEntry] = useState(() => readPageEntry(window, import.meta.env.DEV))
   const initialSnapshot = initialEntry.snapshot
   useEffect(() => installNativeTouchScroll(document), [])
-  useParallax()
   const [homeMounted, setHomeMounted] = useState(false)
   const [homeRevealed, setHomeRevealed] = useState(initialSnapshot.homeRevealed === true)
   const [indexSignal, setIndexSignal] = useState(0)
@@ -52,6 +51,7 @@ function App() {
   // Reload restores this entry's gates; Back must never rewind an entry gate.
   const hasEnteredBig = useRef(initialSnapshot.hasEnteredBig === true)
   const hasEnteredTelescope = useRef(initialSnapshot.hasEnteredTelescope === true)
+  const telescopeSettled = useRef(false)
   const globeResourceReady = useRef(false)
   const claimBigFirstEntry = useCallback(() => {
     if (hasEnteredBig.current) return false
@@ -123,10 +123,23 @@ function App() {
     return shouldSkipComic ? comic.destination : comic?.screen || getPortalDestination(portalId)
   }
 
-  useEffect(() => installPageIntentPreload(document, (screen, tool) => {
-    const inLab = ['scene', 'big-test'].includes(screenState)
-    warmScreen(tool ? (inLab ? portalDestination(tool) : TOOLS.find(item => item.id === tool)?.route) : screen)
-  }), [screenState])
+  useEffect(() => {
+    let timer
+    const remove = installPageIntentPreload(document, (screen, tool) => {
+      const inLab = ['scene', 'big-test'].includes(screenState)
+      const destination = tool ? (inLab ? portalDestination(tool) : TOOLS.find(item => item.id === tool)?.route) : screen
+      warmScreen(destination)
+      if (screenState !== 'home' || destination !== 'telescope') return
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        const connection = navigator.connection
+        if (document.hidden || connection?.saveData || /2g|3g/.test(connection?.effectiveType)) return
+        if (!document.querySelector('[data-preload-tool="telescope"]:is(:hover,:focus-visible):not([inert] *)')) return
+        pageModules.telescope().then(module => module.preloadYuta()).catch(() => {})
+      }, 220)
+    })
+    return () => { clearTimeout(timer); remove() }
+  }, [screenState])
 
   function beginComicTransition() {
     if (screenState !== 'intro') return
@@ -203,6 +216,7 @@ function App() {
 
   function beginEditionReveal() {
     if (comicHomePhaseRef.current !== 'covered' || !destinationMounted.current) return
+    if (pendingScreen.current === PORTAL_DESTINATIONS.telescope && !telescopeSettled.current) return
     if (['scene', 'big-test'].includes(pendingScreen.current) && !sceneSettledRef.current) return
     if (pendingScreen.current === PORTAL_DESTINATIONS.globe && !globeResourceReady.current && !failedExplorationDestinations.current.has(PORTAL_DESTINATIONS.globe)) return
     comicHomePhaseRef.current = 'revealing'
@@ -217,6 +231,7 @@ function App() {
   function editionNavigate(target, { fromHistory = false } = {}) {
     if (comicHomePhaseRef.current !== 'idle' || portalCurveRef.current || portalRevealLocked.current) return
     if (target === screenState) return
+    if (target === PORTAL_DESTINATIONS.telescope) telescopeSettled.current = false
     warmScreen(target)
     if (!fromHistory) {
       if (screenState === 'home') homeReturnFocus.current = target === 'characters' ? '.hc-enter' : target === 'puzzle' ? '.pg-artwork' : null
@@ -273,6 +288,9 @@ function App() {
   const isGlobeTestVisible = screenState === 'globe-test'
   const isTelescopeTestVisible = screenState === 'telescope-test'
   const isBallTestVisible = screenState === 'ball-test'
+  // Only pages with pointer-driven artwork need the inherited CSS variables.
+  useParallax(isHomeVisible || isSceneVisible || isGlobeVisible || isTelescopeVisible ||
+    isGlobeTestVisible || isTelescopeTestVisible || isBallTestVisible || isWeatherVisible)
   const isHumanTestVisible = screenState === 'human-test'
   const isNaturalTestVisible = screenState === 'natural-test'
   const isPuzzleVisible = screenState === 'puzzle'
@@ -322,6 +340,7 @@ function App() {
   function openPortal(portalId, revealOrigin, { skipStory = false, replayStory = false } = {}) {
     const destination = portalDestination(portalId, { skipStory, replayStory })
     if (!destination || portalRevealLocked.current || portalCurveRef.current || comicHomePhaseRef.current !== 'idle') return false
+    if (destination === PORTAL_DESTINATIONS.telescope) telescopeSettled.current = false
     warmScreen(destination)
     navigation.current.save()
     failedExplorationDestinations.current.delete(destination)
@@ -430,6 +449,7 @@ function App() {
 
   function beginPortalComicTransition(portalId) {
     if (portalCurveRef.current || screenState !== PORTAL_COMICS[portalId]?.screen) return
+    if (portalId === 'telescope') telescopeSettled.current = false
     warmScreen(PORTAL_COMICS[portalId].destination)
     navigation.current.save()
     const next = { portalId, phase: 'covering' }
@@ -469,6 +489,7 @@ function App() {
     const current = portalCurveRef.current
     // Reveal the destination once its page is mounted; the globe model loads independently.
     if (current?.phase !== 'covered' || !portalArrivalReady.current || (current.returning && !sceneSettledRef.current)) return
+    if (!current.returning && current.portalId === 'telescope' && !telescopeSettled.current) return
     if (!current.returning && !failedExplorationDestinations.current.has(PORTAL_COMICS[current.portalId]?.destination)) markEarthExplored(current.portalId)
     const next = { ...current, phase: 'revealing' }
     portalCurveRef.current = next
@@ -492,8 +513,15 @@ function App() {
   }
 
   function handlePortalMounted(destination) {
-    if (destination === PORTAL_DESTINATIONS.potion) return
+    if (destination === PORTAL_DESTINATIONS.potion || destination === PORTAL_DESTINATIONS.telescope) return
     setPortalReveal(current => current?.destination === destination && !current.ready ? { ...current, ready: true } : current)
+  }
+
+  function handleTelescopePrepared() {
+    telescopeSettled.current = true
+    setPortalReveal(current => current?.destination === PORTAL_DESTINATIONS.telescope && !current.ready ? { ...current, ready: true } : current)
+    tryRevealPortalDestination()
+    beginEditionReveal()
   }
 
   function handleGlobeReady() {
@@ -552,6 +580,8 @@ function App() {
     if (destination === PORTAL_DESTINATIONS.telescope) {
       return <TelescopeTest
         initialEntry={hasEnteredTelescope.current ? 'welcome' : 'intro'}
+        onPrepared={handleTelescopePrepared}
+        presented={!transitionBusy}
         onEntered={markTelescopeEntered}
         onBack={() => returnFromPortal('telescope')}
       />
@@ -564,6 +594,7 @@ function App() {
   }
 
   function handleDestinationError(destination) {
+    if (destination === PORTAL_DESTINATIONS.telescope) telescopeSettled.current = true
     failedExplorationDestinations.current.add(destination)
     if (['scene', 'big-test'].includes(destination)) handleSceneResourceStatus('error')
     handleDestinationMounted()
@@ -659,7 +690,7 @@ function App() {
       )}
       <CurveTransition
         phase={comicHomePhase}
-        theme={{background:PAGE_PIGMENTS[pendingScreen.current] || PIGMENTS.paper,squareColor:PIGMENTS.butter,icon:TOOLS.find(tool=>tool.route===pendingScreen.current)?.icon || TOOLS[0].icon}}
+        theme={{background:PAGE_PIGMENTS[pendingScreen.current] || PIGMENTS.paper,squareColor:pendingScreen.current === 'natural-test' ? PORTAL_COMICS['book-open1'].squareColor : PIGMENTS.butter,icon:TOOLS.find(tool=>tool.route===pendingScreen.current)?.icon || TOOLS[0].icon}}
         onAnimationComplete={handleComicCurveAnimationComplete}
       />
       <CurveTransition phase={portalCurve?.phase || 'idle'} theme={portalCurve ? portalCurve.theme || PORTAL_COMICS[portalCurve.portalId] : undefined} onAnimationComplete={handlePortalCurveComplete} />

@@ -1,5 +1,5 @@
 .history-viewport { z-index: 40; position: fixed; inset: 0; overflow: hidden; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
-.history-world { position: absolute; left: 0; transform-origin: 0 0; visibility: hidden; }
+.history-world { will-change: transform; position: absolute; left: 0; transform-origin: 0 0; visibility: hidden; }
 .history-viewport[data-ready="true"] .history-world { visibility: visible; }
 .history-item { position: absolute; visibility: hidden; overflow: visible; }
 .history-motion { width:100%; height:100%; transform-origin:inherit; }

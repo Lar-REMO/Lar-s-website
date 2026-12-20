@@ -11,7 +11,15 @@ export const pageModules = {
   'ball-test': createPageLoader(() => import('../components/ballTest/BallTest')),
   'human-test': createPageLoader(() => import('../dev/researchExtension/ResearchExtension').then(module => ({ default: module.HumanResearchPage }))),
   'natural-test': createPageLoader(() => import('../dev/researchExtension/ResearchExtension').then(module => ({ default: module.NaturalResearchPage }))),
-  telescope: createPageLoader(() => import('../components/telescopeTest/TelescopeTest')),
+  telescope: createPageLoader(() => {
+    // A stalled lazy chunk precedes the model's own timeout. Route it to
+    // DestinationBoundary so the curtain can also release in this case.
+    let timer
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Telescope page load timed out')), 30000)
+    })
+    return Promise.race([import('../components/telescopeTest/TelescopeTest'), timeout]).finally(() => clearTimeout(timer))
+  }),
   globe: createPageLoader(() => import('../components/globeTest/GlobeTest')),
   'bottled-weather': createPageLoader(() => import('../components/weather/WeatherPage')),
   't-comic': createPageLoader(() => import('../components/TComicPage')),

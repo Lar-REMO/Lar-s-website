@@ -45,7 +45,20 @@ export default forwardRef(function HistorySquares({ particles = defaultParticles
     function start() { if(!disposed&&!frame&&!document.hidden&&!portrait.matches&&!reduced.matches&&geometry) frame=requestAnimationFrame(tick) }
     function visibility() { previous=0; if(document.hidden||portrait.matches){cancelAnimationFrame(frame);frame=0}else start() }
     function preference() { cancelAnimationFrame(frame);frame=0;previous=0;paint();start() }
-    engine.current={update(next){geometry=next;paint();start()}}
+    engine.current = { update(next) {
+      if (!next) {
+        geometry = null
+        cancelAnimationFrame(frame)
+        frame = previous = 0
+        return
+      }
+      const resize = geometry?.scale !== next.scale
+      geometry = next
+      // The panorama already has a continuous particle tick. Other callers
+      // retain synchronous painting, as do resize and reduced-motion updates.
+      if (!next.deferToTick || resize || reduced.matches || !frame) paint()
+      start()
+    } }
     paint(); start()
     portrait.addEventListener('change',visibility)
     document.addEventListener('visibilitychange',visibility)

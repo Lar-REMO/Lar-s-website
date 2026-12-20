@@ -1,3 +1,4 @@
+import { observePixelRatio } from '../lib/observePixelRatio.js'
 import { ownModelResources, prepareModelTextures } from '../lib/modelResources'
 import { createResourceGate } from '../lib/asyncReadiness'
 import { createHoverPicking } from '../lib/hoverPicking'
@@ -55,7 +56,6 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       callbacks.current.onError?.(error)
       return undefined
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setClearColor(0xfdf9ee, transparent ? 0 : 1)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d2cc, 2.1))
@@ -119,13 +119,18 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       },
     })
     manager.onError = url => readiness.fail(new Error(`Required globe dependency failed: ${url}`))
+    let renderWidth = 0, renderHeight = 0
     const resize = () => {
       const { width, height } = readElementFrame(host)
       if (!width || !height) return
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      if (width === renderWidth && height === renderHeight && ratio === renderer.getPixelRatio()) return
+      renderWidth = width
+      renderHeight = height
       camera.aspect = width / height
       camera.setViewOffset(width, height, width * GLOBE_VIEW_OFFSET_X, 0, width, height)
       camera.updateProjectionMatrix()
-      renderer.setSize(width, height, false)
+      renderer.setDrawingBufferSize(width, height, ratio)
       rendering.request()
     }
     const render = () => {
@@ -327,6 +332,7 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
         else if (focusedCelestial) resetView()
       }
     }
+    const stopPixelRatio = observePixelRatio(resize)
     const observer = new ResizeObserver(resize)
     observer.observe(host)
     resize()
@@ -419,6 +425,7 @@ function GlobeViewer({ onSelectionChange, onContinentSelect, onReady, onError, i
       controlsRef.current = null
       callbacks.current.onReady?.(null)
       rendering.dispose()
+      stopPixelRatio()
       observer.disconnect()
       canvas.removeEventListener('pointermove', handlePointerMove)
       canvas.removeEventListener('pointerdown', handlePointerDown)
