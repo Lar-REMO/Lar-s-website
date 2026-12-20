@@ -4,9 +4,12 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { loadBigContent, parseBigContentMarkdown } from '../../src/components/bigTest/bigContentParser.js'
 const noteSource = readFileSync(new URL('../../content/celestial-notes/royal-orbis-academy.md', import.meta.url), 'utf8')
 const diarySource = readFileSync(new URL('../../content/research-logs/laboratory-diary.md', import.meta.url), 'utf8')
+const introductionSource = readFileSync(new URL('../../content/research-logs/log-introduction.md', import.meta.url), 'utf8')
 const letterDirectory = new URL('../../content/letters/', import.meta.url)
+const researchLogDirectory = new URL('../../content/research-logs/', import.meta.url)
 const artworkDirectory = new URL('../../Art/Big/Big-letter/', import.meta.url)
 const letterSources = Object.fromEntries(readdirSync(letterDirectory).filter(file => /\.md$/i.test(file)).map(file => [`/content/letters/${file}`, readFileSync(new URL(file, letterDirectory), 'utf8')]))
+const researchLogSources = Object.fromEntries(readdirSync(researchLogDirectory).filter(file => /\.md$/i.test(file)).map(file => [`/content/research-logs/${file}`, readFileSync(new URL(file, researchLogDirectory), 'utf8')]))
 const letterArtworks = Object.fromEntries(readdirSync(artworkDirectory).map(file => [file, `/assets/${file}`]))
 
 test('The existing academy note remains a published special card sourced from Markdown', () => {
@@ -25,7 +28,21 @@ test('The existing academy note remains a published special card sourced from Ma
 test('The existing diary introduction is kept as Markdown content', () => {
   const diary = parseBigContentMarkdown(diarySource, 'laboratory-diary.md')
   assert.equal(diary.title, 'Laboratory Diary')
+  assert.equal(diary.status, 'draft')
   assert.equal(diary.body, 'A record of quiet discoveries, unusual experiments and the small mysteries of everyday life. This space is reserved for the official diary entries and their illustrations.')
+})
+
+test('The GENESIS diary introduction is published and readable from its Markdown file', () => {
+  const diary = parseBigContentMarkdown(introductionSource, 'log-introduction.md')
+  const entries = loadBigContent(researchLogSources, 'research-logs')
+  const publishedEntry = entries.find(entry => entry.id === 'log-introduction')
+  assert.equal(diary.title, 'GENESIS 研究日誌！！')
+  assert.equal(diary.author, '拉爾')
+  assert.equal(diary.status, 'published')
+  assert.deepEqual(entries.map(entry => entry.id), ['log-introduction'])
+  assert.equal(publishedEntry?.title, diary.title)
+  assert.equal(publishedEntry?.pages.length, 2)
+  assert.match(publishedEntry?.pages[0] ?? '', /這是紀錄地球研究/)
 })
 
 test('Every folder loads only published records, excluding README and sorting by order', () => {
