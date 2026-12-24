@@ -1,4 +1,5 @@
-import { catalog, introduction } from './catalog'
+import { catalog } from './catalog'
+import { humanSubjects } from './subjects'
 import { records } from './records'
 import { CATEGORIES as NATURAL, entryById as naturalEntries } from '../../components/naturalTest/data'
 import { CATEGORIES as HUMAN, entryById as humanEntries } from '../../components/humanTest/data'
@@ -10,7 +11,14 @@ export function makeAtlas(world) {
  catalog[world].fields.forEach((field,index)=>{
   const original=originals.find(c=>c.entries.includes(field.ids[0])) || originals[index%originals.length]
   const category={...original,id:field.id,name:field.english.toUpperCase(),chineseName:field.name,introduction:field.question,color:original.color,entries:[],width:1120,x:0,y:0}
-  const items=[{id:`intro-${field.id}`,type:'guide',chineseName:'領域導讀',title:'INTRODUCTION',description:`從這裡開始認識${field.name}。`,field,icon:icons[index%icons.length]},...records.filter(r=>r.field===`${world}/${field.id}`).map(record=>({id:`record-${record.id}`,type:'dialogue',record,chineseName:record.title,title:record.english,description:`${record.members.join('、')}的研究紀錄`,icon:icons[index%icons.length]})),...field.ids.map(id=>({...oldEntries[id],id,field,type:oldEntries[id].type||'article'}))]
+  const studies=records.filter(record=>record.field===`${world}/${field.id}`)
+  // A dialogue-only subject already has its own record card in this view.
+  const topics=field.ids.filter(id=>oldEntries[id] || !studies.some(record=>record.id===id))
+  const items=[
+   {id:`intro-${field.id}`,type:'guide',chineseName:'領域導讀',title:'INTRODUCTION',description:`從這裡開始認識${field.name}。`,field,icon:icons[index%icons.length]},
+   ...studies.map(record=>({id:`record-${record.id}`,type:'dialogue',record,chineseName:record.title,title:record.english,description:`${record.members.join('、')}的研究紀錄`,icon:icons[index%icons.length]})),
+   ...topics.map(id=>({type:'article',...(oldEntries[id] || humanSubjects[id])})),
+  ]
   const columns=items.length>8?3:2
   category.width=columns===3?1680:1120
   items.forEach((item,i)=>{const row=Math.floor(i/columns),column=i%columns; entries[item.id]={...item,category:field.id,field,world,x:40+column*540,y:340+row*290+column*18,detail:item.type==='dialogue'?'RESEARCH DIALOGUE':item.type==='guide'?'INTRODUCTION':'FIELD NOTES'};category.entries.push(item.id)})

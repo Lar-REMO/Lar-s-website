@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import NaturalReadingPanel from '../../components/naturalTest/ReadingPanel'
 import HumanReadingPanel from '../../components/humanTest/HumanReadingPanel'
+import { humanSubjectContent } from './subjects'
 import { entryById as humanEntries } from '../../components/humanTest/data'
 import ResearchCategoryCircle from '../../components/naturalTest/ResearchCategoryCircle'
 import { ArticleBody } from '../../components/research/ArticleContent'
@@ -38,7 +39,7 @@ function NewReadingPanel({entry,open,onClose,categoryColor,backgroundKey}) {
 export default function ReadingPanel(props) {
  const entry=props.entry
  if(entry&&entry.type!=='guide'&&entry.type!=='dialogue'){
-  if(entry.world==='human')return <HumanReadingPanel {...props} entry={{...entry,category:humanEntries[entry.id].category}}/>
+  if(entry.world==='human')return <HumanReadingPanel {...props} contentOverride={humanSubjectContent[entry.id]} entry={{...entry,category:humanEntries[entry.id]?.category || 'society'}}/>
   return <NaturalReadingPanel {...props}/>
  }
  return <NewReadingPanel {...props}/>

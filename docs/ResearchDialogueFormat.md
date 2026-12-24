@@ -1,7 +1,7 @@
 # 研究對話 Markdown 格式
 
-目前正式文案檔：`content/research-library/plate-tectonics.md`。
-測試入口：`http://127.0.0.1:5186/?dev=research-extension#world=natural`，自然 → 地球與地質 → 板塊構造。
+正式研究紀錄位於 `content/research-library/`，包含自然 → 地質與地貌 → 板塊構造與人文 → 社會學 → 社會議題。
+測試入口：`http://127.0.0.1:5186/?dev=research-extension#world=natural`，自然 → 地質與地貌 → 板塊構造。
 
 第一章已接入提供的全文，共 37 段角色發言，連續同角色發言不合併；第二至第六章保持原測試文案。本次不改視覺及動畫。
 

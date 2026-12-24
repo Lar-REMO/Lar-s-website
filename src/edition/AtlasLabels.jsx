@@ -16,7 +16,10 @@ export default function AtlasLabels({camera,categories,onChoose,selectedId,rende
       ref.current?.style.setProperty('--atlas-scale',matrix.a)
       const overview = camera.level === 'overview'
       const columns = packing?.columns ?? 3
-      const width = Math.min(235, Math.max(165, viewport.clientWidth * .18), (viewport.clientWidth - 64) / columns)
+      const compact = columns === 5 && viewport.clientWidth <= 600
+      const gap = compact ? 6 : 16
+      const inset = columns === 5 ? (columns - 1) * gap + (compact ? 24 : 48) : 64
+      const width = Math.min(235, Math.max(165, viewport.clientWidth * .18), (viewport.clientWidth - inset) / columns)
       labels.forEach(node => node.style.width = overview ? `${width}px` : '')
       const height = Math.max(0, ...labels.map(node => node.offsetHeight))
       const left = Math.min(...categories.map(c => c.x)), top = Math.min(...categories.map(c => c.y))
@@ -30,8 +33,8 @@ export default function AtlasLabels({camera,categories,onChoose,selectedId,rende
       labels.forEach((node,index)=>{
         const c=categories[index], x=matrix.e+c.x*matrix.a,y=matrix.f+c.y*matrix.a
         const column = packing?.columnFor?.(index) ?? index % columns, row = Math.floor(index / columns), rows = Math.ceil(categories.length / columns)
-        node.style.left=`${overview ? viewport.clientWidth / 2 + (column - (columns - 1) / 2) * (width + 16) * ratio - width / 2 + row * 6 + panX : x}px`
-        node.style.top=`${overview ? viewport.clientHeight / 2 + (row - (rows - 1) / 2) * (height + 28) * ratio - height / 2 + [5,0,8,3][column] + panY : y}px`
+        node.style.left=`${overview ? viewport.clientWidth / 2 + (column - (columns - 1) / 2) * (width + gap) * ratio - width / 2 + row * (compact ? 2 : 6) + panX : x}px`
+        node.style.top=`${overview ? viewport.clientHeight / 2 + (row - (rows - 1) / 2) * (height + 28) * ratio - height / 2 + [5,0,8,3,6][column] + panY : y}px`
       })
       decorations.forEach((node, index) => {
         const label = labels[index]

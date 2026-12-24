@@ -182,6 +182,7 @@ body .rx-atlas[data-study-restored] .nt-category[data-expanded=true] .rx-contain
 /* Every topic is visible after category focus; pack within, rather than scroll
    or let cards escape the fixed surface. */
 .rx-atlas .rx-contained-entries{display:block;overflow:hidden;padding:0;scrollbar-width:none}
+.rx-empty-field{text-align:center;font-size:32px;margin:100px 40px}
 .rx-fit-topic-grid{position:absolute;top:20px;display:grid;column-gap:48px;row-gap:36px;align-items:start;transform-origin:top left}
 body .rx-atlas .nt-category[data-expanded=true] .rx-fit-topic-grid>.nt-entry{visibility:visible;pointer-events:auto;animation:nt-arrive 1100ms var(--nt-easing) both;animation-delay:calc(250ms + var(--nt-entry-order)*110ms)}
 body .rx-atlas .nt-category[data-expanded=false] .rx-fit-topic-grid>.nt-entry{visibility:hidden;pointer-events:none;animation:none}
@@ -214,3 +215,7 @@ body .rx-atlas[data-study-returning] .nt-category[data-expanded=true] .rx-fit-to
 .rx-conversation-log .rx-roleplay{box-sizing:border-box;width:100%;min-width:0;padding:20px 16px;margin:20px 0;background:color-mix(in srgb,var(--edition-paper) 95%,var(--edition-ink));border:0;border-radius:0;box-shadow:none}
 .rx-conversation-log .rx-source-credit{margin:28px 0 8px}
 .rx-conversation-log .rx-source-credit .nt-article-body,.rx-conversation-log .rx-source-credit .nt-article-body p{font-size:12.8px}
+@media(max-width:600px){
+ .rx-atlas.human-test .edition-atlas-labels>button{padding:6px 4px}
+ .rx-atlas.human-test .edition-atlas-labels strong .nt-title-en{font-size:10px;overflow-wrap:anywhere}
+}

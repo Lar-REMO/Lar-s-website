@@ -26,5 +26,5 @@ export default function FitTopicGroup({children}){
   fit();document.fonts.ready.then(()=>{if(container.isConnected)fit()})
   return()=>observer.disconnect()
  },[children])
- return <div ref={frame} className="rx-contained-entries"><div ref={grid} className="rx-fit-topic-grid">{children}</div></div>
+ return <div ref={frame} className="rx-contained-entries"><div ref={grid} className="rx-fit-topic-grid">{children}</div>{!children.length && <p className="rx-empty-field">研究室正在整理這個領域的筆記。</p>}</div>
 }

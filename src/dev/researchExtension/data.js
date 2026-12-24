@@ -4,11 +4,13 @@ import {records} from '../researchLibrary/records'
 import {CATEGORIES as naturalCategories,entryById as naturalEntries} from '../../components/naturalTest/data'
 import {CATEGORIES as humanCategories,entryById as humanEntries} from '../../components/humanTest/data'
 export {records}
-const humanLandmarks={ideas:'WHY?',beliefs:'MYTH',society:'08:30',history:'3000 BCE',politics:'PUBLIC',economy:'$',language:'Aa',mind:'MIND',arts:'ACT I',technology:'0101',education:'ABC',urban:'N 23.5°'}
+const humanLandmarks={ideas:'WHY?',beliefs:'MYTH',society:'08:30',history:'3000 BCE',politics:'PUBLIC',economy:'$',language:'Aa',mind:'MIND',arts:'ACT I',technology:'0101',education:'ABC',urban:'N 23.5°',culture:'ROOTS',law:'§',science:'EVIDENCE'}
 export const atlases=Object.fromEntries(Object.entries(catalog).map(([world,book])=>{
- const originals=world==='natural'?naturalCategories:humanCategories, old=world==='natural'?naturalEntries:humanEntries,entries={},heights=[],boardColumns=4
+ const originals=world==='natural'?naturalCategories:humanCategories, old=world==='natural'?naturalEntries:humanEntries,entries={},heights=[],boardColumns=world==='human'?5:4
  const categories=book.fields.map((f,i)=>{
- const base=originals.find(c=>c.entries.includes(f.ids[0]))||originals[i%originals.length]
+ // Keep the original artwork when Philosophy no longer has a first article.
+ const artKey=f.id==='ideas'?'scientific-method':f.ids[0]
+ const base=originals.find(c=>c.entries.includes(artKey))||originals[i%originals.length]
  const boardIndex=i
  const columns=2,height=1000
  heights[Math.floor(i/boardColumns)]=Math.max(heights[Math.floor(i/boardColumns)]||0,height)

@@ -85,7 +85,7 @@ export default function StudyCanvas(props){
  }
  useEffect(()=>{
  if(props.world!=='human')return
- const handler=event=>{const subject=humanSubjects[event.detail?.id];if(!subject)return;const category=data.categories.find(c=>c.entries.includes('sociology'));if(category)open({...subject,world:'human',category:category.id},category,event.detail.element)}
+ const handler=event=>{const subject=humanSubjects[event.detail?.id];if(!subject)return;const category=data.categories.find(c=>c.entries.includes(subject.id));if(category)open({...subject,world:'human',category:category.id},category,event.detail.element)}
  window.addEventListener('research-open-topic',handler)
  return()=>window.removeEventListener('research-open-topic',handler)
  })

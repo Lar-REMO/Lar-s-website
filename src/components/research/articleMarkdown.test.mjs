@@ -333,3 +333,35 @@ test('presentation switches hide notes without deleting retained note data', asy
   assert.ok(Object.values(NOTES).some(note=>note.text))
   assert.ok(Object.values(CONTENT).some(content=>content.note))
 })
+
+test('both world indexes cover every article once and resolve study chapters in their own field', async () => {
+  const { atlases, records } = await server.ssrLoadModule('/src/dev/researchExtension/data.js')
+  const { atlases: library } = await server.ssrLoadModule('/src/dev/researchLibrary/atlasData.js')
+  const { contentFor } = await server.ssrLoadModule('/src/dev/researchLibrary/catalog.js')
+  for (const [world, { categories, entries }] of Object.entries(atlases)) {
+    const articles = readdirSync(new URL(`../../../content/${world}/`, import.meta.url))
+      .filter(name => name.endsWith('.md')).map(name => name.slice(0, -3))
+    const ids = categories.flatMap(category => category.entries)
+    assert.equal(new Set(ids).size, ids.length)
+    assert.equal(new Set(categories.map(c => c.id)).size, categories.length)
+    for (const category of categories) {
+      assert.ok(category.name && category.chineseName && category.introduction)
+      for (const id of category.entries) {
+        const entry = entries[id]
+        assert.equal(entry.category, category.id)
+        assert.ok(entry.chineseName && entry.title && entry.description, id)
+        if (!articles.includes(id)) assert.ok(world === 'human' && ['sociology', 'social-issues'].includes(id))
+      }
+    }
+    for (const id of articles) {
+      assert.ok(ids.includes(id), id)
+      assert.equal(contentFor(world, id).title, entries[id].title)
+      assert.equal(library[world].entries[id].category, entries[id].category)
+    }
+  }
+  for (const record of records) {
+    const [world, field] = record.field.split('/')
+    assert.equal(atlases[world].entries[record.id].category, field)
+    assert.equal(library[world].entries[`record-${record.id}`].category, field)
+  }
+})

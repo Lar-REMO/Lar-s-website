@@ -4,39 +4,9 @@
 
 自然：http://127.0.0.1:5186/?dev=research-library#world=natural
 人文：http://127.0.0.1:5186/?dev=research-library#world=human
-對話入口：自然 → 地球與地質 → 板塊構造（RESEARCH DIALOGUE）。目前採用正式頁的畫布瀏覽，不使用先前書庫的主題深連結。
+對話入口：自然 → 地質與地貌 → 板塊構造（RESEARCH DIALOGUE）。目前採用正式頁的畫布瀏覽，不使用先前書庫的主題深連結。
 
-僅 development 載入，不取代正式頁。正式 MD、圖片和分類均不變；新分類是獨立索引。既有工作區修改保持原樣。
-
-## 分類結果
-
-自然 36 篇、人文 35 篇，全部以原有 ID 讀取文案、圖片與圖片出處。板塊構造舊文與新對話各有入口。完整對照位於 `src/dev/researchLibrary/catalog.js` 的 `ids`。
-
-| 自然領域 | 文章 ID |
-| --- | --- |
-| 宇宙與天文 | observational-astronomy, stellar-evolution, galaxies, cosmology, space-exploration, exoplanets |
-| 地球與地質 | volcano, earthquakes, plate-tectonics, rocks-minerals, minerals, mountains-valleys, rivers-lakes, lakes, deep-sea |
-| 氣候與環境 | currents, water-cycle, clouds, aurora, storms, atmosphere, seasons, seasonal-cycle |
-| 生命與演化 | evolution, origin-of-life |
-| 生態與物種 | photosynthesis, flowering-plants, pollinators, forests, fungi, seeds, animal-diversity, animal-behavior, ecosystems, biodiversity |
-| 物質與能量 | tides |
-| 人體與生命科學 | 尚無主題 |
-| 數學與自然規律 | 尚無主題 |
-
-| 人文領域 | 文章 ID |
-| --- | --- |
-| 哲學與思想 | mythology, religions, scientific-method |
-| 社會與文化 | family-community, food-culture, cultural-heritage, commute, folklore |
-| 歷史與文明 | early-humans, cities, ancient-civilizations, trade-routes, timeline |
-| 政治與法律 | government, laws-rights, democracy, international-cooperation |
-| 經濟與商業 | money-trade, economic-systems |
-| 語言與文字 | language-families, writing-systems, language-change, conversation |
-| 心理與認知 | 尚無主題 |
-| 藝術與美學 | visual-arts, music, theatre, books, film-animation |
-| 科技與工程 | bridges, electricity, computers, networks, space-exploration |
-| 教育與傳播 | library, printing |
-
-跨領域暫定：深海、河湖採地球系統角度放地球與地質；洋流放氣候與環境；潮汐以引力作用放物質與能量；極光暫放氣候與環境；光合作用放生態與物種。科學方法按認識論放哲學與思想；神話、宗教放哲學與思想，民俗放社會與文化；書籍推薦放藝術與美學；印刷與圖書館放教育與傳播。自然／人文各自原有的 space-exploration 保留兩篇，彼此不合併。
+書庫測試介面僅在開發環境載入。與正式頁共用 [分類索引](../src/dev/researchLibrary/catalog.js)，完整分類與調整理由見[分類盤點](WorldAtlasClassification.md)。自然 36 篇、人文 35 篇。測試版分開呈現板塊構造的文章與研究紀錄，社會議題只有研究紀錄。
 
 ## 新增與編輯研究紀錄
 
